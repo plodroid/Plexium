@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Halcyon One — Over-ear wireless headphones</title>
+  <meta name="description" content="Halcyon One. Adaptive noise cancelling with twelve microphones, sixty hours of battery and head-tracked spatial audio. Pre-order from $449.">
+  <meta name="theme-color" content="#0b0b0c">
+  <meta property="og:title" content="Halcyon One">
+  <meta property="og:description" content="Hear nothing. Then everything. Pre-order from $449.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0b0c'/%3E%3Cpath d='M8.5 21a7.5 7.5 0 0 1 15 0' fill='none' stroke='%23edece7' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='21' r='2.2' fill='%23ff5b2e'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/",
+      "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js",
+      "gsap/ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/ScrollTrigger.js",
+      "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.mjs"
+    }
+  }
+  </script>
+  <script>document.documentElement.classList.add('js', 'is-loading');</script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+
+  <!-- Loader -->
+  <div class="loader" id="loader" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <div class="loader__top mono">
+      <span>Halcyon Audio</span>
+      <span class="loader__status" id="loader-status">Loading type</span>
+    </div>
+    <div class="loader__bottom">
+      <div class="loader__count"><span id="loader-num">0</span><span class="loader__pct">%</span></div>
+      <p class="loader__note mono">Halcyon One<br><span class="muted">Building the model in your browser</span></p>
+    </div>
+    <div class="loader__bar"><span id="loader-bar"></span></div>
+  </div>
+
+  <a class="skip mono" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+  <div class="cursor" aria-hidden="true">
+    <div class="cursor__ring"><span class="cursor__label"></span></div>
+    <div class="cursor__dot"></div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="nav" id="nav">
+    <a href="#top" class="nav__logo" aria-label="Halcyon, back to top">
+      <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path d="M7 22a9 9 0 0 1 18 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="22" r="2.4" fill="var(--accent)"/></svg>
+      <span>Halcyon</span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#story" class="nav__link">Features</a>
+      <a href="#inside" class="nav__link">Inside</a>
+      <a href="#silence" class="nav__link">Silence</a>
+      <a href="#specs" class="nav__link">Specs</a>
+      <a href="#gallery" class="nav__link">Finishes</a>
+    </nav>
+    <div class="nav__actions">
+      <a href="#buy" class="btn btn--small magnetic"><span class="btn__inner"><span class="btn__roll" data-text="Pre-order">Pre-order</span></span></a>
+      <a href="#buy" class="nav__bag" id="nav-bag" aria-label="Bag, 0 items">
+        <span class="mono">Bag</span>
+        <span class="nav__bag-count" id="bag-count"><span>0</span></span>
+      </a>
+    </div>
+  </header>
+
+  <!-- WebGL stage, fixed behind the content -->
+  <canvas id="webgl" class="webgl" aria-hidden="true"></canvas>
+
+  <!-- Callouts anchored to 3D parts (decorative; the same content is listed in #inside for assistive tech) -->
+  <div class="callouts" id="callouts" aria-hidden="true">
+    <div class="callout" data-anchor="headband" data-side="up">
+      <span class="callout__dot"></span><span class="callout__line"></span>
+      <span class="callout__text"><span class="callout__num mono">01</span><span class="callout__title">Steel-core headband</span><span class="callout__sub mono">Knit canopy, 9 positions</span></span>
+    </div>
+    <div class="callout" data-anchor="Rpcb">
+      <span class="callout__dot"></span><span class="callout__line"></span>
+      <span class="callout__text"><span class="callout__num mono">02</span><span class="callout__title">H2 audio processor</span><span class="callout__sub mono">48 kHz ANC loop</span></span>
+    </div>
+    <div class="callout" data-anchor="Rdriver">
+      <span class="callout__dot"></span><span class="callout__line"></span>
+      <span class="callout__text"><span class="callout__num mono">03</span><span class="callout__title">40 mm driver</span><span class="callout__sub mono">Beryllium-coated dome</span></span>
+    </div>
+    <div class="callout" data-anchor="Lmics">
+      <span class="callout__dot"></span><span class="callout__line"></span>
+      <span class="callout__text"><span class="callout__num mono">04</span><span class="callout__title">Twelve-mic array</span><span class="callout__sub mono">8 for ANC, 4 for voice</span></span>
+    </div>
+    <div class="callout" data-anchor="Lbattery">
+      <span class="callout__dot"></span><span class="callout__line"></span>
+      <span class="callout__text"><span class="callout__num mono">05</span><span class="callout__title">1,100 mAh cell</span><span class="callout__sub mono">60 h with ANC on</span></span>
+    </div>
+    <div class="callout" data-anchor="Lcushion">
+      <span class="callout__dot"></span><span class="callout__line"></span>
+      <span class="callout__text"><span class="callout__num mono">06</span><span class="callout__title">Memory-foam cushions</span><span class="callout__sub mono">Magnetic, swap in 10 s</span></span>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <!-- 1. Hero -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__meta grid">
+        <p class="hero__kicker mono" data-hero-fade>Halcyon One<br><span class="muted">Over-ear, wireless</span></p>
+        <p class="hero__ship mono" data-hero-fade>Pre-orders open<br><span class="muted">Ships 20.01.2027</span></p>
+        <div class="hero__finish" data-hero-fade>
+          <span class="mono muted">Finish — <span class="js-finish-name">Graphite</span></span>
+          <div class="finish-dots" role="group" aria-label="Choose a finish">
+            <button type="button" class="finish-dot" data-finish="graphite" aria-pressed="true" aria-label="Graphite" style="--c:#36373b"></button>
+            <button type="button" class="finish-dot" data-finish="sand" aria-pressed="false" aria-label="Sand" style="--c:#cbbea6"></button>
+            <button type="button" class="finish-dot" data-finish="moss" aria-pressed="false" aria-label="Moss" style="--c:#535c47"></button>
+            <button type="button" class="finish-dot" data-finish="ice" aria-pressed="false" aria-label="Ice" style="--c:#dde2e5"></button>
+          </div>
+        </div>
+      </div>
+
+      <h1 class="hero__title" id="hero-title">
+        <span class="line"><span class="line__inner">Hear nothing.</span></span>
+        <span class="line line--muted"><span class="line__inner">Then everything.</span></span>
+      </h1>
+
+      <div class="hero__foot grid">
+        <div class="hero__scroll" data-hero-fade>
+          <span class="mono">Scroll</span>
+          <span class="hero__scroll-line" aria-hidden="true"></span>
+        </div>
+        <p class="hero__lede" data-hero-fade>Twelve microphones, a 40&nbsp;mm beryllium-coated driver and sixty hours between charges. Our first headphone took four years to make.</p>
+        <div class="hero__cta" data-hero-fade>
+          <a href="#buy" class="btn magnetic"><span class="btn__inner"><span class="btn__roll" data-text="Pre-order">Pre-order</span><span class="btn__meta">$449</span></span></a>
+          <a href="#inside" class="link">See what’s inside</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Feature story (pinned) -->
+    <section class="story" id="story" aria-label="Features">
+      <div class="story__sticky">
+        <div class="story__inner grid">
+          <p class="story__count mono"><span class="story__index" id="story-index">01</span><span class="muted"> / 04</span></p>
+
+          <div class="story__panels">
+            <article class="story__panel is-active" data-feature="0">
+              <p class="story__tag mono">Adaptive noise cancelling</p>
+              <h2 class="story__title">Silence<br>that listens.</h2>
+              <p class="story__body">Twelve microphones sample the room 48,000 times a second. The H2 chip shapes an anti-noise signal for whatever is around you — a jet engine, an open-plan office, a kettle about to boil.</p>
+              <div class="story__stat"><span class="story__stat-num">−42<small>dB</small></span><span class="mono muted">Peak attenuation,<br>100 – 1,000 Hz</span></div>
+            </article>
+            <article class="story__panel" data-feature="1" aria-hidden="true">
+              <p class="story__tag mono">Battery</p>
+              <h2 class="story__title">Sixty hours.<br>Then five minutes.</h2>
+              <p class="story__body">A 1,100 mAh cell covers two weeks of commuting with cancellation on. When it finally runs out, five minutes on USB-C buys you four more hours.</p>
+              <div class="story__stat"><span class="story__stat-num">60<small>h</small></span><span class="mono muted">Playback, ANC on<br>80 h with ANC off</span></div>
+            </article>
+            <article class="story__panel" data-feature="2" aria-hidden="true">
+              <p class="story__tag mono">Spatial audio</p>
+              <h2 class="story__title">A room<br>around the sound.</h2>
+              <p class="story__body">Head-tracked spatial audio keeps the stage where it belongs when you turn your head. Six-axis sensors, no calibration step, nothing to set up.</p>
+              <div class="story__stat"><span class="story__stat-num">1<small>ms</small></span><span class="mono muted">Head-tracking<br>latency</span></div>
+            </article>
+            <article class="story__panel" data-feature="3" aria-hidden="true">
+              <p class="story__tag mono">Materials</p>
+              <h2 class="story__title">Machined,<br>not moulded.</h2>
+              <p class="story__body">The yokes are cut from a single billet of 6000-series aluminium. The cushions are memory foam wrapped in plant-based leather, held on by magnets.</p>
+              <div class="story__stat"><span class="story__stat-num">254<small>g</small></span><span class="mono muted">Including<br>cushions</span></div>
+            </article>
+          </div>
+
+          <ol class="story__ticks mono" aria-hidden="true">
+            <li class="is-active"><span>ANC</span><i></i></li>
+            <li><span>Battery</span><i></i></li>
+            <li><span>Spatial</span><i></i></li>
+            <li><span>Materials</span><i></i></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Exploded view -->
+    <section class="inside" id="inside" aria-labelledby="inside-title">
+      <div class="inside__sticky">
+        <div class="inside__head grid">
+          <p class="inside__label mono">02 — What’s inside</p>
+          <h2 class="inside__title" id="inside-title">Forty-one parts.<br><span class="muted">None of them decorative.</span></h2>
+        </div>
+        <div class="inside__foot grid">
+          <p class="inside__body">Every part is screwed, not glued. The cushions, the cell and the headband come out with a single T5 driver, and we sell each of them on their own.</p>
+          <div class="inside__state mono" aria-hidden="true">
+            <span>Assembled</span>
+            <span class="inside__meter"><i id="explode-meter"></i></span>
+            <span>Exploded</span>
+          </div>
+        </div>
+        <ol class="inside__legend mono">
+          <li><span>01</span> Steel-core headband, knit canopy</li>
+          <li><span>02</span> H2 audio processor, 48 kHz ANC loop</li>
+          <li><span>03</span> 40 mm beryllium-coated driver</li>
+          <li><span>04</span> Twelve-mic array, 8 for ANC and 4 for voice</li>
+          <li><span>05</span> 1,100 mAh cell, 60 h with ANC on</li>
+          <li><span>06</span> Magnetic memory-foam cushions</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4. ANC demo -->
+    <section class="silence" id="silence" aria-labelledby="silence-title">
+      <div class="silence__grid grid">
+        <div class="silence__copy">
+          <p class="mono" data-reveal>03 — Try it</p>
+          <h2 class="section-title" id="silence-title" data-split>Drag the room away.</h2>
+          <p class="silence__body" data-reveal>Pick a place, then pull the slider. The grey lines are the room. The orange one is your music, and it doesn’t move.</p>
+          <div class="chips" role="radiogroup" aria-label="Environment" data-reveal>
+            <button type="button" class="chip" role="radio" data-env="train" aria-checked="true">Commuter train <span class="mono muted">82 dB</span></button>
+            <button type="button" class="chip" role="radio" data-env="cafe" aria-checked="false" tabindex="-1">Café <span class="mono muted">68 dB</span></button>
+            <button type="button" class="chip" role="radio" data-env="cabin" aria-checked="false" tabindex="-1">Long-haul cabin <span class="mono muted">86 dB</span></button>
+          </div>
+        </div>
+
+        <div class="silence__panel" data-reveal>
+          <div class="readout">
+            <div class="readout__cell"><span class="mono muted">Room</span><span class="readout__num"><span id="anc-ambient">82</span><small>dB</small></span></div>
+            <div class="readout__cell"><span class="mono muted">At your ear</span><span class="readout__num"><span id="anc-ear">82</span><small>dB</small></span></div>
+            <div class="readout__cell readout__cell--mode"><span class="mono muted">Mode</span><span class="readout__mode mono" id="anc-mode">Off</span></div>
+          </div>
+          <canvas id="anc-canvas" class="silence__canvas" aria-label="Animated waveform of ambient noise and music" role="img"></canvas>
+          <div class="silence__controls">
+            <button type="button" class="toggle" id="anc-toggle" role="switch" aria-checked="false">
+              <span class="toggle__track"><span class="toggle__thumb"></span></span>
+              <span class="mono">ANC</span>
+            </button>
+            <label class="range">
+              <span class="mono muted">Cancellation</span>
+              <input type="range" id="anc-range" min="0" max="100" value="0" step="1">
+              <output class="mono" id="anc-out" for="anc-range">0%</output>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Specs -->
+    <section class="specs" id="specs" aria-labelledby="specs-title">
+      <div class="specs__head grid">
+        <p class="mono" data-reveal>04 — Specifications</p>
+        <h2 class="section-title" id="specs-title" data-split>The numbers, without the adjectives.</h2>
+      </div>
+
+      <div class="specs__counters grid">
+        <div class="counter" data-reveal>
+          <p class="counter__value"><span data-count="60">60</span><span class="counter__unit">h</span></p>
+          <p class="mono muted">Playback with ANC on</p>
+        </div>
+        <div class="counter" data-reveal>
+          <p class="counter__value"><span class="counter__sign">−</span><span data-count="42">42</span><span class="counter__unit">dB</span></p>
+          <p class="mono muted">Peak noise reduction</p>
+        </div>
+        <div class="counter" data-reveal>
+          <p class="counter__value"><span data-count="254">254</span><span class="counter__unit">g</span></p>
+          <p class="mono muted">Weight with cushions</p>
+        </div>
+        <div class="counter" data-reveal>
+          <p class="counter__value"><span data-count="12">12</span><span class="counter__unit">mics</span></p>
+          <p class="mono muted">8 for ANC, 4 for voice</p>
+        </div>
+      </div>
+
+      <div class="specs__table grid">
+        <dl class="spec-list" data-reveal>
+          <div class="spec-row"><dt class="mono">Driver</dt><dd>40 mm dynamic, beryllium-coated dome</dd></div>
+          <div class="spec-row"><dt class="mono">Frequency response</dt><dd>4 Hz – 40 kHz</dd></div>
+          <div class="spec-row"><dt class="mono">Noise cancelling</dt><dd>Adaptive hybrid, feed-forward and feedback</dd></div>
+          <div class="spec-row"><dt class="mono">Microphones</dt><dd>12 MEMS, wind-shielded</dd></div>
+          <div class="spec-row"><dt class="mono">Spatial audio</dt><dd>Head-tracked, 6-axis IMU</dd></div>
+        </dl>
+        <dl class="spec-list" data-reveal>
+          <div class="spec-row"><dt class="mono">Bluetooth</dt><dd>5.4, LE Audio, two-device multipoint</dd></div>
+          <div class="spec-row"><dt class="mono">Codecs</dt><dd>LC3, LDAC, AAC, SBC</dd></div>
+          <div class="spec-row"><dt class="mono">Charging</dt><dd>USB-C, 5 min for 4 h, full in 2 h 20 min</dd></div>
+          <div class="spec-row"><dt class="mono">Wired</dt><dd>3.5 mm and USB-C lossless, 24-bit / 96 kHz</dd></div>
+          <div class="spec-row"><dt class="mono">In the box</dt><dd>Folding case, USB-C cable, 3.5 mm cable</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 6. Horizontal gallery -->
+    <section class="gallery" id="gallery" aria-labelledby="gallery-title">
+      <div class="gallery__sticky">
+        <div class="gallery__head grid">
+          <p class="mono">05 — Finishes</p>
+          <h2 class="gallery__title" id="gallery-title">Four finishes.<br><span class="muted">One shape.</span></h2>
+          <p class="gallery__count mono"><span id="gallery-index">01</span><span class="muted"> / 07</span></p>
+        </div>
+        <div class="gallery__track" id="gallery-track" data-cursor-label="Scroll">
+          <figure class="gcard gcard--tall">
+            <div class="gcard__media" style="--bg:#141416"><img data-shot="0" alt="Halcyon One in Graphite, three-quarter view" width="900" height="1100"></div>
+            <figcaption class="mono"><span>Fig. 01</span><span>Graphite — anodised</span></figcaption>
+          </figure>
+          <div class="gtext">
+            <p class="gtext__num mono">6000</p>
+            <p class="gtext__big">Anodised, bead-blasted, then sealed. Twice.</p>
+            <p class="gtext__small mono muted">Series aluminium yokes, 0.8 mm wall</p>
+          </div>
+          <figure class="gcard gcard--wide">
+            <div class="gcard__media" style="--bg:#1c1a17"><img data-shot="1" alt="Close detail of the Sand ear cup and yoke" width="1400" height="1000"></div>
+            <figcaption class="mono"><span>Fig. 02</span><span>Sand — bead-blasted</span></figcaption>
+          </figure>
+          <figure class="gcard gcard--tall">
+            <div class="gcard__media" style="--bg:#141612"><img data-shot="2" alt="Halcyon One in Moss, seen from the side" width="900" height="1100"></div>
+            <figcaption class="mono"><span>Fig. 03</span><span>Moss — brushed nickel</span></figcaption>
+          </figure>
+          <div class="gtext">
+            <p class="gtext__num mono">10 s</p>
+            <p class="gtext__big">Cushions click off with magnets. New ones are $39.</p>
+            <p class="gtext__small mono muted">Every part sold separately</p>
+          </div>
+          <figure class="gcard gcard--tall">
+            <div class="gcard__media" style="--bg:#16181a"><img data-shot="3" alt="Halcyon One in Ice, viewed from above" width="900" height="1100"></div>
+            <figcaption class="mono"><span>Fig. 04</span><span>Ice — frosted</span></figcaption>
+          </figure>
+          <figure class="gcard gcard--wide">
+            <div class="gcard__media" style="--bg:#0f0f10"><img data-shot="4" alt="Halcyon One partly disassembled, showing the driver and cell" width="1400" height="1000"></div>
+            <figcaption class="mono"><span>Fig. 05</span><span>Graphite — half apart</span></figcaption>
+          </figure>
+        </div>
+        <div class="gallery__bar" aria-hidden="true"><span id="gallery-bar"></span></div>
+      </div>
+    </section>
+
+    <!-- 7. Pre-order -->
+    <section class="buy" id="buy" aria-labelledby="buy-title">
+      <div class="buy__grid grid">
+        <div class="buy__stage" aria-hidden="true">
+          <p class="buy__finish-label mono"><span class="muted">Shown in</span> <span class="js-finish-name">Graphite</span></p>
+        </div>
+        <form class="buy__panel" id="buy-form" novalidate>
+          <p class="mono" data-reveal>06 — Pre-order</p>
+          <h2 class="buy__title" id="buy-title" data-split>Halcyon One</h2>
+          <p class="buy__price" data-reveal><span class="buy__amount">$449</span><span class="mono muted">Ships from 20 January 2027</span></p>
+
+          <fieldset class="swatches" data-reveal>
+            <legend class="mono">Finish <span class="muted">—</span> <span class="js-finish-name">Graphite</span></legend>
+            <div class="swatches__row">
+              <label class="swatch" data-cursor>
+                <input type="radio" name="finish" value="graphite" checked>
+                <span class="swatch__dot" style="--c:#36373b"></span>
+                <span class="swatch__name mono">Graphite</span>
+              </label>
+              <label class="swatch" data-cursor>
+                <input type="radio" name="finish" value="sand">
+                <span class="swatch__dot" style="--c:#cbbea6"></span>
+                <span class="swatch__name mono">Sand</span>
+              </label>
+              <label class="swatch" data-cursor>
+                <input type="radio" name="finish" value="moss">
+                <span class="swatch__dot" style="--c:#535c47"></span>
+                <span class="swatch__name mono">Moss</span>
+              </label>
+              <label class="swatch" data-cursor>
+                <input type="radio" name="finish" value="ice">
+                <span class="swatch__dot" style="--c:#dde2e5"></span>
+                <span class="swatch__name mono">Ice</span>
+              </label>
+            </div>
+            <p class="swatches__note mono muted" id="finish-note">Anodised aluminium, black steel</p>
+          </fieldset>
+
+          <div class="buy__row" data-reveal>
+            <span class="mono">Quantity</span>
+            <div class="stepper">
+              <button type="button" class="stepper__btn" data-step="-1" aria-label="Decrease quantity">
+                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10" stroke="currentColor" stroke-width="1.5"/></svg>
+              </button>
+              <output class="stepper__value" id="qty" aria-live="polite">1</output>
+              <button type="button" class="stepper__btn" data-step="1" aria-label="Increase quantity">
+                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M8 3v10" stroke="currentColor" stroke-width="1.5"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="buy__row buy__row--total" data-reveal>
+            <span class="mono">Total</span>
+            <span class="buy__total"><span id="total">$449.00</span></span>
+          </div>
+
+          <button type="submit" class="btn btn--block add magnetic" id="add-btn" data-magnet="0.12" data-reveal>
+            <span class="btn__inner">
+              <span class="add__label">Add to bag</span>
+              <span class="add__done" aria-hidden="true">
+                <svg viewBox="0 0 20 20" width="18" height="18"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Added
+              </span>
+            </span>
+          </button>
+
+          <ul class="buy__notes mono" data-reveal>
+            <li>Free shipping and 30-day returns</li>
+            <li>Two-year warranty, spare parts for ten</li>
+            <li>Maximum four per order during pre-order</li>
+          </ul>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. Footer -->
+  <footer class="footer">
+    <div class="footer__top grid">
+      <div class="footer__news">
+        <h2 class="footer__title" data-split>Launch notes, once a month.</h2>
+        <form class="news" id="news" novalidate>
+          <label for="email" class="mono muted">Email address</label>
+          <div class="news__field">
+            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@studio.com" aria-describedby="news-msg" spellcheck="false">
+            <span class="news__check" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <button class="news__submit magnetic" type="submit" aria-label="Subscribe" data-magnet="0.25">
+              <span class="btn__inner"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+            </button>
+          </div>
+          <p class="news__msg mono" id="news-msg" aria-live="polite">No noise. Unsubscribe in one click.</p>
+        </form>
+      </div>
+
+      <nav class="footer__col" aria-label="Footer">
+        <p class="mono muted">Explore</p>
+        <a href="#story" class="link">Features</a>
+        <a href="#inside" class="link">What’s inside</a>
+        <a href="#silence" class="link">Noise cancelling</a>
+        <a href="#specs" class="link">Specifications</a>
+        <a href="#buy" class="link">Pre-order</a>
+      </nav>
+      <div class="footer__col">
+        <p class="mono muted">Studio</p>
+        <p>Designed in Copenhagen.<br>Repaired anywhere.<br><span class="muted">Mon – Fri, 09 – 17 CET</span></p>
+      </div>
+    </div>
+
+    <div class="footer__legal grid mono">
+      <span>© 2026 Halcyon Audio</span>
+      <span class="muted">Portfolio concept. Halcyon is a fictional brand and not a real product.</span>
+      <a href="#top" class="link footer__top-link">Back to top ↑</a>
+    </div>
+
+    <p class="footer__mark" aria-hidden="true">Halcyon</p>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <span class="toast__swatch" id="toast-swatch"></span>
+    <div class="toast__text">
+      <p class="toast__title">Added to bag</p>
+      <p class="toast__body mono muted" id="toast-body">Halcyon One — Graphite × 1</p>
+    </div>
+    <button type="button" class="toast__close" id="toast-close" aria-label="Dismiss">
+      <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.5"/></svg>
+    </button>
+  </div>
+
+  <noscript><style>.loader{display:none}</style></noscript>
+</body>
+</html>

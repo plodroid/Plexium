@@ -1,0 +1,73 @@
+/* ============ social brand icons + one micro-animation per brand ============
+   Icons are currentColor, so they follow the theme (ink on the footer, paper ink on the poster).
+   socials.js adds .is-play on hover, keyboard focus and tap; the animation runs once per trigger. */
+.bi{width:20px;height:20px;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.bi .f{fill:currentColor;stroke:none}
+.bi *{transform-box:view-box}
+.foot-ico .bi{width:20px;height:20px}
+
+/* contact rows: icon chip on the left */
+.c-row.soc{padding-left:8px;justify-content:flex-start}
+.c-row .c-ico{flex:none;position:relative;overflow:visible;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:rgba(23,19,15,.06);color:var(--paper-ink)}
+.c-row .c-txt{flex:1}
+.c-row>svg:last-child,.c-row>.c-copy{flex:none;margin-left:auto}
+
+/* Instagram flash needs a box to sit in */
+.foot-ico{position:relative}
+.soc .c-ico::after,.foot-ico.soc::after{content:"";position:absolute;inset:0;border-radius:50%;background:#fff;opacity:0;pointer-events:none}
+
+/* ---- Discord: controller rumble ---- */
+.soc.is-play[data-brand="discord"] .bi{animation:biRumble 620ms ease-in-out}
+@keyframes biRumble{
+  0%{transform:none}
+  10%{transform:translate(-1.5px,.5px) rotate(-14deg)}
+  22%{transform:translate(1.5px,-1px) rotate(13deg)}
+  34%{transform:translate(-1.5px,0) rotate(-10deg)}
+  46%{transform:translate(1px,0) rotate(7deg)}
+  60%{transform:rotate(-4deg)}
+  76%{transform:rotate(2deg)}
+  100%{transform:none}
+}
+
+/* ---- Slack: the four pieces pull apart and snap back like a puzzle ---- */
+.bi .sl{transform-origin:12px 12px}
+.bi .sl-a{--dx:-2.4px;--dy:2.4px;--r:-10deg}
+.bi .sl-b{--dx:-2.4px;--dy:-2.4px;--r:10deg}
+.bi .sl-c{--dx:2.4px;--dy:-2.4px;--r:-10deg}
+.bi .sl-d{--dx:2.4px;--dy:2.4px;--r:10deg}
+.soc.is-play[data-brand="slack"] .sl{animation:slPop 650ms cubic-bezier(.32,.72,0,1)}
+.soc.is-play[data-brand="slack"] .bi{animation:slTurn 650ms cubic-bezier(.32,.72,0,1)}
+@keyframes slPop{
+  38%{transform:translate(var(--dx),var(--dy)) rotate(var(--r))}
+  70%{transform:translate(calc(var(--dx) * -.12),calc(var(--dy) * -.12))}
+  100%{transform:none}
+}
+@keyframes slTurn{40%{transform:rotate(-12deg) scale(.96)}75%{transform:rotate(3deg)}100%{transform:none}}
+
+/* ---- Email: flap opens, a letter peeks out, flap closes ---- */
+.bi .m-flap{transform-origin:12px 6.5px}
+.bi .m-letter{transform:translateY(0)}
+.soc.is-play[data-brand="email"] .m-flap{animation:mFlap 700ms cubic-bezier(.32,.72,0,1)}
+.soc.is-play[data-brand="email"] .m-letter{animation:mLetter 700ms cubic-bezier(.32,.72,0,1)}
+.soc.is-play[data-brand="email"] .bi{animation:mLift 700ms cubic-bezier(.32,.72,0,1)}
+@keyframes mFlap{0%{transform:none}32%,70%{transform:scaleY(-.8)}100%{transform:none}}
+@keyframes mLetter{0%,28%{transform:translateY(0)}50%,68%{transform:translateY(-5.4px)}86%,100%{transform:translateY(0)}}
+@keyframes mLift{45%{transform:translateY(1px)}100%{transform:none}}
+
+/* ---- Instagram: shutter snap, lens squeezes, quick flash ---- */
+.bi .ig-lens,.bi .ig-flash{transform-origin:12px 12px}
+.bi .ig-flash{opacity:0}
+.soc.is-play[data-brand="instagram"] .bi{animation:igPress 520ms cubic-bezier(.32,.72,0,1)}
+.soc.is-play[data-brand="instagram"] .ig-lens{animation:igLens 520ms cubic-bezier(.32,.72,0,1)}
+.soc.is-play[data-brand="instagram"] .ig-flash{animation:igFlash 520ms ease-out}
+.soc.is-play[data-brand="instagram"] .ig-dot{animation:igDot 520ms ease-out}
+.soc.is-play[data-brand="instagram"] .c-ico::after,.foot-ico.soc.is-play[data-brand="instagram"]::after{animation:igShutter 420ms ease-out}
+@keyframes igPress{28%{transform:scale(.86)}64%{transform:scale(1.07)}100%{transform:none}}
+@keyframes igLens{28%{transform:scale(.45)}64%{transform:scale(1.12)}100%{transform:none}}
+@keyframes igFlash{0%{opacity:0;transform:scale(.4)}26%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.8)}}
+@keyframes igDot{0%,20%{opacity:1}30%{opacity:.2}45%{opacity:1}}
+@keyframes igShutter{0%{opacity:0}20%{opacity:.6}100%{opacity:0}}
+
+@media (prefers-reduced-motion:reduce){
+  .soc .bi,.soc .bi *,.soc .c-ico::after,.foot-ico.soc::after{animation:none!important}
+}

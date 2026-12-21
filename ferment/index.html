@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Ferment &amp; Co. — Coffee roasters, Arch 14, Bermondsey</title>
+  <meta name="description" content="Ferment &amp; Co. roast small lots of seasonal coffee every Tuesday in a railway arch in Bermondsey, London. Shop single origins, subscribe, or come and drink one at the arch." />
+  <meta name="theme-color" content="#f3ede4" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cellipse cx='32' cy='32' rx='20' ry='27' fill='%232b1d15'/%3E%3Cpath d='M32 6c-7 9 7 17 0 26s7 17 0 26' stroke='%23f3ede4' stroke-width='3' fill='none'/%3E%3C/svg%3E" />
+
+  <script>
+    // Mark JS as available; fall back to a plain page if the app script never boots.
+    document.documentElement.classList.add('js');
+    setTimeout(function () {
+      if (!document.documentElement.classList.contains('js-ready')) document.documentElement.classList.remove('js');
+    }, 6000);
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=Instrument+Sans:ital,wght@0,400..600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body class="is-loading">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Grain overlay (SVG noise) -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Intro -->
+  <div class="intro" aria-hidden="true">
+    <div class="intro__inner">
+      <p class="intro__label sc">Roast no. <span class="intro__count">000</span></p>
+      <p class="intro__mark">Ferment <em>&amp;</em> Co.</p>
+      <p class="intro__label sc">Bermondsey, London</p>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header" data-header>
+    <a href="#top" class="wordmark" aria-label="Ferment &amp; Co. home">Ferment <em>&amp;</em> Co.</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#origins" class="nav__link"><span class="nav__num">02</span>Origins</a>
+      <a href="#shop" class="nav__link"><span class="nav__num">03</span>Shop</a>
+      <a href="#brew" class="nav__link"><span class="nav__num">04</span>Brew</a>
+      <a href="#subscribe" class="nav__link"><span class="nav__num">05</span>Subscribe</a>
+      <a href="#visit" class="nav__link"><span class="nav__num">08</span>Visit</a>
+    </nav>
+    <div class="header__actions">
+      <button class="cart-btn" type="button" data-cart-open aria-controls="cart" aria-expanded="false">
+        Bag <span class="cart-btn__count" data-cart-count>0</span>
+      </button>
+      <button class="menu-btn" type="button" data-menu-toggle aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <nav class="mobile-menu__nav" aria-label="Mobile">
+      <a href="#origins"><span class="sc">02</span>Origins</a>
+      <a href="#shop"><span class="sc">03</span>Shop</a>
+      <a href="#brew"><span class="sc">04</span>Brew guide</a>
+      <a href="#subscribe"><span class="sc">05</span>Subscribe</a>
+      <a href="#farm-to-cup"><span class="sc">06</span>Farm to cup</a>
+      <a href="#visit"><span class="sc">08</span>Visit the arch</a>
+    </nav>
+    <div class="mobile-menu__foot">
+      <p>Arch 14, Druid Street<br />London SE1 2HH</p>
+      <p>Wed–Sun from 8am</p>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- 01 HERO -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__parallax" aria-hidden="true">
+        <span class="hero__ghost" data-speed="-0.25">Roast</span>
+        <span class="hero__ghost hero__ghost--b" data-speed="0.18">412</span>
+      </div>
+      <div class="hero__canvas" data-beans></div>
+
+      <div class="hero__meta hero__meta--top">
+        <p class="sc">Roast no. 412</p>
+        <p class="sc">Roasted Tue 08.12.26</p>
+        <p class="sc">Batch 12 kg</p>
+      </div>
+
+      <div class="hero__content">
+        <p class="eyebrow sc"><span class="rule-dot"></span>Coffee roasters since 2016</p>
+        <h1 class="hero__title" id="hero-title">
+          <span class="line"><span>Small lots,</span></span>
+          <span class="line"><span>roasted on</span></span>
+          <span class="line"><span><em>Tuesdays.</em></span></span>
+        </h1>
+        <div class="hero__sub">
+          <p>We buy from eleven farms we have visited, roast in twelve-kilo batches in a railway arch in Bermondsey, and post every bag within forty-eight hours of it leaving the drum.</p>
+          <div class="hero__ctas">
+            <a href="#shop" class="btn btn--solid"><span>Shop this week's roast</span></a>
+            <a href="#subscribe" class="btn btn--line"><span>Start a subscription</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__meta hero__meta--bottom">
+        <p class="sc">Scroll</p>
+        <span class="hero__scroll-line" aria-hidden="true"></span>
+        <p class="sc">Kochere, Ethiopia — on the cupping table</p>
+      </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee" aria-label="Announcements">
+      <div class="marquee__track" data-marquee>
+        <div class="marquee__group">
+          <span>Now roasting <em>Kochere, Ethiopia</em> — washed, 2,050 masl</span><i aria-hidden="true">*</i>
+          <span>Free UK delivery over <em>£30</em></span><i aria-hidden="true">*</i>
+          <span>Tuesday's roast posts Wednesday morning</span><i aria-hidden="true">*</i>
+          <span>The <em>Gesha</em> lot from Finca Las Brisas returns 14 January</span><i aria-hidden="true">*</i>
+          <span>The arch is closed 24 Dec — 2 Jan</span><i aria-hidden="true">*</i>
+        </div>
+        <div class="marquee__group" aria-hidden="true">
+          <span>Now roasting <em>Kochere, Ethiopia</em> — washed, 2,050 masl</span><i>*</i>
+          <span>Free UK delivery over <em>£30</em></span><i>*</i>
+          <span>Tuesday's roast posts Wednesday morning</span><i>*</i>
+          <span>The <em>Gesha</em> lot from Finca Las Brisas returns 14 January</span><i>*</i>
+          <span>The arch is closed 24 Dec — 2 Jan</span><i>*</i>
+        </div>
+      </div>
+    </div>
+
+    <!-- 01 MANIFESTO -->
+    <section class="section manifesto" aria-labelledby="manifesto-label">
+      <header class="section-head">
+        <span class="section-head__num">01</span>
+        <span class="section-head__rule"></span>
+        <h2 class="section-head__label sc" id="manifesto-label">What we think</h2>
+      </header>
+      <div class="manifesto__grid">
+        <p class="manifesto__aside sc reveal">A note from Hana &amp; Tom,<br />who roast the coffee</p>
+        <p class="manifesto__text" data-manifesto>Coffee is a farm product before it is anything else. It ripens, it ferments, it dries on raised beds under people who understand it far better than we do. Our part is the small, careful bit at the end: roast it just far enough that you can still taste the hillside it grew on, and get it to you while it still smells like the arch on a Tuesday.</p>
+        <div class="manifesto__stats">
+          <div class="stat reveal"><span class="stat__num">11</span><span class="stat__label sc">Farms, all visited</span></div>
+          <div class="stat reveal"><span class="stat__num">48<small>h</small></span><span class="stat__label sc">Drum to doorstep</span></div>
+          <div class="stat reveal"><span class="stat__num">£4.10</span><span class="stat__label sc">Average paid above Fairtrade minimum, per kg</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 ORIGINS -->
+    <section class="section origins" id="origins" aria-labelledby="origins-title">
+      <header class="section-head">
+        <span class="section-head__num">02</span>
+        <span class="section-head__rule"></span>
+        <p class="section-head__label sc">Flavour origins</p>
+      </header>
+      <div class="origins__grid">
+        <div class="origins__copy">
+          <h2 class="display reveal-lines" id="origins-title">Where this season's <em>coffee</em> grew.</h2>
+          <p class="origins__intro reveal">Five origins on the shelf this winter. Pick one, or turn the globe and click a marker.</p>
+          <ol class="origin-list" data-origin-list></ol>
+        </div>
+        <div class="origins__stage">
+          <div class="globe" data-globe>
+            <div class="globe__labels" data-globe-labels></div>
+            <p class="globe__hint sc">Drag to turn</p>
+          </div>
+          <article class="origin-card" data-origin-card aria-live="polite"></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 SHOP -->
+    <section class="section shop" id="shop" aria-labelledby="shop-title">
+      <header class="section-head">
+        <span class="section-head__num">03</span>
+        <span class="section-head__rule"></span>
+        <p class="section-head__label sc">The shop</p>
+      </header>
+      <div class="shop__head">
+        <h2 class="display reveal-lines" id="shop-title">On the shelf, <em>roasted</em> this week.</h2>
+        <div class="shop__side">
+          <p class="reveal">All 250g, whole bean unless you ask otherwise. Light roasts rest best for a week; we've already done four days of that for you.</p>
+          <div class="chips" role="group" aria-label="Filter by roast" data-filters>
+            <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="chip" data-filter="light" aria-pressed="false">Light</button>
+            <button type="button" class="chip" data-filter="medium" aria-pressed="false">Medium</button>
+            <button type="button" class="chip" data-filter="dark" aria-pressed="false">Dark</button>
+          </div>
+        </div>
+      </div>
+      <div class="products" data-products></div>
+    </section>
+
+    <!-- 04 BREW GUIDE -->
+    <section class="section brew" id="brew" aria-labelledby="brew-title">
+      <header class="section-head">
+        <span class="section-head__num">04</span>
+        <span class="section-head__rule"></span>
+        <p class="section-head__label sc">Brew guide</p>
+      </header>
+      <div class="brew__head">
+        <h2 class="display reveal-lines" id="brew-title">How we make it <em>at the bar.</em></h2>
+        <div class="tabs" role="tablist" aria-label="Brew method" data-brew-tabs>
+          <button role="tab" class="tab is-active" aria-selected="true" data-method="v60" id="tab-v60" aria-controls="brew-panel">V60</button>
+          <button role="tab" class="tab" aria-selected="false" data-method="aeropress" id="tab-aeropress" aria-controls="brew-panel" tabindex="-1">AeroPress</button>
+          <button role="tab" class="tab" aria-selected="false" data-method="espresso" id="tab-espresso" aria-controls="brew-panel" tabindex="-1">Espresso</button>
+          <span class="tabs__ink" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="brew__panel" id="brew-panel" role="tabpanel" aria-labelledby="tab-v60" data-brew-panel>
+        <div class="brew__illus" data-brew-illus aria-hidden="true"></div>
+        <div class="brew__recipe">
+          <dl class="specs" data-brew-specs></dl>
+          <ol class="steps" data-brew-steps></ol>
+        </div>
+        <div class="timer" data-timer>
+          <div class="timer__ring">
+            <svg viewBox="0 0 200 200" aria-hidden="true">
+              <circle class="timer__track" cx="100" cy="100" r="88" />
+              <circle class="timer__progress" cx="100" cy="100" r="88" data-timer-ring />
+            </svg>
+            <div class="timer__readout">
+              <span class="timer__time" data-timer-time>0:00</span>
+              <span class="timer__of sc" data-timer-total>of 3:00</span>
+            </div>
+          </div>
+          <p class="timer__now" data-timer-now aria-live="polite">Press start when the kettle's off the boil.</p>
+          <div class="timer__controls">
+            <button type="button" class="btn btn--solid btn--sm" data-timer-toggle><span>Start</span></button>
+            <button type="button" class="btn btn--line btn--sm" data-timer-reset><span>Reset</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 SUBSCRIPTION -->
+    <section class="section subscribe" id="subscribe" aria-labelledby="sub-title">
+      <header class="section-head">
+        <span class="section-head__num">05</span>
+        <span class="section-head__rule"></span>
+        <p class="section-head__label sc">Subscription</p>
+      </header>
+      <div class="subscribe__grid">
+        <div class="subscribe__copy">
+          <h2 class="display reveal-lines" id="sub-title">The roaster's <em>choice,</em> on repeat.</h2>
+          <p class="reveal">Each delivery is whatever we're most excited about that week — usually something that sold out at the arch by Saturday. Skip, pause or change it from your account. No minimum term.</p>
+          <ul class="subscribe__notes">
+            <li class="reveal"><span class="sc">i.</span>Roasted Tuesday, posted Wednesday, letterbox-sized.</li>
+            <li class="reveal"><span class="sc">ii.</span>A tasting card with every bag, written by whoever roasted it.</li>
+            <li class="reveal"><span class="sc">iii.</span>Free delivery on every subscription order.</li>
+          </ul>
+        </div>
+        <form class="builder" data-builder>
+          <fieldset class="builder__row">
+            <legend class="sc">How often</legend>
+            <div class="segmented" data-segment="frequency">
+              <button type="button" data-value="weekly" aria-pressed="false">Weekly</button>
+              <button type="button" data-value="fortnightly" aria-pressed="true" class="is-active">Fortnightly</button>
+              <button type="button" data-value="monthly" aria-pressed="false">Monthly</button>
+              <span class="segmented__thumb" aria-hidden="true"></span>
+            </div>
+          </fieldset>
+          <fieldset class="builder__row">
+            <legend class="sc">Bags per delivery</legend>
+            <div class="segmented" data-segment="bags">
+              <button type="button" data-value="1" aria-pressed="false">One</button>
+              <button type="button" data-value="2" aria-pressed="true" class="is-active">Two</button>
+              <button type="button" data-value="3" aria-pressed="false">Three</button>
+              <span class="segmented__thumb" aria-hidden="true"></span>
+            </div>
+          </fieldset>
+          <fieldset class="builder__row">
+            <legend class="sc">Grind</legend>
+            <div class="segmented segmented--4" data-segment="grind">
+              <button type="button" data-value="whole" aria-pressed="true" class="is-active">Whole bean</button>
+              <button type="button" data-value="filter" aria-pressed="false">Filter</button>
+              <button type="button" data-value="espresso" aria-pressed="false">Espresso</button>
+              <button type="button" data-value="cafetiere" aria-pressed="false">Cafetière</button>
+              <span class="segmented__thumb" aria-hidden="true"></span>
+            </div>
+          </fieldset>
+          <div class="builder__summary">
+            <p class="builder__sentence" data-sub-sentence></p>
+            <div class="builder__price">
+              <span class="builder__amount">£<span data-sub-price>0.00</span></span>
+              <span class="sc">per delivery</span>
+            </div>
+            <dl class="builder__breakdown">
+              <div><dt class="sc">Saving</dt><dd data-sub-saving>—</dd></div>
+              <div><dt class="sc">Roughly per month</dt><dd data-sub-month>—</dd></div>
+              <div><dt class="sc">First roast</dt><dd data-sub-first>—</dd></div>
+            </dl>
+            <button type="submit" class="btn btn--accent"><span>Start subscription</span></button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 06 FARM TO CUP (pinned horizontal) -->
+    <section class="journey" id="farm-to-cup" aria-labelledby="journey-title">
+      <div class="journey__pin" data-journey>
+        <div class="journey__top">
+          <header class="section-head">
+            <span class="section-head__num">06</span>
+            <span class="section-head__rule"></span>
+            <p class="section-head__label sc">From farm to cup</p>
+          </header>
+          <div class="journey__progress" aria-hidden="true"><span data-journey-bar></span></div>
+        </div>
+        <div class="journey__ghost" aria-hidden="true" data-journey-ghost>cherry — parchment — green — roast — cup</div>
+        <div class="journey__track" data-journey-track>
+          <div class="journey__intro">
+            <h2 class="display" id="journey-title">Nine months, <em>seven hands,</em> one cup.</h2>
+            <p>The coffee in your bag was a red cherry on a branch last winter. This is roughly what happened to it in between.</p>
+          </div>
+          <article class="stage">
+            <span class="stage__num">01</span>
+            <h3 class="stage__title">Picked <em>ripe</em></h3>
+            <p class="stage__when sc">November — January</p>
+            <p>Cherries are hand-picked in four or five passes over the same trees, only the deep red ones each time. A good picker brings in around 60 kg a day.</p>
+            <svg class="stage__art" viewBox="0 0 160 120" aria-hidden="true"><path d="M20 100 C60 80 90 40 140 20" /><path d="M70 66 C66 54 74 46 82 50" /><circle cx="62" cy="78" r="11" /><circle cx="86" cy="62" r="9" /><circle cx="108" cy="46" r="10" /><path d="M118 28 C130 18 146 22 150 30 C140 34 128 34 118 28Z" /></svg>
+          </article>
+          <article class="stage">
+            <span class="stage__num">02</span>
+            <h3 class="stage__title">Fermented &amp; <em>washed</em></h3>
+            <p class="stage__when sc">Day 1 — 3</p>
+            <p>Pulped the same evening, then left in tanks for 36 to 72 hours while the mucilage breaks down. This is where a lot of the fruit you taste is decided.</p>
+            <svg class="stage__art" viewBox="0 0 160 120" aria-hidden="true"><path d="M20 40 H140 V100 H20Z" /><path d="M20 58 C40 52 60 64 80 58 C100 52 120 64 140 58" /><circle cx="50" cy="78" r="3" /><circle cx="78" cy="86" r="3" /><circle cx="104" cy="74" r="3" /><circle cx="122" cy="88" r="3" /></svg>
+          </article>
+          <article class="stage">
+            <span class="stage__num">03</span>
+            <h3 class="stage__title">Dried on <em>raised beds</em></h3>
+            <p class="stage__when sc">14 — 21 days</p>
+            <p>Turned by hand every hour, covered at midday and overnight, until the parchment is down to about 11% moisture and rattles when you shake it.</p>
+            <svg class="stage__art" viewBox="0 0 160 120" aria-hidden="true"><path d="M10 60 H150" /><path d="M30 60 V104 M130 60 V104" /><path d="M14 56 C40 48 120 48 146 56" /><circle cx="120" cy="22" r="10" /><path d="M120 4 V8 M120 36 V40 M102 22 H106 M134 22 H138" /></svg>
+          </article>
+          <article class="stage">
+            <span class="stage__num">04</span>
+            <h3 class="stage__title">Milled &amp; <em>shipped</em></h3>
+            <p class="stage__when sc">6 — 10 weeks at sea</p>
+            <p>Hulled, graded by size and density, sorted by hand, then packed in lined jute and shipped to Felixstowe. We cup every lot again when it lands.</p>
+            <svg class="stage__art" viewBox="0 0 160 120" aria-hidden="true"><path d="M14 74 H146 L130 100 H30Z" /><path d="M40 74 V44 H84 V74 M84 74 V54 H120 V74" /><path d="M10 108 C30 100 50 116 70 108 C90 100 110 116 130 108 C140 104 146 106 150 108" /></svg>
+          </article>
+          <article class="stage">
+            <span class="stage__num">05</span>
+            <h3 class="stage__title">Roasted on a <em>Tuesday</em></h3>
+            <p class="stage__when sc">9 — 11 minutes</p>
+            <p>Twelve kilos at a time in a fifteen-kilo drum. We drop light roasts about ninety seconds after first crack, and log every batch so it's the same next week.</p>
+            <svg class="stage__art" viewBox="0 0 160 120" aria-hidden="true"><circle cx="70" cy="62" r="34" /><circle cx="70" cy="62" r="20" /><path d="M104 62 H146 M126 62 V30 H146" /><path d="M48 104 H92 M58 96 V104 M82 96 V104" /></svg>
+          </article>
+          <article class="stage">
+            <span class="stage__num">06</span>
+            <h3 class="stage__title">Rested &amp; <em>cupped</em></h3>
+            <p class="stage__when sc">Day 2 — 5 after roast</p>
+            <p>Every batch is cupped blind against the last one before it's bagged. If it isn't as good, it goes into the staff tin and we roast again.</p>
+            <svg class="stage__art" viewBox="0 0 160 120" aria-hidden="true"><path d="M40 50 H112 V82 C112 98 98 106 76 106 C54 106 40 98 40 82Z" /><path d="M112 58 C128 58 128 78 112 78" /><path d="M64 40 C58 30 70 26 64 16 M84 40 C78 30 90 26 84 16" /></svg>
+          </article>
+          <article class="stage stage--last">
+            <span class="stage__num">07</span>
+            <h3 class="stage__title">In your <em>kitchen</em></h3>
+            <p class="stage__when sc">Best within 6 weeks</p>
+            <p>Keep it in the bag, sealed, out of the fridge. Grind just before you brew. Then tell us what you think — we read every reply to the tasting card.</p>
+            <a href="#shop" class="btn btn--line btn--sm"><span>Back to the shop</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 FAQ -->
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <header class="section-head">
+        <span class="section-head__num">07</span>
+        <span class="section-head__rule"></span>
+        <p class="section-head__label sc">Questions</p>
+      </header>
+      <div class="faq__grid">
+        <h2 class="display reveal-lines" id="faq-title">Things people <em>ask</em> at the bar.</h2>
+        <div class="accordion" data-accordion>
+          <div class="acc">
+            <h3><button type="button" class="acc__btn" aria-expanded="false" aria-controls="acc-1" id="acc-1-btn"><span class="acc__n sc">a</span>When do you roast, and when will my coffee arrive?<span class="acc__icon" aria-hidden="true"></span></button></h3>
+            <div class="acc__panel" id="acc-1" role="region" aria-labelledby="acc-1-btn"><div class="acc__inner"><p>We roast every Tuesday. Orders placed before midnight on Monday go out on Wednesday morning by Royal Mail Tracked 48, so most arrive Thursday or Friday. Orders after that wait for the next roast — we'd rather you got it fresh than fast.</p></div></div>
+          </div>
+          <div class="acc">
+            <h3><button type="button" class="acc__btn" aria-expanded="false" aria-controls="acc-2" id="acc-2-btn"><span class="acc__n sc">b</span>Should I buy whole bean or ground?<span class="acc__icon" aria-hidden="true"></span></button></h3>
+            <div class="acc__panel" id="acc-2" role="region" aria-labelledby="acc-2-btn"><div class="acc__inner"><p>Whole bean, if you have any kind of grinder — ground coffee loses a lot of its aromatics within a few days. If you don't, we'll grind it on the day for filter, espresso or cafetière. Just pick it at checkout.</p></div></div>
+          </div>
+          <div class="acc">
+            <h3><button type="button" class="acc__btn" aria-expanded="false" aria-controls="acc-3" id="acc-3-btn"><span class="acc__n sc">c</span>Is the packaging recyclable?<span class="acc__icon" aria-hidden="true"></span></button></h3>
+            <div class="acc__panel" id="acc-3" role="region" aria-labelledby="acc-3-btn"><div class="acc__inner"><p>The bags are a single-material LDPE pouch with a paper sleeve, so both go in most supermarket soft-plastics and kerbside paper bins. The postal boxes are unbleached card with paper tape. Bring empty bags back to the arch and we'll give you 50p off a coffee.</p></div></div>
+          </div>
+          <div class="acc">
+            <h3><button type="button" class="acc__btn" aria-expanded="false" aria-controls="acc-4" id="acc-4-btn"><span class="acc__n sc">d</span>How do I pause or change my subscription?<span class="acc__icon" aria-hidden="true"></span></button></h3>
+            <div class="acc__panel" id="acc-4" role="region" aria-labelledby="acc-4-btn"><div class="acc__inner"><p>From your account, any time up to the Sunday before a roast. You can skip a single delivery, pause indefinitely, or change the grind and frequency. No forms, no phone calls, no exit survey.</p></div></div>
+          </div>
+          <div class="acc">
+            <h3><button type="button" class="acc__btn" aria-expanded="false" aria-controls="acc-5" id="acc-5-btn"><span class="acc__n sc">e</span>Do you supply cafés and offices?<span class="acc__icon" aria-hidden="true"></span></button></h3>
+            <div class="acc__panel" id="acc-5" role="region" aria-labelledby="acc-5-btn"><div class="acc__inner"><p>We work with nineteen cafés, mostly in south and east London, and a handful of offices. We only take on accounts we can visit for training, so we're limited to within an hour of the arch. Write to wholesale@ferment.co with a little about your place.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 08 FOOTER -->
+  <footer class="footer" id="visit" aria-labelledby="visit-title">
+    <div class="footer__grid">
+      <div class="footer__news">
+        <p class="section-head__num">08</p>
+        <h2 class="footer__title" id="visit-title">A short letter, <em>once a month.</em></h2>
+        <p>New lots before they hit the shop, the odd recipe, and the occasional cupping invite. Unsubscribing is one click.</p>
+        <form class="newsletter" data-newsletter novalidate>
+          <label for="nl-email" class="sc">Email address</label>
+          <div class="newsletter__row">
+            <input id="nl-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required />
+            <button type="submit" class="newsletter__submit" aria-label="Subscribe to the newsletter">Sign up</button>
+          </div>
+          <p class="newsletter__error" data-nl-error role="alert"></p>
+        </form>
+      </div>
+      <div class="footer__col">
+        <p class="sc footer__label">The arch</p>
+        <address>Arch 14, Druid Street<br />Bermondsey, London SE1 2HH</address>
+        <p><a href="mailto:hello@ferment.co" class="link">hello@ferment.co</a><br /><a href="tel:+442071234567" class="link">020 7123 4567</a></p>
+      </div>
+      <div class="footer__col">
+        <p class="sc footer__label">Opening hours</p>
+        <dl class="hours">
+          <div><dt>Mon — Tue</dt><dd>Roasting, closed</dd></div>
+          <div><dt>Wed — Fri</dt><dd>8:00 — 15:00</dd></div>
+          <div><dt>Saturday</dt><dd>9:00 — 16:00</dd></div>
+          <div><dt>Sunday</dt><dd>10:00 — 14:00</dd></div>
+        </dl>
+        <p class="hours__status" data-open-status></p>
+      </div>
+      <div class="footer__col">
+        <p class="sc footer__label">Elsewhere</p>
+        <ul class="footer__links">
+          <li><a href="#shop" class="link">Shop</a></li>
+          <li><a href="#subscribe" class="link">Subscriptions</a></li>
+          <li><a href="#brew" class="link">Brew guides</a></li>
+          <li><a href="#faq" class="link">Wholesale</a></li>
+          <li><a href="#top" class="link">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__wordmark" aria-hidden="true">
+      <span>Ferment</span><em>&amp;</em><span>Co.</span>
+    </div>
+    <div class="footer__base">
+      <p>© 2026 Ferment &amp; Co. Roasters Ltd.</p>
+      <p>A portfolio demo — this roastery and its shop are fictional.</p>
+      <button type="button" class="link back-top" data-back-top>Back to top</button>
+    </div>
+  </footer>
+
+  <!-- Cart drawer -->
+  <div class="cart-overlay" data-cart-overlay></div>
+  <aside class="cart" id="cart" aria-label="Your bag" aria-hidden="true" data-cart>
+    <header class="cart__head">
+      <h2 class="cart__title">Your bag <span class="sc" data-cart-items-label>0 items</span></h2>
+      <button type="button" class="cart__close" data-cart-close aria-label="Close bag">Close</button>
+    </header>
+    <div class="cart__ship">
+      <p data-ship-msg>Spend £30 for free delivery.</p>
+      <div class="cart__ship-bar"><span data-ship-bar></span></div>
+    </div>
+    <ul class="cart__list" data-cart-list></ul>
+    <div class="cart__empty" data-cart-empty>
+      <p class="cart__empty-title">Nothing in here <em>yet.</em></p>
+      <p>Tuesday's roast is on the shelf.</p>
+      <a href="#shop" class="btn btn--line btn--sm" data-cart-close><span>Browse the shop</span></a>
+    </div>
+    <footer class="cart__foot">
+      <dl class="cart__totals">
+        <div><dt>Subtotal</dt><dd data-cart-subtotal>£0.00</dd></div>
+        <div><dt>Delivery</dt><dd data-cart-shipping>£0.00</dd></div>
+        <div class="cart__grand"><dt>Total</dt><dd data-cart-total>£0.00</dd></div>
+      </dl>
+      <button type="button" class="btn btn--solid btn--block" data-checkout><span>Checkout</span></button>
+      <p class="cart__note">Orders before Monday midnight ship with this week's roast.</p>
+    </footer>
+  </aside>
+
+  <!-- Toasts -->
+  <div class="toasts" data-toasts aria-live="polite" aria-atomic="false"></div>
+</body>
+</html>

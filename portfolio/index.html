@@ -6,6 +6,7 @@
 <title>Plexium Portfolio — Websites &amp; Desktop Apps</title>
 <meta name="description" content="Plexium portfolio of websites and desktop apps: real project previews, pricing, process, design, motion and interaction.">
 <meta name="theme-color" content="#0d0c0b">
+<link rel="icon" type="image/png" href="../assets/Icons/dark.png">
 <meta property="og:site_name" content="Plexium">
 <meta property="og:title" content="Plexium Portfolio — Websites &amp; Desktop Apps">
 <meta property="og:description" content="Websites and desktop apps by Plexium, with project previews, pricing and process.">
@@ -13,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap">
+<link rel="stylesheet" href="work-themes.css">
 <style>
 /* ============ tokens: warm charcoal + one clean orange (dark is the default) ============ */
 :root{
@@ -169,7 +171,7 @@ html.custom-cursor,html.custom-cursor body,html.custom-cursor body *{cursor:none
 .site-nav{position:fixed;z-index:1200;left:0;right:0;top:14px;display:flex;justify-content:center;pointer-events:none;padding:0 16px}
 .dock{display:none;position:fixed;z-index:1300;left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom));justify-content:center;pointer-events:none;padding:0 12px}
 .site-nav .gnav,.dock .gnav{pointer-events:auto}
-.gnav{--g-bg:rgba(30,26,22,.5);--g-rim:rgba(255,255,255,.2);--g-lens:rgba(255,255,255,.14);
+.gnav{--g-bg:rgba(30,26,22,.74);--g-rim:rgba(255,255,255,.2);--g-lens:rgba(255,255,255,.14);
   position:relative;display:inline-flex;align-items:center;gap:2px;padding:5px;border-radius:999px;isolation:isolate;user-select:none;-webkit-tap-highlight-color:transparent}
 :root[data-theme="light"] .gnav{--g-bg:rgba(255,255,255,.62);--g-rim:rgba(255,255,255,.95);--g-lens:rgba(255,255,255,.95)}
 @media (prefers-color-scheme:light){:root:not([data-theme]) .gnav{--g-bg:rgba(255,255,255,.62);--g-rim:rgba(255,255,255,.95);--g-lens:rgba(255,255,255,.95)}}
@@ -310,7 +312,7 @@ html.custom-cursor,html.custom-cursor body,html.custom-cursor body *{cursor:none
 .pricing{background:linear-gradient(180deg,var(--sec1),var(--sec2))}
 .pr-ctrl{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
 .pr-ctrl .segmented{width:min(100%,260px)}
-.pr-ctrl .segmented.cur{width:min(100%,320px)}
+.pr-ctrl .segmented.cur{width:min(100%,220px)}
 .tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .tier{--mx:50%;--my:0%;position:relative;display:flex;flex-direction:column;gap:14px;padding:26px;border-radius:30px;overflow:hidden;background:var(--glass-strong);border:1px solid var(--glass-border);
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:transform 260ms var(--ease),box-shadow 260ms ease,border-color 260ms}
@@ -392,6 +394,7 @@ html.custom-cursor,html.custom-cursor body,html.custom-cursor body *{cursor:none
 /* ============ footer ============ */
 .footer{position:relative;z-index:2;color:var(--soft);padding:0 0 calc(30px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(10,8,7,.8),rgba(8,7,6,.96))}
 :root[data-theme="light"] .footer{background:linear-gradient(180deg,rgba(236,226,214,.7),rgba(226,214,200,.92))}
+@media (prefers-color-scheme:light){:root:not([data-theme]) .footer{background:linear-gradient(180deg,rgba(236,226,214,.7),rgba(226,214,200,.92))}}
 .halftone{position:relative;width:100%;height:clamp(120px,31vw,440px);margin-top:-1px;cursor:crosshair}
 #halftone{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
 .foot-row{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:.86rem;padding-top:22px}
@@ -530,6 +533,8 @@ html.custom-cursor,html.custom-cursor body,html.custom-cursor body *{cursor:none
 
 </style>
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light')document.documentElement.dataset.theme='light';else if(t==='auto')document.documentElement.removeAttribute('data-theme')}catch(e){}</script>
+<link rel="stylesheet" href="socials.css">
+<link rel="stylesheet" href="mobile.css">
 </head>
 <body>
 
@@ -632,10 +637,10 @@ html.custom-cursor,html.custom-cursor body,html.custom-cursor body *{cursor:none
 
 <section class="section pricing" id="pricing">
     <div class="wrap">
-    <div class="sec-head reveal"><h2>Pricing.</h2><p>Starting ranges for websites and apps. Every price shows in dinars, pounds and dollars.</p></div>
+    <div class="sec-head reveal"><h2>Pricing.</h2><p>Starting ranges for websites and apps. Every price shows in pounds and dollars.</p></div>
     <div class="pr-ctrl reveal">
       <div class="segmented" data-liquid id="svcTabs"><button type="button" data-service="web" class="active">Websites</button><button type="button" data-service="app">Apps</button></div>
-      <div class="segmented cur" data-liquid id="curTabs"><button type="button" data-cur="dzd" class="active">DZD</button><button type="button" data-cur="gbp">GBP</button><button type="button" data-cur="usd">USD</button></div>
+      <div class="segmented cur" data-liquid id="curTabs"><button type="button" data-cur="gbp" class="active">GBP</button><button type="button" data-cur="usd">USD</button></div>
     </div>
     <div class="tiers" id="tiers"></div>
     <div class="delivery reveal"><div><strong>Delivery.</strong> <span id="deliveryCopy"></span></div><pre class="ascii delivery-bar" id="deliveryBar" aria-hidden="true"></pre></div>
@@ -647,12 +652,12 @@ html.custom-cursor,html.custom-cursor body,html.custom-cursor body *{cursor:none
       <div class="range-wrap" id="rangeWrap">
         <div class="range-track"><div class="range-fill"></div></div>
         <div class="range-thumb"></div>
-        <input type="range" id="budget" min="5000" max="150000" step="500" value="15000" aria-label="Your budget in dinars">
+        <input type="range" id="budget" min="4800" max="150000" step="300" value="15000" aria-label="Your budget">
       </div>
       <div class="range-ends"><span id="rMin"></span><span id="rMax"></span></div>
       <p class="budget-fit" id="fit" aria-live="polite"></p>
     </div>
-    <p class="fx-note">£1 ≈ 300 DZD · $1.3337 per £1 (27 Oct 2026).</p>
+    <p class="fx-note">$1.3337 per £1 (27 Oct 2026).</p>
   </div>
 </section>
 
@@ -688,9 +693,10 @@ html.custom-cursor,html.custom-cursor body,html.custom-cursor body *{cursor:none
         <h2>Let’s build yours.</h2>
         <p>Tell us what the site or app needs to do. You get a plan and a price back.</p>
         <div class="c-links">
-          <a class="c-row" href="https://www.instagram.com/plodroid" target="_blank" rel="noopener"><span><small>Instagram</small>@plodroid</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:12px"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
-          <div class="c-row"><span><small>Discord</small>plodroid2</span><button class="c-copy" id="discordOpen" type="button">Copy &amp; open</button></div>
-          <div class="c-row"><span><small>Email</small>housikiki@gmail.com</span><button class="c-copy" type="button" data-copy="housikiki@gmail.com" data-msg="Email copied">Copy</button></div>
+          <a class="c-row soc" data-brand="instagram" href="https://www.instagram.com/plodroid" target="_blank" rel="noopener" aria-label="Instagram @plodroid (opens in a new tab)"><span class="c-ico" aria-hidden="true"><svg class="bi" viewBox="0 0 24 24"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4"/><circle class="ig-flash f" cx="12" cy="12" r="4.3"/><circle class="ig-lens" cx="12" cy="12" r="4.3"/><circle class="ig-dot f" cx="17.5" cy="6.5" r="1.25"/></svg></span><span class="c-txt"><small>Instagram</small>@plodroid</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:12px" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+          <div class="c-row soc" data-brand="discord"><span class="c-ico" aria-hidden="true"><svg class="bi" viewBox="0 0 24 24"><path class="f" d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.009c.12.099.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg></span><span class="c-txt"><small>Discord</small>plodroid2</span><button class="c-copy" id="discordOpen" type="button" aria-label="Copy Discord name plodroid2 and open Discord">Copy &amp; open</button></div>
+          <div class="c-row soc" data-brand="slack"><span class="c-ico" aria-hidden="true"><svg class="bi" viewBox="0 0 24 24"><path class="f sl sl-a" d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zm1.271 0a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313z"/><path class="f sl sl-b" d="M8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zm0 1.271a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312z"/><path class="f sl sl-c" d="M18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zm-1.268 0a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312z"/><path class="f sl sl-d" d="M15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zm0-1.268a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg></span><span class="c-txt" title="Hack Club Slack: @plodroid"><small>Hack Club Slack</small>@plodroid</span><button class="c-copy" type="button" data-copy="plodroid" data-msg="Slack name copied: plodroid" data-slack aria-label="Copy Slack name plodroid and open the Hack Club Slack">Copy &amp; open</button></div>
+          <div class="c-row soc" data-brand="email"><span class="c-ico" aria-hidden="true"><svg class="bi" viewBox="0 0 24 24"><clipPath id="mClipC"><rect width="24" height="6.4"/></clipPath><g clip-path="url(#mClipC)"><rect class="m-letter" x="6.4" y="7.2" width="11.2" height="9" rx="1.3"/></g><rect x="2.4" y="6" width="19.2" height="13.4" rx="2.8"/><path class="m-flap" d="M3.7 7.4 12 12.6l8.3-5.2"/></svg></span><span class="c-txt"><small>Email</small>housikiki@gmail.com</span><button class="c-copy" type="button" data-copy="housikiki@gmail.com" data-msg="Email copied" aria-label="Copy email address">Copy</button></div>
         </div>
         <div class="poster-meta"><span><b id="clock">DZ --:--</b> local time</span><span>GitHub <a href="https://github.com/plodroid" target="_blank" rel="noopener"><b>@plodroid</b></a></span></div>
       </div>
@@ -713,13 +719,14 @@ html.custom-cursor,html.custom-cursor body,html.custom-cursor body *{cursor:none
   <div class="halftone"><canvas id="halftone" role="img" aria-label="PLEXIUM"></canvas></div>
   <div class="wrap"><div class="foot-row">
     <span>© 2026 Plexium</span>
-    <div class="foot-links"><div class="foot-socials"><a class="foot-ico" href="https://www.instagram.com/plodroid" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" class="fillme"/></svg></a><a class="foot-ico" href="https://github.com/plodroid" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a><a class="foot-ico" href="https://www.youtube.com/@plodroid" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.4v5.2l4.5-2.6z" class="fillme"/></svg></a><button class="foot-ico" id="footDiscord" type="button" aria-label="Discord: copy username plodroid2" title="Discord: plodroid2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 6.2c1.4-.6 2.8-.9 4.5-.9s3.1.3 4.5.9c1.8 2.7 2.7 5.4 2.8 8.6-1.3 1-2.6 1.6-4 2l-.9-1.5c.5-.2 1-.4 1.4-.7l-.4-.3c-2.2 1-4.7 1-6.9 0l-.4.3c.4.3.9.5 1.4.7l-.9 1.5c-1.4-.4-2.7-1-4-2 .1-3.2 1-5.9 2.8-8.6z"/><circle cx="9.4" cy="12" r=".9" class="fillme"/><circle cx="14.6" cy="12" r=".9" class="fillme"/></svg></button><a class="foot-ico" href="mailto:housikiki@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="3.5"/><path d="m4.5 8 7.5 5.5L19.5 8"/></svg></a></div><a class="foot-top" href="#top" data-go="top">Back to top</a></div>
+    <div class="foot-links"><div class="foot-socials"><a class="foot-ico soc" data-brand="instagram" href="https://www.instagram.com/plodroid" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4"/><circle class="ig-flash f" cx="12" cy="12" r="4.3"/><circle class="ig-lens" cx="12" cy="12" r="4.3"/><circle class="ig-dot f" cx="17.5" cy="6.5" r="1.25"/></svg></a><a class="foot-ico" href="https://github.com/plodroid" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a><a class="foot-ico" href="https://www.youtube.com/@plodroid" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><button class="foot-ico soc" data-brand="discord" id="footDiscord" type="button" aria-label="Discord: copy username plodroid2 and open Discord" title="Discord: plodroid2"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.009c.12.099.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg></button><button class="foot-ico soc" data-brand="slack" type="button" data-copy="plodroid" data-msg="Slack name copied: plodroid" data-slack aria-label="Hack Club Slack: copy username plodroid and open Slack" title="Hack Club Slack: @plodroid"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path class="f sl sl-a" d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zm1.271 0a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313z"/><path class="f sl sl-b" d="M8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zm0 1.271a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312z"/><path class="f sl sl-c" d="M18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zm-1.268 0a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312z"/><path class="f sl sl-d" d="M15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zm0-1.268a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg></button><a class="foot-ico soc" data-brand="email" href="mailto:housikiki@gmail.com" aria-label="Email" title="Email"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><clipPath id="mClipF"><rect width="24" height="6.4"/></clipPath><g clip-path="url(#mClipF)"><rect class="m-letter" x="6.4" y="7.2" width="11.2" height="9" rx="1.3"/></g><rect x="2.4" y="6" width="19.2" height="13.4" rx="2.8"/><path class="m-flap" d="M3.7 7.4 12 12.6l8.3-5.2"/></svg></a></div><a class="foot-top" href="#top" data-go="top">Back to top</a></div>
   </div></div>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="work-themes.js"></script>
 <script>
 (() => {
   const LAND_B64 = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADg/wEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADA/v8/AOD//z8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+///D/////5//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPAH/j/+//////8PAAAAgB0AAHgAAAAAAH8AAAAAAAAAAAAAAAAAAAAAAAAAAOD//wP8//////8BAACAfx4AAAAAAAAAAP4AAAAAAAAAAAAAAAAAAAAAAAA4+I73//n///////8AAAAAfwAAAAAAAAAAAAAfAAAAAAAAAAAAAAAAAAAAAOAQACDwP4D///////8BAAAAPAQAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAADzAgPP5H8D//////38AAAAAAAAAAAAA4AEAAAD+DwAAAAAAAAAAAAAAAAAAAIC/g7PfBwAA/v////8AAAAAAAAAAADgBwAAwP//PwAA4B8AAAAAAAAAAAAAAAAMAAB8AgAA+P////8AAAAAAAAAAABwAAAA/P//AwAAAAAAAAAAAAAAAAAAAP8Ahvc5OwAA8P///38AAAAAAAAAAAAcAADg////34cHAAcAAAAAAAAAAAAAgN9/xzf8RwAA4P///z8AAAAAAAAAAAAPAB7g//////8fgD8AAAAAAQAAAAAAAO//B3f8/wsA4P///z8AAAAAAAAAAAAPAG////////8f2f8HAAAAAAD4HwAAAAD4H/D4/38A4P///xMAAAAAAPAHAAAAgN//////////////DwAAAAD+///h/4//H+/Bg/8BwP7//w8AAAAAwP8fAAAAj9///////////////88/A+D///////8DB8TPB/4AAP///wAAAAAA8P//AwDjf77/////////////////DwD////////////vh/kPwP//BwAAAAAA/P//H/P//5//////////////////34H8////////////Afw/gP//AQAQAAAA/v8fH////+///////////////////vD///////////9fAPwYgP8PAOA/AAAA/+N/8P//////////////////////QID4///////////Pw/0DAP8HAMAfAACA//F//v////////////////////8/AAP4///////////BBPAHAP4HAAAAAADg//z///////////////////////9/AID///////////8AQ4ABAPwBAAAAAAD8P/7///////////////////////9fAMD//////////z8AwA8AAPgBAAAAAAD+H/7/////////////////////Of8BAID///z//////z8AwD8AAMABAAAAAAD+P/z///////////////////9/wH8AAAD8MwD//////x8AwH8MAAAAAAAAAAD+P2D///////////////////95cAAAAACAAwD8/////38AwP8eAAAAAAAAgAGcH/D//////////////////wEAOAAAAADADgDA/////38AgP8/AAAAAAAAwANAH/T//////////////////wAAfgAAAAAwAAAA//////8PgP8/AAAAAAAAwAFwD/7/////////////////PwAAfwAAAAAGAAAA//////8/wP//AAAAAAAAwAOwA/7/////////////////DwCAPwAAAIAAAAAA/v//////8///BwAAAAAAOAcgcP//////////////////HwAAHwAAAAAAAACA+P//////4///DwAAAAAAOA74/////////////////////wUADwAAAAAAAAAA8P//////4///DwAAAAAAGD///////////////////////wUAAwAAAAAAAAAA8P//////7///FwAAAAAAAB///////////////////////wUAAgAAAAAAAAAA0P//////////DAAAAAAAgOH//////////////////////w0AAAAAAAAAAAAAYP////////8xLAAAAAAAAPz//////////////////////wwAAAAAAAAAAAAAAP7//////38HfgAAAAAAgP///////////////////////wQAAAAAAAAAAAAAAP3///////8HUAAAAAAAAP7/////////////////////fwQAAAAAAAAAAAAAAP////////+XAAAAAAAAAPz///93/D/+////////////PwwAAAAAAAAAAAAAAP////////9/AAAAAAAAAPj//f9j/g/+////////////HwAAAAAAAAAAAAAAAP////////8MAAAAAAAAAPj/+P8B/Mf/////////////DwQAAAAAAAAAAAAAAP///////z8AAAAAAAAAcPzH8/8A8I//////////////Bx4AAAAAAAAAAAAAAP///////x8AAAAAAAAA+H+Aw/8AwA/+//////////9/AA8AAAAAAAAAAAAAAP///////x8AAAAAAAAA+D8Aj//w4R/8//////////8/AAAAAAAAAAAAAAAAAP///////wMAAAAAAAAA+B8wuE/+/z/+/////////98fAAMAAAAAAAAAAAAAAP///////wMAAAAAAAAA+A8wEMf//x/+/////////0cOAAMAAAAAAAAAAAAAAP7//////wEAAAAAAAAA+A8AAM7//x/8/////////wMOAAEAAAAAAAAAAAAAAP7//////wAAAAAAAAAA+AcABob//z/8/////////zccwAEAAAAAAAAAAAAAAPz//////wAAAAAAAAAAQOB/AAQ2/////////////x8c8AEAAAAAAAAAAAAAAPj//////wAAAAAAAAAAQPx/AAAA/////////////w8Y/gEAAAAAAAAAAAAAAPD/////fwAAAAAAAAAA4P8/AAAA/////////////w+EGwAAAAAAAAAAAAAAAMD/////HwAAAAAAAAAA8P9/AACA/////////////x/AAwAAAAAAAAAAAAAAAID/////DwAAAAAAAAAA+P//BwaA/////////////x/AAAAAAAAAAAAAAAAAAID9////BwAAAAAAAAAA/P//D3+E/////////////z9AAAAAAAAAAAAAAAAAAAD5////BwAAAAAAAAAA/P//f////////////////x8AAAAAAAAAAAAAAAAAAADy/x8GBgAAAAAAAAAA/P/////v/8///////////z8AAAAAAAAAAAAAAAAAAAD0/w8ABgAAAAAAAAAA/v////+//4///////////z8AAAAAAAAAAAAAAAAAAADu/wcADgAAAAAAAACA//////8f/x/+/////////x8AAAAAAAAAAAAAAAAAAACI/wcALAAAAAAAAADA//////8//z/g/////////w8AAAAAAAAAAAAAAAAAAACQ/wcACAAAAAAAAADg//////9//r+A/////////wcAAAAAAAAAAAAAAAAAAAAQ/wMAAAAAAAAAAADg//////9//n8cgP///////ycAAAAAAAAAAAAAAAAAAAAA/gMAAAAAAAAAAADw////////+P9/AP///////xEAAAAAAAAAAAAAAAAAAAAA/AMAHQAAAAAAAADw////////+P//APz/f///fxAAAAAAAAAAAAAAAAAAAAAA+AcAYAAAAAAAAAD4////////+f9/APz/B///BgAAAAAAAAAAAAAAAAAAAAAA/AccgAEAAAAAAADw////////8f9/AOD/B/5/AAAAAAAAAAAAAAAAAQAAAAAA+A8eADgAAAAAAADw////////4f8/AOD/Afw/BgAAAAAAAAAAAAAAAAAAAAAA8J8PAPwCAAAAAADw////////4/8fAOD/APw/AgAAAAAAAAAAAAAAAAAAAAAAgP8PAAAAAAAAAADw////////x/8HAOB/APx/ADAAAAAAAAAAAAAAAAAAAAAAAP4PAAAAAAAAAAD4////////h/8BAOA/APz/ADAAAAAAAAAAAAAAAAAAAAAAAID/AAAAAAAAAAD4////////j/8AAMAPAMD/ATAAAAAAAAAAAAAAAAAAAAAAAAD/AQAAAAAAAAD4////////nx8AAMAPAMD/ATAAAAAAAAAAAAAAAAAAAAAAAAD8AAAAAAAAAAD4////////vwcAAIAPAMD/AcAAAAAAAAAAAAAAAAAAAAAAAADgAQAAAAAAAAD4////////fwAAAIAPAMD8AQABAAAAAAAAAAAAAAAAAAAAAADAAAgAAAAAAADw////////f2AAAAAPAID4AUACAAAAAAAAAAAAAAAAAAAAAADAAe9TAAAAAADg/////////34AAAAPAEBwAAgAAAAAAAAAAAAAAAAAAAAAAAAAE+9/AAAAAADA/////////38AAAAXAEAgAAQCAAAAAAAAAAAAAAAAAAAAAAAAz///AAAAAACA/////////z8AAAASAMAAAIACAAAAAAAAAAAAAAAAAAAAAAAAyP//AQAAAACA/////////z8AAAAwAIAAAEAHAAAAAAAAAAAAAAAAAAAAAAAAgP//AwAAAAAA/v///////x8AAAAwAAADAAMBAAAAAAAAAAAAAAAAAAAAAAAAwP//fwAAAAAA/A/+/////x8AAAAAAAAHAAcAAAAAAAAAAAAAAAAAAAAAAAAAgP///wAAAAAAEAD8/////w8AAAAAADAGwAcAAAAAAAAAAAAAAAAAAAAAAAAAgP///wEAAAAAAADA/////wcAAAAAAGAG4AEAAAAAAAAAAAAAAAAAAAAAAAAA4P///wEAAAAAAADA/////wMAAAAAAMAM+AMAAAAAAAAAAAAAAAAAAAAAAAAA4P///wMAAAAAAADg/////wEAAAAAAIAL/gMQAAAAAAAAAAAAAAAAAAAAAAAA8P///wMAAAAAAADg////fwAAAAAAAIAH/vMQAAAAAAAAAAAAAAAAAAAAAAAA8P///wcAAAAAAADg////PwAAAAAAAAAP/gMAAQAAAAAAAAAAAAAAAAAAAAAA+P///38AAAAAAADg////PwAAAAAAAAAO/DmAAwAAAAAAAAAAAAAAAAAAAAAA+P///38BAAAAAADA////HwAAAAAAAAA+/DkA8gAAAAAAAAAAAAAAAAAAAAAA8P////8fAAAAAACA////DwAAAAAAAAA8wChE/gcAAAAAAAAAAAAAAAAAAAAA+P////8/AAAAAACA////BwAAAAAAAAA4AEAA8B8AAAAAAAAAAAAAAAAAAAAA+P//////AQAAAAAA////BwAAAAAAAAAwAEAAxD8NAAAAAAAAAAAAAAAAAAAA+P//////AQAAAAAA////BwAAAAAAAADAAQAAxP+AAAAAAAAAAAAAAAAAAAAA8P//////AQAAAAAA/v//BwAAAAAAAACAHwAAwH8ABAAAAAAAAAAAAAAAAAAA4P//////AQAAAAAA/v//BwAAAAAAAAAAQFYEAMcAAAAAAAAAAAAAAAAAAAAA4P//////AAAAAAAA/v//DwAAAAAAAAAAAAgBAIABMAAAAAAAAAAAAAAAAAAAwP//////AAAAAAAA/v//DwAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAgP////9/AAAAAAAA/P//DwAAAAAAAAAAAAAAAQQAAAAAAAAAAAAAAAAAAAAAgP////8/AAAAAAAA/v//HyAAAAAAAAAAAACAHwQAAAAAAAAAAAAAAAAAAAAAAP////8fAAAAAAAA/v//HyAAAAAAAAAAAADADwwAAAAAAAAAAAAAAAAAAAAAAP////8fAAAAAAAA////HzAAAAAAAAAAAADsDxwAAAAAAAAAAAAAAAAAAAAAAP7///8fAAAAAAAA////DzgAAAAAAAAAAAD/DxwAAAAAAAAAAAAAAAAAAAAAAPj///8fAAAAAAAA////Dz8AAAAAAAAAAAD/Pz4AAAiAAAAAAAAAAAAAAAAAAOD///8fAAAAAAAA////Ax8AAAAAAAAAAMD//z4AAABAAAAAAAAAAAAAAAAAAMD///8PAAAAAAAA////AB8AAAAAAAAAAMD//z8AAAAAAAAAAAAAAAAAAAAAAMD///8PAAAAAAAA/v9/AB8AAAAAAAAAAOD//38AAAAAAAAAAAAAAAAAAAAAAMD///8PAAAAAAAA/v9/AB8AAAAAAAAAAPz///8BAAEAAAAAAAAAAAAAAAAAAMD///8HAAAAAAAA/P9/gA8AAAAAAAAAgP////8BAAIAAAAAAAAAAAAAAAAAAMD///8DAAAAAAAA/P//gA8AAAAAAAAAwP////8DAAAAAAAAAAAAAAAAAAAAAMD//38AAAAAAAAA/P9/AA8AAAAAAAAAwP////8HAAAAAAAAAAAAAAAAAAAAAOD//x8AAAAAAAAA+P9/AAcAAAAAAAAA4P////8PAAAAAAAAAAAAAAAAAAAAAOD//w8AAAAAAAAA+P8fAAIAAAAAAAAAwP////8fAAAAAAAAAAAAAAAAAAAAAOD//wcAAAAAAAAA+P8fAAAAAAAAAAAA4P////8fAAAAAAAAAAAAAAAAAAAAAOD//wcAAAAAAAAA+P8fAAAAAAAAAAAAwP////8fAAAAAAAAAAAAAAAAAAAAAOD//wcAAAAAAAAA8P8PAAAAAAAAAAAAgP////8/AAAAAAAAAAAAAAAAAAAAAOD//wMAAAAAAAAA4P8HAAAAAAAAAAAAgP////8fAAAAAAAAAAAAAAAAAAAAAPD//wMAAAAAAAAA4P8HAAAAAAAAAAAAgP////8fAAAAAAAAAAAAAAAAAAAAAPD//wEAAAAAAAAAwP8DAAAAAAAAAAAAAP////8fAAAAAAAAAAAAAAAAAAAAAOD//wAAAAAAAAAAwP8BAAAAAAAAAAAAAP8D/P8PAAAAAAAAAAAAAAAAAAAAAPD/fwAAAAAAAAAAwH8AAAAAAAAAAAAAgP8A2P8HAAAAAAAAAAAAAAAAAAAAAPD/OwAAAAAAAAAAgAEAAAAAAAAAAAAAAAcA6P8HAAAAAAAAAAAAAAAAAAAAAPj/BwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwP8DAAACAAAAAAAAAAAAAAAAAPj/BwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8DAAAEAAAAAAAAAAAAAAAAAPz/BwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8DAAAIAAAAAAAAAAAAAAAAAPj/AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGgAAAA4AAAAAAAAAAAAAAAAAPg/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAAAPw/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAPwHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOAAAAALAAAAAAAAAAAAAAAAAPwfAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOAAAIADAAAAAAAAAAAAAAAAAPgHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAMABAAAAAAAAAAAAAAAAAPwHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAAAAAP4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHgAAAAAAAAAAAAAAAAAAP4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAAAAAP4DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8AAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH4AAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAAAIAfAAAAAAAeeADADwAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAAAPD/AADA/////////z8AAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAAgP///wH4//////////8DAAAAAAAAAAAAAAAAAAAAADAfAAAAAAAAAAAAAADw8////wP+////////////AwAAAAAAAAAAAAAAAAAAAHA/AAAAAAAAAAA8//P//////+D/////////////HwAAAAAAAAAAAAAAAAAAAP5+AAAAAAAA5v////////////D//////////////38AAAAAAAAAAAAAAAAAAAB+AAAAAACA/////////////////////////////38AAAAAAAAAYAYA4ON/OPh/AAAAAADw/////////////////////////////x8AAAAAAADwv/EXgP////8fAAAAAADw/////////////////////////////wMAAAAAAPz///////////8HAAAAAAD+/////////////////////////////wAAAAAAAPz//////////z8AAAAAAP///////////////////////////////wAAAADA/////////////wEAAAAA8P///////////////////////////////wAAAACH////////////PwAAAPgA/////////////////////////////////wcAAAAcgP//////////fwAAAP4BwP//////////////////////////////HwAAAAAAAP7//////////wf8wD8AwP//////////////////////////////DwAAAAAA/v////////////8HAAD4////////////////////////////////HwAAAAAA+P//////////////4f///////////////////////////////////wAAAAAA/P///////////////////////////////////////////////////x8A3x8AAP7///////////////////////////////////////////////////8/////f///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////";
@@ -808,9 +815,9 @@ html.custom-cursor,html.custom-cursor body,html.custom-cursor body *{cursor:none
     }
   }
   const WORKS = [
-    { id: "income", t: "Income Tracker", k: "Desktop app", d: "A desktop business tracker for income, projects and financial progress.", h: "https://plexium.rweb.site/assets/incometrackerapp.png", a: "Open preview" },
-    { id: "gelator", t: "Gelator", k: "Website concept", d: "A fictional dessert-shop website with a polished menu, motion, custom cursor interactions and responsive layouts.", h: "https://plodroid.github.io/Gelator/", a: "Open Gelator" },
-    { id: "plexui", t: "PlexUI", k: "Design system", d: "The interface system used across Plexium products: colour, type, Liquid Glass controls, motion and responsive rules.", h: "https://plexium.rweb.site/UI/", a: "Open PlexUI" },
+    { id: "halcyon", t: "Halcyon One", k: "Product launch site", d: "A dark, cinematic launch site for a pair of wireless headphones, built around a real-time 3D headset you can turn and explore.", h: "https://plexium.rweb.site/halcyon/", p: "/portfolio/previews/halcyon.jpg", a: "Open Halcyon" },
+    { id: "ferment", t: "Ferment & Co.", k: "Website concept", d: "A specialty coffee roastery with a working shop and cart, a brew timer and a 3D globe of the farms behind every lot.", h: "https://plexium.rweb.site/ferment/", p: "/portfolio/previews/ferment.jpg", a: "Open Ferment" },
+    { id: "forma", t: "Forma Studio", k: "Studio portfolio", d: "An architecture studio site with an editorial project index and a live 3D massing configurator for stacking buildings.", h: "https://plexium.rweb.site/forma/", p: "/portfolio/previews/forma.jpg", a: "Open Forma" },
     { id: "browser", t: "Plex Browser", k: "Desktop app", d: "A free desktop browser for Windows, macOS and Linux with quick access to AI tools, privacy controls and performance modes.", h: "https://plexium.rweb.site/browser/", a: "Open Plex Browser" }
   ];
   let cursorLabel = null;
@@ -885,6 +892,7 @@ html.custom-cursor,html.custom-cursor body,html.custom-cursor body *{cursor:none
   function setTab(c, btn, _animate) {
     $$(".active", c).forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
+    $$("button", c).forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
     positionLiquid(c, btn);
   }
   const liquids = $$("[data-liquid]");
@@ -950,7 +958,16 @@ html.custom-cursor,html.custom-cursor body,html.custom-cursor body *{cursor:none
   $$("[data-open-settings]").forEach((b) => b.addEventListener("click", () => sheetOpen(true)));
   $$("[data-close]", sheet).forEach((b) => b.addEventListener("click", () => sheetOpen(false)));
   addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && sheet.classList.contains("open")) sheetOpen(false);
+    if (!sheet.classList.contains("open")) return;
+    if (e.key === "Escape") sheetOpen(false);
+    else if (e.key === "Tab") {
+      // keep focus inside the modal settings sheet
+      const f = $$("button:not([hidden])", sheet).filter((b) => b.offsetParent);
+      const i = f.indexOf(document.activeElement), n = f.length;
+      if (!n) return;
+      e.preventDefault();
+      f[(i + (e.shiftKey ? -1 : 1) + n) % n].focus();
+    }
   });
   mark();
   const themeListeners = [];
@@ -1672,7 +1689,7 @@ void main(){
     }
   }
   function paintShot(c, w, done) {
-    const src = PREVIEW[w.id] || (/\.(png|jpe?g|webp)$/i.test(w.h) ? w.h : "");
+    const src = PREVIEW[w.id] || w.p || "";
     if (!src) return;
     const im = new Image();
     im.crossOrigin = "anonymous";
@@ -1724,8 +1741,11 @@ void main(){
       WORKS.forEach((w) => {
         const d = document.createElement("article");
         d.className = "wcard";
+        d.dataset.w = w.id;
         {
           const pc = plate(w, 800, 500);
+          pc.setAttribute("role", "img");
+          pc.setAttribute("aria-label", `${w.t} homepage screenshot`);
           paintShot(pc, w);
           d.append(pc);
         }
@@ -1749,13 +1769,13 @@ void main(){
     p.z+=(cos(p.x/uR)-1.0)*uR;
     float d=distance(uv,uPt);p.z+=uHover*.06*exp(-d*d*14.0);
     gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.0);}`;
-    const FS = `uniform sampler2D uTex;uniform float uHover;uniform vec2 uPt;uniform float uDim;varying vec2 vUv;
+    const FS = `uniform sampler2D uTex;uniform float uHover;uniform vec2 uPt;uniform float uDim;uniform vec3 uBg;varying vec2 vUv;
   void main(){
     vec2 dir=vUv-uPt;float d=length(dir);float w=uHover*exp(-d*d*10.0);vec2 off=dir*w*.025;
     vec3 col=vec3(texture2D(uTex,vUv-off).r,texture2D(uTex,vUv).g,texture2D(uTex,vUv+off).b);
     col*=1.0+uHover*.04*exp(-d*d*8.0);
     if(!gl_FrontFacing)col*=.5;
-    col=mix(col,vec3(.05,.045,.04),uDim);
+    col=mix(col,uBg,uDim);
     vec2 q=abs(vUv-.5)*vec2(${PW.toFixed(1)},${PH.toFixed(1)})-(vec2(${PW.toFixed(1)},${PH.toFixed(1)})*.5-.13);
     float sd=length(max(q,0.0))+min(max(q.x,q.y),0.0)-.13;
     float a=1.0-smoothstep(-.012,.008,sd);
@@ -1767,7 +1787,7 @@ void main(){
         tex.needsUpdate = true;
       });
       tex.anisotropy = Math.min(8, R.capabilities.getMaxAnisotropy());
-      const mat = new THREE.ShaderMaterial({ uniforms: { uTex: { value: tex }, uHover: { value: 0 }, uPt: { value: new THREE.Vector2(0.5, 0.5) }, uDim: { value: 0 }, uR: { value: RAD } }, vertexShader: VS, fragmentShader: FS, transparent: true, side: THREE.DoubleSide });
+      const mat = new THREE.ShaderMaterial({ uniforms: { uTex: { value: tex }, uHover: { value: 0 }, uPt: { value: new THREE.Vector2(0.5, 0.5) }, uDim: { value: 0 }, uBg: { value: new THREE.Vector3(0.05, 0.045, 0.04) }, uR: { value: RAD } }, vertexShader: VS, fragmentShader: FS, transparent: true, side: THREE.DoubleSide });
       const m = new THREE.Mesh(new THREE.PlaneGeometry(PW, PH, 28, 14), mat);
       const a = i / n * Math.PI * 2;
       m.position.set(Math.sin(a) * RAD, 0, Math.cos(a) * RAD);
@@ -1784,16 +1804,19 @@ void main(){
     rim.rotation.x = Math.PI / 2;
     rim.position.y = -1.35;
     ring.add(rim);
-    [[0.2, 0.1], [0.4, 0.04]].forEach((g) => {
+    const halos = [[0.2, 0.1], [0.4, 0.04]].map((g) => {
       const h = new THREE.Mesh(new THREE.TorusGeometry(RAD, g[0], 16, 160), new THREE.MeshBasicMaterial({ color: 16738835, transparent: true, opacity: g[1], blending: THREE.AdditiveBlending, depthWrite: false }));
       h.rotation.x = Math.PI / 2;
       h.position.y = -1.35;
       ring.add(h);
+      return h;
     });
     const floor = new THREE.Mesh(new THREE.RingGeometry(RAD - 0.5, RAD + 0.6, 96, 1), new THREE.MeshBasicMaterial({ color: 16738835, transparent: true, opacity: 0.045, side: THREE.DoubleSide }));
     floor.rotation.x = -Math.PI / 2;
     floor.position.y = -1.37;
     ring.add(floor);
+    const WT = window.WorkThemes;
+    if (WT) WT.init({ R, scene, rim, halos, floor, meshes, sec: wheelSec, RAD, mobile: () => innerWidth <= 820 });
     let W = 0, H = 0, camDist = 6;
     function size() {
       W = pin.clientWidth;
@@ -1839,7 +1862,11 @@ void main(){
         info.classList.add("out");
         setTimeout(fill, 170);
       }
-      [...dots.children].forEach((d, k) => d.classList.toggle("on", k === i));
+      [...dots.children].forEach((d, k) => {
+        d.classList.toggle("on", k === i);
+        d.setAttribute("aria-current", k === i ? "true" : "false");
+      });
+      if (WT) WT.set(w.id);
       active = i;
     }
     show(0);
@@ -1922,6 +1949,7 @@ void main(){
         if (i === active && hit) u.uPt.value.set(lerp(u.uPt.value.x, hit.uv.x, 0.35), lerp(u.uPt.value.y, hit.uv.y, 0.35));
       });
       cursorLabel = overActive ? "Open" : null;
+      if (WT) WT.tick(performance.now());
       R.render(scene, cam);
     });
   })();
@@ -1987,12 +2015,14 @@ void main(){
   };
   const delivery = { web: "Simple websites usually take 1\u20134+ days. Bigger builds can take around 2\u20137+ days.", app: "Simple apps usually take 2\u20133 days. Bigger apps often take 6\u201310 days, with complex work reaching 1\u20132 weeks." };
   let service = "web";
-  let cur = "dzd";
   const fmt = (n) => Math.round(n).toLocaleString("en-US");
-  const conv = { dzd: (v) => fmt(v) + " DZD", gbp: (v) => "\xA3" + fmt(v / 300), usd: (v) => "$" + fmt(v / 300 * GBP_USD) };
+  // base prices are stored in DZD (300 DZD per GBP) but only GBP and USD are shown
+  const conv = { gbp: (v) => "\xA3" + fmt(v / 300), usd: (v) => "$" + fmt(v / 300 * GBP_USD) };
+  let cur = store.get("cur", "gbp");
+  if (!conv[cur]) cur = "gbp";
   const money = (v, c = cur) => conv[c](v);
-  const range = (a, b, c = cur) => c === "dzd" ? fmt(a) + " \u2013 " + fmt(b) + " DZD" : money(a, c) + " \u2013 " + money(b, c);
-  const others = () => ["dzd", "gbp", "usd"].filter((c) => c !== cur);
+  const range = (a, b, c = cur) => money(a, c) + " \u2013 " + money(b, c);
+  const others = () => Object.keys(conv).filter((c) => c !== cur);
   const tiersEl = $("#tiers");
   const budget = $("#budget");
   const wrap = $("#rangeWrap");
@@ -2011,6 +2041,7 @@ void main(){
     const v = +budget.value, min = +budget.min, max = +budget.max, p = (v - min) / (max - min);
     wrap.style.setProperty("--progress", `calc(30px + (100% - 60px) * ${p.toFixed(4)})`);
     $("#budgetVal").textContent = money(v);
+    budget.setAttribute("aria-valuetext", money(v));
     $("#budgetHint").textContent = "\u2248 " + others().map((c) => money(v, c)).join(" \xB7 ");
     const list = prices[service];
     let f = -1;
@@ -2045,6 +2076,7 @@ void main(){
     const b = e.target.closest("[data-cur]");
     if (!b) return;
     cur = b.dataset.cur;
+    store.set("cur", cur);
     setTab(curTabs, b, true);
     renderPricing();
   });
@@ -2053,7 +2085,7 @@ void main(){
   ["pointerup", "touchend", "pointercancel", "blur"].forEach((ev) => budget.addEventListener(ev, () => wrap.classList.remove("dragging")));
   addEventListener("pointerup", () => wrap.classList.remove("dragging"));
   setTab(svcTabs, $(".active", svcTabs), false);
-  setTab(curTabs, $(".active", curTabs), false);
+  setTab(curTabs, $(`[data-cur="${cur}"]`, curTabs), false);
   renderPricing();
   (function poster() {
     const el = $(".poster");
@@ -2597,5 +2629,6 @@ Reply to: ${f2.get("contact")}`);
 })();
 
 </script>
+<script src="socials.js" defer></script>
 </body>
 </html>

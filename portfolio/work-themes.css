@@ -1,0 +1,18 @@
+/* Selected work: per-project theme. work-themes.js tweens these vars on #works;
+   with no vars set (Plex Browser) every rule falls back to the original look. */
+#works{background:var(--wk-bg,#0d0c0b);color:var(--wk-ink,#f5f1ea)}
+#works .wheel-top{color:var(--wk-muted,#a8a095)}
+#works .wheel-top b{color:var(--wk-ink,#f5f1ea)}
+#works .wheel-kind{color:var(--wk-kind,var(--blue2))}
+#works .wheel-text{color:var(--wk-muted,#a8a095)}
+#works #wLink{background:var(--wk-accent,var(--blue));color:var(--wk-on,var(--on))}
+#works #wLink:hover{background:var(--wk-hover,var(--blue2))}
+#works .wheel-ctrl button.arrow{color:var(--wk-ink,#f5f1ea);border-color:rgba(var(--wk-line,255,235,220),.16);background-color:rgba(var(--wk-line,255,235,220),.06)}
+#works .wheel-ctrl button.arrow:hover{background-color:rgba(var(--wk-line,255,235,220),.14)}
+#works .wheel-dots button{background:rgba(var(--wk-line,255,235,220),.28)}
+#works .wheel-dots button.on{background:var(--wk-accent,var(--blue))}
+
+/* fallback cards (no WebGL / reduced motion): accent per project */
+.wcard[data-w=halcyon] a{color:#ff5b2e}
+.wcard[data-w=ferment] a{color:#d98b66}
+.wcard[data-w=forma] a{color:#ff4f00}

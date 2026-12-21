@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forma — Architecture &amp; Spatial Design, Copenhagen</title>
+  <meta name="description" content="Forma is an architecture and spatial design studio on Refshaleøen, Copenhagen. Housing, cultural buildings and workplaces in concrete, brick and timber.">
+  <meta name="theme-color" content="#ecebe7">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230f0f0e'/%3E%3Cpath d='M9 7h14v4H13v4h8v4h-8v6H9z' fill='%23ecebe7'/%3E%3Crect x='23' y='21' width='4' height='4' fill='%23ff4f00'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        var t = localStorage.getItem('forma-theme');
+        if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t);
+      } catch (e) {}
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/",
+        "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js",
+        "gsap/ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/ScrollTrigger.js",
+        "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.mjs"
+      }
+    }
+  </script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Preloader -->
+  <div class="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <div class="preloader__top grid">
+        <span class="label pl-a">Forma Arkitekter</span>
+        <span class="label pl-b">Refshaleøen, København</span>
+        <span class="label pl-c">55.6929° N — 12.6087° E</span>
+      </div>
+      <div class="preloader__bottom grid">
+        <span class="label pl-d" data-preload-label>Loading working model</span>
+        <span class="preloader__count" data-count-out>0</span>
+      </div>
+    </div>
+    <div class="preloader__bar"><span></span></div>
+  </div>
+
+  <!-- 12 column grid -->
+  <div class="grid-overlay" aria-hidden="true">
+    <div class="grid grid-overlay__inner">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+  </div>
+
+  <!-- Cursor -->
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-label" aria-hidden="true"><span></span></div>
+
+  <!-- Navigation -->
+  <header class="nav" data-nav>
+    <div class="nav__inner grid">
+      <a class="nav__logo" href="#top" data-scroll aria-label="Forma, back to top">
+        <span class="nav__word">Forma</span>
+        <span class="label nav__sub">Arkitekter</span>
+      </a>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="#studio" data-scroll data-scramble><span class="nav__idx label">01</span><span class="label" data-scramble-target>Studio</span></a>
+        <a href="#projects" data-scroll data-scramble><span class="nav__idx label">02</span><span class="label" data-scramble-target>Projects</span></a>
+        <a href="#configurator" data-scroll data-scramble><span class="nav__idx label">03</span><span class="label" data-scramble-target>Massing</span></a>
+        <a href="#process" data-scroll data-scramble><span class="nav__idx label">04</span><span class="label" data-scramble-target>Process</span></a>
+        <a href="#contact" data-scroll data-scramble><span class="nav__idx label">05</span><span class="label" data-scramble-target>Contact</span></a>
+      </nav>
+      <div class="nav__right">
+        <span class="label nav__clock" data-clock-short>CPH --:--</span>
+        <button class="label nav__btn" type="button" data-theme-toggle data-scramble aria-label="Switch to dark theme"><span data-scramble-target>Dark</span></button>
+        <button class="label nav__btn nav__menu" type="button" data-menu-open aria-expanded="false" aria-controls="menu" data-scramble><span data-scramble-target>Menu</span><span class="nav__menu-icon" aria-hidden="true"><i></i><i></i></span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menu overlay -->
+  <div class="menu" id="menu" aria-hidden="true" data-lenis-prevent>
+    <div class="menu__top grid">
+      <span class="label menu__t1">Index</span>
+      <span class="label menu__t2">Forma Arkitekter ApS</span>
+      <button class="label menu__close" type="button" data-menu-close data-scramble><span data-scramble-target>Close</span></button>
+    </div>
+    <ol class="menu__list">
+      <li><a href="#studio" data-menu-link><span class="label menu__idx">01</span><span class="menu__mask"><span class="menu__text">Studio</span></span><span class="label menu__note">Practice &amp; method</span></a></li>
+      <li><a href="#projects" data-menu-link><span class="label menu__idx">02</span><span class="menu__mask"><span class="menu__text">Projects</span></span><span class="label menu__note">Five built works</span></a></li>
+      <li><a href="#configurator" data-menu-link><span class="label menu__idx">03</span><span class="menu__mask"><span class="menu__text">Massing</span></span><span class="label menu__note">Configurator</span></a></li>
+      <li><a href="#process" data-menu-link><span class="label menu__idx">04</span><span class="menu__mask"><span class="menu__text">Process</span></span><span class="label menu__note">Four stages</span></a></li>
+      <li><a href="#contact" data-menu-link><span class="label menu__idx">05</span><span class="menu__mask"><span class="menu__text">Contact</span></span><span class="label menu__note">Start a project</span></a></li>
+    </ol>
+    <div class="menu__foot grid">
+      <p class="label mf-a">Refshalevej 163A<br>1432 København K</p>
+      <p class="label mf-b"><a href="mailto:studio@forma-ark.dk">studio@forma-ark.dk</a><br><a href="tel:+4533124080">+45 33 12 40 80</a></p>
+      <p class="label mf-c"><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a><br><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></p>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <!-- 00 Hero -->
+    <section class="hero" id="top" aria-label="Forma">
+      <div class="hero__sticky">
+        <canvas class="hero__canvas" data-cursor="Drag" role="img" aria-label="Interactive working model of a stacked, cantilevered building. Drag to orbit, scroll to move the sun."></canvas>
+        <div class="hero__top grid">
+          <p class="label h-c1">(00)</p>
+          <p class="label h-c2">Architecture &amp;<br>spatial design</p>
+          <p class="label h-c3">Refshaleøen, Copenhagen<br>Est. 2011</p>
+          <p class="hero__intro">Housing, places for culture and places for work — built in concrete, brick and timber, and meant to stay.</p>
+        </div>
+        <div class="hero__hud grid">
+          <p class="label hud-a">Fig. 00 — Working model 1:200</p>
+          <p class="label hud-b">Sun <span data-hud-time>06:20</span> — Az <span data-hud-az>000°</span></p>
+          <p class="label hud-c">Drag to orbit / scroll to advance the day</p>
+        </div>
+        <h1 class="hero__wordmark" aria-label="Forma">
+          <span class="wm" aria-hidden="true"><span class="wm__c">F</span></span>
+          <span class="wm" aria-hidden="true"><span class="wm__c">o</span></span>
+          <span class="wm" aria-hidden="true"><span class="wm__c">r</span></span>
+          <span class="wm" aria-hidden="true"><span class="wm__c">m</span></span>
+          <span class="wm" aria-hidden="true"><span class="wm__c">a</span></span>
+        </h1>
+      </div>
+    </section>
+
+    <!-- 01 Studio -->
+    <section class="section studio" id="studio">
+      <header class="sec-head grid">
+        <span class="rule" aria-hidden="true"></span>
+        <span class="label sec-head__idx">(01)</span>
+        <span class="label sec-head__title">Studio</span>
+        <span class="label sec-head__meta">Refshalevej 163A, Hal 4</span>
+      </header>
+      <p class="statement" data-split-lines>Buildings outlast the people who commission them. We design for the second owner, the third winter and the fiftieth year — in concrete, brick and timber, from a former shipyard workshop on Refshaleøen.</p>
+      <div class="studio__cols grid">
+        <div class="studio__col sc-1" data-reveal>
+          <p class="label muted">(A) Practice</p>
+          <p>Founded in 2011 by Ida Kjær and Mads Holm-Larsen. Twenty-three architects, two model makers and one structural engineer, working on twelve projects at a time and never more.</p>
+        </div>
+        <div class="studio__col sc-2" data-reveal>
+          <p class="label muted">(B) Method</p>
+          <p>Every project passes through the workshop as a physical model before it becomes a drawing set. We test daylight, wind and structure early, and publish the embodied carbon of everything we complete.</p>
+        </div>
+        <div class="studio__col sc-3" data-reveal>
+          <p class="label muted">(C) Services</p>
+          <ul class="plain">
+            <li>Architecture</li>
+            <li>Transformation &amp; reuse</li>
+            <li>Interiors</li>
+            <li>Masterplanning</li>
+            <li>Competitions</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Projects -->
+    <section class="section projects" id="projects">
+      <header class="sec-head grid">
+        <span class="rule" aria-hidden="true"></span>
+        <span class="label sec-head__idx">(02)</span>
+        <span class="label sec-head__title">Selected projects</span>
+        <span class="label sec-head__meta">2020 — 2025</span>
+      </header>
+      <div class="projects__bar grid">
+        <h2 class="h2 projects__title" data-reveal>Built,<br>not rendered.</h2>
+        <div class="filter" role="group" aria-label="Filter projects by typology" data-reveal>
+          <button class="filter__btn label is-active" type="button" data-filter="all" aria-pressed="true">All<sup data-filter-count="all">05</sup></button>
+          <button class="filter__btn label" type="button" data-filter="Residential" aria-pressed="false">Residential<sup data-filter-count="Residential">02</sup></button>
+          <button class="filter__btn label" type="button" data-filter="Cultural" aria-pressed="false">Cultural<sup data-filter-count="Cultural">02</sup></button>
+          <button class="filter__btn label" type="button" data-filter="Workplace" aria-pressed="false">Workplace<sup data-filter-count="Workplace">01</sup></button>
+        </div>
+      </div>
+      <div class="plist__head grid label muted" aria-hidden="true">
+        <span class="ph-no">No.</span>
+        <span class="ph-name">Project</span>
+        <span class="ph-loc">Location</span>
+        <span class="ph-year">Year</span>
+        <span class="ph-type">Typology</span>
+        <span class="ph-area">GFA</span>
+      </div>
+      <ul class="plist" data-plist></ul>
+      <p class="plist__foot grid label muted">
+        <span class="pf-a">Showing <span data-plist-count>05</span> of 05</span>
+        <span class="pf-b">Full archive of 62 projects on request</span>
+      </p>
+    </section>
+
+    <!-- 03 Configurator -->
+    <section class="section config" id="configurator">
+      <header class="sec-head grid">
+        <span class="rule" aria-hidden="true"></span>
+        <span class="label sec-head__idx">(03)</span>
+        <span class="label sec-head__title">Massing configurator</span>
+        <span class="label sec-head__meta">Kløvermarken, plot 7 — 1 600 m²</span>
+      </header>
+      <div class="config__intro grid">
+        <h2 class="h2 ci-a" data-reveal>Test a volume<br>the way we do.</h2>
+        <p class="ci-b" data-reveal>Every project starts as a block model on the workshop table. Set the storeys, the twist and the cantilever; the area schedule and the planning checks update as the model rebuilds.</p>
+      </div>
+      <div class="config__body grid">
+        <div class="config__stage" data-cursor="Drag">
+          <canvas class="config__canvas" role="img" aria-label="3D massing model that responds to the controls. Drag to orbit."></canvas>
+          <p class="label config__hud-a">Fig. 03 — Massing study</p>
+          <p class="label config__hud-b">Plot boundary 40 × 40 m</p>
+          <p class="label config__hud-c">Drag to orbit</p>
+        </div>
+        <div class="config__panel">
+          <div class="ctrl">
+            <div class="ctrl__head">
+              <label class="label" for="c-floors">Storeys</label>
+              <output class="ctrl__val" for="c-floors" data-out="floors">12</output>
+            </div>
+            <input type="range" id="c-floors" min="3" max="28" step="1" value="12" data-ctrl="floors">
+            <div class="ctrl__scale label muted"><span>03</span><span>28</span></div>
+          </div>
+          <div class="ctrl">
+            <div class="ctrl__head">
+              <label class="label" for="c-twist">Twist, total</label>
+              <output class="ctrl__val" for="c-twist" data-out="twist">24°</output>
+            </div>
+            <input type="range" id="c-twist" min="0" max="120" step="1" value="24" data-ctrl="twist">
+            <div class="ctrl__scale label muted"><span>0°</span><span>120°</span></div>
+          </div>
+          <div class="ctrl">
+            <div class="ctrl__head">
+              <label class="label" for="c-cant">Cantilever</label>
+              <output class="ctrl__val" for="c-cant" data-out="cant">4.0 m</output>
+            </div>
+            <input type="range" id="c-cant" min="0" max="8" step="0.5" value="4" data-ctrl="cant">
+            <div class="ctrl__scale label muted"><span>0 m</span><span>8 m</span></div>
+          </div>
+          <div class="presets" role="group" aria-label="Presets">
+            <span class="label muted">Presets</span>
+            <button class="preset label" type="button" data-preset="slab">Slab</button>
+            <button class="preset label" type="button" data-preset="stack">Stack</button>
+            <button class="preset label" type="button" data-preset="twist">Twist</button>
+            <button class="preset label" type="button" data-preset="tower">Tower</button>
+          </div>
+          <dl class="stats">
+            <div class="stat"><dt class="label muted">GFA</dt><dd><span data-stat="gfa">4 608</span><small>m²</small></dd></div>
+            <div class="stat"><dt class="label muted">Height</dt><dd><span data-stat="height">41.2</span><small>m</small></dd></div>
+            <div class="stat"><dt class="label muted">Storeys</dt><dd><span data-stat="floors">12</span><small>fl.</small></dd></div>
+            <div class="stat"><dt class="label muted">Bebyggelses&shy;procent</dt><dd><span data-stat="pct">288</span><small>%</small></dd></div>
+            <div class="stat"><dt class="label muted">Max. cantilever</dt><dd><span data-stat="over">4.0</span><small>m</small></dd></div>
+            <div class="stat"><dt class="label muted">Twist / storey</dt><dd><span data-stat="tps">2.2</span><small>°</small></dd></div>
+          </dl>
+          <ul class="notes label" data-notes aria-live="polite"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Process -->
+    <section class="process" id="process">
+      <div class="process__pin">
+        <header class="sec-head grid">
+          <span class="rule" aria-hidden="true"></span>
+          <span class="label sec-head__idx">(04)</span>
+          <span class="label sec-head__title">Process</span>
+          <span class="label sec-head__meta" data-process-stage>Stage 01 / 04</span>
+        </header>
+        <div class="process__viewport">
+          <div class="process__track">
+            <div class="process__lead">
+              <h2 class="h2">Four stages,<br>one table.</h2>
+              <p>Most of our projects take four to seven years from first visit to handover. The same four people stay on each one from the first sun study to the two-year review.</p>
+            </div>
+
+            <article class="stage">
+              <span class="stage__num" aria-hidden="true">01</span>
+              <svg class="stage__fig" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+                <path d="M10 150 C 50 120, 90 160, 130 130 S 180 110, 190 120" />
+                <path d="M10 170 C 60 140, 100 180, 140 150 S 180 135, 190 140" />
+                <path d="M10 130 C 40 100, 80 140, 120 110 S 175 90, 190 100" />
+                <path d="M30 80 A 70 70 0 0 1 170 80" stroke-dasharray="3 4" />
+                <rect x="94" y="96" width="14" height="10" class="fill" />
+                <circle cx="150" cy="40" r="6" />
+                <path d="M100 190 L100 10" class="thin" />
+              </svg>
+              <div class="stage__body">
+                <p class="label muted">Stage 01 — 4 to 6 weeks</p>
+                <h3 class="stage__title">Site</h3>
+                <p>Before any sketch we spend a week on the site: sun, wind, sound, and how neighbours use the pavement. Everything we draw afterwards answers to that week.</p>
+                <ul class="stage__list label"><li>Measured survey</li><li>Sun &amp; wind studies</li><li>Planning constraints</li></ul>
+              </div>
+            </article>
+
+            <article class="stage">
+              <span class="stage__num" aria-hidden="true">02</span>
+              <svg class="stage__fig" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+                <path d="M40 150 L100 180 L160 150 L100 120 Z" />
+                <path d="M40 150 L40 110 L100 140 L100 180" />
+                <path d="M100 140 L160 110 L160 150" />
+                <path d="M40 110 L100 80 L160 110" />
+                <path d="M70 95 L70 55 L130 25 L130 65" />
+                <path d="M70 55 L110 75 L170 45 L130 25" />
+                <path d="M110 75 L110 95" />
+                <path d="M170 45 L170 85 L140 100" />
+              </svg>
+              <div class="stage__body">
+                <p class="label muted">Stage 02 — 8 to 12 weeks</p>
+                <h3 class="stage__title">Massing</h3>
+                <p>Foam and timber block models at 1:500, tested against daylight targets and the area schedule. We show clients three to five options and the reasons we would discard each one.</p>
+                <ul class="stage__list label"><li>Massing options</li><li>Daylight factor</li><li>Area schedule</li></ul>
+              </div>
+            </article>
+
+            <article class="stage">
+              <span class="stage__num" aria-hidden="true">03</span>
+              <svg class="stage__fig" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+                <path d="M40 20 L40 180" />
+                <path d="M62 20 L62 180" />
+                <path d="M66 20 L66 180" class="thin" />
+                <path d="M100 20 L100 180" />
+                <path d="M118 20 L118 180" />
+                <path d="M40 40 L62 62 M40 70 L62 92 M40 100 L62 122 M40 130 L62 152 M40 160 L62 180" class="thin" />
+                <path d="M100 30 L118 30 M100 50 L118 50 M100 70 L118 70 M100 90 L118 90 M100 110 L118 110 M100 130 L118 130 M100 150 L118 150 M100 170 L118 170" class="thin" />
+                <path d="M118 96 L170 96 L170 104 L118 104" />
+                <circle cx="150" cy="100" r="2.5" class="fill" />
+              </svg>
+              <div class="stage__body">
+                <p class="label muted">Stage 03 — 6 to 14 months</p>
+                <h3 class="stage__title">Detail</h3>
+                <p>The joint is the building. Details are drawn from 1:20 down to 1:1 and built as full-size mock-ups in the yard, each with an embodied-carbon budget it has to meet.</p>
+                <ul class="stage__list label"><li>Construction drawings</li><li>1:1 mock-ups</li><li>Life-cycle assessment</li></ul>
+              </div>
+            </article>
+
+            <article class="stage">
+              <span class="stage__num" aria-hidden="true">04</span>
+              <svg class="stage__fig" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+                <path d="M30 180 L170 180" />
+                <path d="M50 180 L50 110 L120 110 L120 180" />
+                <path d="M50 145 L120 145" class="thin" />
+                <path d="M150 180 L150 30" />
+                <path d="M150 30 L60 30 M150 30 L185 30" />
+                <path d="M150 50 L170 30 M150 50 L130 30" class="thin" />
+                <path d="M80 30 L80 70" stroke-dasharray="3 3" />
+                <rect x="72" y="70" width="16" height="8" />
+              </svg>
+              <div class="stage__body">
+                <p class="label muted">Stage 04 — 18 to 36 months</p>
+                <h3 class="stage__title">Build</h3>
+                <p>We are on site every week until handover, and we come back after two years with the people who live or work there to measure what we got wrong.</p>
+                <ul class="stage__list label"><li>Site supervision</li><li>Handover</li><li>Post-occupancy review</li></ul>
+              </div>
+            </article>
+          </div>
+        </div>
+        <div class="process__progress" aria-hidden="true"><span></span></div>
+      </div>
+    </section>
+
+    <!-- 05 Recognition -->
+    <section class="section recog" id="recognition">
+      <header class="sec-head grid">
+        <span class="rule" aria-hidden="true"></span>
+        <span class="label sec-head__idx">(05)</span>
+        <span class="label sec-head__title">Recognition &amp; press</span>
+        <span class="label sec-head__meta">Selected, 2020 — 2026</span>
+      </header>
+      <div class="marquee" data-marquee>
+        <div class="marquee__track">
+          <ul class="marquee__group">
+            <li class="mq"><span class="mq__t">Danish Concrete Award</span><span class="label mq__m">2023 — Vejle Fjordarkiv</span><span class="mq__sq" aria-hidden="true"></span></li>
+            <li class="mq"><span class="mq__t">Rum Kvartal 04/2024</span><span class="label mq__m">Feature — Hus Nordhavn</span><span class="mq__sq" aria-hidden="true"></span></li>
+            <li class="mq"><span class="mq__t">Nordic Brick Award</span><span class="label mq__m">2025 — Tårnby Musikskole</span><span class="mq__sq" aria-hidden="true"></span></li>
+            <li class="mq"><span class="mq__t">Tektonik 11.2023</span><span class="label mq__m">Timber in existing fabric</span><span class="mq__sq" aria-hidden="true"></span></li>
+            <li class="mq"><span class="mq__t">Arkitekturprisen Aarhus</span><span class="label mq__m">2021 — Bryggens Rækkehuse</span><span class="mq__sq" aria-hidden="true"></span></li>
+            <li class="mq"><span class="mq__t">Transformation Prize</span><span class="label mq__m">2022 — Kalkværket</span><span class="mq__sq" aria-hidden="true"></span></li>
+            <li class="mq"><span class="mq__t">Nordplan #98</span><span class="label mq__m">Review — Copenhagen housing</span><span class="mq__sq" aria-hidden="true"></span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="numbers grid">
+        <div class="num" data-reveal><span class="label muted">(i) Years in practice</span><span class="num__v" data-count="15">15</span><span class="label">Since 2011</span></div>
+        <div class="num" data-reveal><span class="label muted">(ii) Buildings completed</span><span class="num__v" data-count="62">62</span><span class="label">Denmark &amp; southern Sweden</span></div>
+        <div class="num" data-reveal><span class="label muted">(iii) Floor area delivered</span><span class="num__v"><span data-count="318000">318 000</span><small>m²</small></span><span class="label">Gross, 2011 — 2026</span></div>
+        <div class="num" data-reveal><span class="label muted">(iv) Retained fabric</span><span class="num__v"><span data-count="71">71</span><small>%</small></span><span class="label">Average on transformations</span></div>
+      </div>
+    </section>
+
+    <!-- 06 Contact -->
+    <section class="section contact" id="contact">
+      <header class="sec-head grid">
+        <span class="rule" aria-hidden="true"></span>
+        <span class="label sec-head__idx">(06)</span>
+        <span class="label sec-head__title">Contact</span>
+        <span class="label sec-head__meta">Replies within two working days</span>
+      </header>
+      <a class="cta" href="#enquiry" data-cursor="Open" data-cta aria-label="Start a project">
+        <span class="cta__text" data-roll>Start a project</span>
+        <svg class="cta__arrow" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 32 L32 8 M12 8 H32 V28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg>
+      </a>
+
+      <div class="contact__body grid">
+        <aside class="contact__info">
+          <div class="clock">
+            <p class="label muted">Copenhagen, local time</p>
+            <p class="clock__time" data-clock>--:--:--</p>
+            <p class="label clock__status"><span class="clock__sq" data-clock-dot></span><span data-clock-status>Studio hours Mon — Fri, 08:30 — 17:00</span></p>
+          </div>
+          <dl class="info">
+            <div><dt class="label muted">Studio</dt><dd>Refshalevej 163A, Hal 4<br>1432 København K</dd></div>
+            <div><dt class="label muted">New work</dt><dd><a class="link" href="mailto:studio@forma-ark.dk" data-cursor="Open">studio@forma-ark.dk</a></dd></div>
+            <div><dt class="label muted">Telephone</dt><dd><a class="link" href="tel:+4533124080">+45 33 12 40 80</a></dd></div>
+            <div><dt class="label muted">Press</dt><dd><a class="link" href="mailto:press@forma-ark.dk">press@forma-ark.dk</a></dd></div>
+          </dl>
+        </aside>
+
+        <form class="enq" id="enquiry" novalidate data-form aria-label="Project enquiry">
+          <div class="enq__head">
+            <p class="label">Enquiry</p>
+            <ol class="enq__steps label">
+              <li class="is-active" data-step-ind="0">01 Typology</li>
+              <li data-step-ind="1">02 Budget</li>
+              <li data-step-ind="2">03 Details</li>
+            </ol>
+            <div class="enq__bar" aria-hidden="true"><span data-form-bar></span></div>
+          </div>
+
+          <div class="enq__body" data-form-body>
+            <fieldset class="enq__step is-active" data-step="0">
+              <legend class="enq__q">What are you planning to build?</legend>
+              <div class="opts">
+                <label class="opt"><input type="radio" name="type" value="Residential"><span class="opt__box"></span><span class="opt__t">Residential</span><span class="label muted opt__m">Housing, cooperatives</span></label>
+                <label class="opt"><input type="radio" name="type" value="Cultural"><span class="opt__box"></span><span class="opt__t">Cultural</span><span class="label muted opt__m">Libraries, schools, venues</span></label>
+                <label class="opt"><input type="radio" name="type" value="Workplace"><span class="opt__box"></span><span class="opt__t">Workplace</span><span class="label muted opt__m">Offices, studios, labs</span></label>
+                <label class="opt"><input type="radio" name="type" value="Transformation"><span class="opt__box"></span><span class="opt__t">Transformation</span><span class="label muted opt__m">Reuse of an existing building</span></label>
+                <label class="opt"><input type="radio" name="type" value="Masterplan"><span class="opt__box"></span><span class="opt__t">Masterplan</span><span class="label muted opt__m">Sites over 2 ha</span></label>
+              </div>
+              <p class="enq__err label" data-err="type" role="alert"></p>
+            </fieldset>
+
+            <fieldset class="enq__step" data-step="1">
+              <legend class="enq__q">What is the construction budget?</legend>
+              <div class="opts">
+                <label class="opt"><input type="radio" name="budget" value="Under DKK 10 M"><span class="opt__box"></span><span class="opt__t">Under DKK 10 M</span><span class="label muted opt__m">Extensions, interiors</span></label>
+                <label class="opt"><input type="radio" name="budget" value="DKK 10 — 50 M"><span class="opt__box"></span><span class="opt__t">DKK 10 — 50 M</span><span class="label muted opt__m">Small buildings</span></label>
+                <label class="opt"><input type="radio" name="budget" value="DKK 50 — 150 M"><span class="opt__box"></span><span class="opt__t">DKK 50 — 150 M</span><span class="label muted opt__m">Most of our work</span></label>
+                <label class="opt"><input type="radio" name="budget" value="Above DKK 150 M"><span class="opt__box"></span><span class="opt__t">Above DKK 150 M</span><span class="label muted opt__m">Large and phased</span></label>
+                <label class="opt"><input type="radio" name="budget" value="Not yet defined"><span class="opt__box"></span><span class="opt__t">Not yet defined</span><span class="label muted opt__m">Feasibility first</span></label>
+              </div>
+              <p class="enq__err label" data-err="budget" role="alert"></p>
+              <label class="field field--select">
+                <span class="label muted field__l">Preferred start</span>
+                <select name="start">
+                  <option value="Within 6 months">Within 6 months</option>
+                  <option value="6 — 12 months" selected>6 — 12 months</option>
+                  <option value="2028 or later">2028 or later</option>
+                  <option value="Competition, date unknown">Competition, date unknown</option>
+                </select>
+              </label>
+            </fieldset>
+
+            <fieldset class="enq__step" data-step="2">
+              <legend class="enq__q">Tell us about the project.</legend>
+              <div class="fields">
+                <label class="field"><span class="label muted field__l">Name *</span><input type="text" name="name" autocomplete="name"><span class="field__err label" data-err="name"></span></label>
+                <label class="field"><span class="label muted field__l">Email *</span><input type="email" name="email" autocomplete="email"><span class="field__err label" data-err="email"></span></label>
+                <label class="field"><span class="label muted field__l">Organisation</span><input type="text" name="org" autocomplete="organization"></label>
+                <label class="field"><span class="label muted field__l">Site / location *</span><input type="text" name="site" placeholder="e.g. Valby, Copenhagen"><span class="field__err label" data-err="site"></span></label>
+                <label class="field field--wide"><span class="label muted field__l">Brief *</span><textarea name="message" rows="4" placeholder="Programme, approximate area, what exists on the site today"></textarea><span class="field__err label" data-err="message"></span></label>
+                <label class="check field--wide"><input type="checkbox" name="consent"><span class="opt__box"></span><span class="label">I agree that Forma may store these details to reply to this enquiry.</span></label>
+                <span class="field__err label field--wide" data-err="consent"></span>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="enq__nav">
+            <button class="btn btn--ghost" type="button" data-prev disabled>Back</button>
+            <span class="label muted enq__pos" data-form-pos>Step 01 of 03</span>
+            <button class="btn" type="button" data-next>Continue <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10 H17 M11 4 L17 10 L11 16" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+            <button class="btn" type="submit" data-submit hidden>Send enquiry <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10 H17 M11 4 L17 10 L11 16" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+          </div>
+
+          <div class="enq__success" data-success hidden tabindex="-1">
+            <p class="label muted">Enquiry received — <span data-ref>FA-0000</span></p>
+            <p class="enq__done">Thank you, <span data-success-name>there</span>.</p>
+            <p class="enq__done-text">Ida Kjær or Mads Holm-Larsen will reply within two working days. If the site is in greater Copenhagen we will usually suggest meeting there rather than at the studio.</p>
+            <dl class="enq__summary" data-summary></dl>
+            <button class="btn btn--ghost" type="button" data-reset>Send another enquiry</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="grid footer__row">
+      <span class="label f-a">© 2026 Forma Arkitekter ApS</span>
+      <span class="label f-b">CVR 36 41 22 08</span>
+      <span class="label f-c"><a href="https://www.instagram.com/" target="_blank" rel="noopener" data-scramble><span data-scramble-target>Instagram</span></a> / <a href="https://www.linkedin.com/" target="_blank" rel="noopener" data-scramble><span data-scramble-target>LinkedIn</span></a></span>
+      <span class="label f-d"><button type="button" data-grid-toggle data-scramble><span data-scramble-target>Grid (G)</span></button></span>
+      <span class="label f-e"><a href="#top" data-scroll data-scramble><span data-scramble-target>Back to top</span></a></span>
+    </div>
+  </footer>
+
+  <!-- Floating project preview -->
+  <div class="preview" aria-hidden="true" data-preview>
+    <div class="preview__frame" data-preview-frame></div>
+    <div class="preview__cap label"><span data-preview-cap>Fig.</span><span data-preview-no>01</span></div>
+  </div>
+
+  <!-- Project overlay -->
+  <div class="ov" data-overlay role="dialog" aria-modal="true" aria-labelledby="ov-title" aria-hidden="true" data-lenis-prevent>
+    <div class="ov__bar grid">
+      <span class="label ov__count" data-ov-count>Project 01 / 05</span>
+      <span class="label ov__type" data-ov-type>Residential</span>
+      <button class="label ov__close" type="button" data-ov-close data-cursor="Close"><span>Close</span><span class="ov__esc">Esc</span></button>
+    </div>
+    <div class="ov__content" data-ov-content></div>
+    <div class="ov__wipe" aria-hidden="true"></div>
+  </div>
+
+  <noscript><style>.preloader{display:none}</style></noscript>
+</body>
+</html>
