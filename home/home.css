@@ -1,58 +1,42 @@
-#stage { position: fixed; inset: 0; width: 100vw; height: 100lvh; z-index: -1; opacity: 0; transition: opacity 1s; }
+#stage { position: fixed; inset: 0; width: 100vw; height: 100lvh; z-index: -1; opacity: 0; transition: opacity .9s; }
 .gl #stage { opacity: 1; }
-.pin { min-height: 100svh; }
+[data-model] img { position: absolute; inset: 0; margin: auto; max-height: 100%; object-fit: contain; }
+.gl [data-model] img { visibility: hidden; }
 
-/* Hero */
-.hero .pin { display: grid; grid-template-rows: 1fr auto; padding: 76px var(--pad) 34px; gap: 20px; }
-.hero h1 { align-self: center; justify-self: center; width: 100%; height: 100%; display: grid; place-items: center; font-size: min(25vw, 56svh); }
-.gl .hero h1 { color: transparent; }
-.intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.9fr); gap: 24px 48px; align-items: end; }
-.intro > p { font-size: clamp(1.15rem, 1.5vw, 1.4rem); line-height: 1.4; max-width: 24ch; }
-.doors { display: grid; grid-template-columns: repeat(3, 1fr); }
-.doors a { position: relative; display: grid; grid-template-columns: 44px 1fr; gap: 0 14px; align-items: center; padding: 18px 16px 6px 0; border-top: 2px solid #ffffff38; }
-.doors a::before { content: ""; position: absolute; inset: -2px 0 auto; height: 2px; background: #fff; box-shadow: var(--glow); transform: scaleX(0); transform-origin: 0 50%; transition: transform .5s var(--out); }
-.doors img { width: 44px; height: 44px; border-radius: 10px; grid-row: span 2; transition: transform .35s var(--out); }
-.doors .block { border-radius: 0; }
-.doors b { font-size: 1.12rem; line-height: 1.3; } .doors span { color: var(--soft); font-size: .95rem; line-height: 1.3; }
-@media (hover: hover) { .doors a:hover::before { transform: none; } .doors a:hover img { transform: translateY(-4px) scale(1.06); } }
+/* First screen: say what it is, then the three things, lit up on a shelf */
+.shelf { min-height: 100svh; display: grid; grid-template-rows: auto 1fr; gap: 10px; padding: clamp(96px, 14svh, 150px) var(--pad) 34px; }
+.shelf h1 { max-width: 17ch; font-size: clamp(2.35rem, 5.3vw, 5.2rem); }
+.pieces { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 3vw, 52px); }
+.pieces a { display: grid; grid-template-rows: 1fr auto; min-height: 300px; }
+.pieces i { position: relative; display: block; } .pieces img { width: 62%; }
+.pieces b { display: block; font-size: 1.32rem; line-height: 1.3; } .pieces span { color: var(--soft); line-height: 1.4; }
+.pieces div { position: relative; padding-top: 14px; }
+.pieces div::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; border-radius: 2px; background: #fff; opacity: .22; transition: opacity .3s, box-shadow .3s; }
+.pieces a:hover div::before, .pieces a:focus-visible div::before { opacity: 1; box-shadow: var(--lit); }
 
-/* One project per section: its 3D object on one side, its README on the other */
-.project { scroll-margin-top: 0; }
-.project .pin { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: clamp(20px, 3vw, 56px); padding: 80px var(--pad) 36px; }
-.project.flip .pin { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
-.project.flip .model { order: 2; }
-.model { position: relative; height: 72svh; max-height: 720px; }
-.model img { position: absolute; inset: 0; margin: auto; max-height: 100%; object-fit: contain; }
-.gl .model img { visibility: hidden; }
-.readme { max-width: 580px; }
+/* A project: its piece turns to face you, then the README slides up over it */
+.project { position: relative; padding-bottom: 14vh; }
+.show { position: sticky; top: 0; height: 100vh; height: 100svh; }
+.show h2 { position: absolute; z-index: 1; left: var(--pad); bottom: 13svh; max-width: 5ch; font-size: clamp(2.9rem, 6.6vw, 7.4rem); line-height: .96; pointer-events: none; text-shadow: 0 0 40px #000, 0 2px 24px #000c; }
+.show [data-model] { position: absolute; inset: 84px var(--pad) 9svh 26vw; display: block; }
+.gap { height: 62vh; }
+.project .readme { position: relative; z-index: 2; width: min(1120px, 100% - 2 * var(--pad)); margin: 0 auto; }
+[data-project=ondine] .btn { border-radius: 0; background: #0b5487; box-shadow: inset 0 3px #4cc3ff, inset 0 -3px #03233b; } [data-project=ondine] .btn::after { content: none; }
+[data-project=ondine] .btn:hover { background: #0f66a3; }
+.soon { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; background: #ffd95a; color: #372800; font-weight: 700; box-shadow: inset 0 3px #fff1b8, inset 0 -3px #c2951a; }
 
-[data-project=browser] .readme { border-radius: 14px; }
-[data-project=ondine] .readme { border: 0; box-shadow: 0 -6px 0 var(--edge), 0 6px 0 #0b4d7d, -6px 0 0 var(--edge), 6px 0 0 #0b4d7d; }
-[data-project=ondine] .readme > header { background: #0a4a78; border: 0; }
-[data-project=ondine] .btn { background: #0a4a78; box-shadow: 0 -4px 0 #35b6ff, 0 4px 0 #021a2c, -4px 0 0 #35b6ff, 4px 0 0 #021a2c; }
-[data-project=ondine] .soon { background: #ffd95a; color: #3c2c00; box-shadow: 0 -4px 0 #fff0b3, 0 4px 0 #b98c13, -4px 0 0 #fff0b3, 4px 0 0 #b98c13; padding: 0 20px; min-height: 52px; display: inline-flex; align-items: center; font-weight: 700; }
-.works li { padding: 0; } .works li::before { content: none; } .works li + li { margin: 0; }
-.works a { display: grid; grid-template-columns: 84px 1fr; gap: 0 16px; align-items: center; padding: 9px 0; border-top: 1px solid #ffffff2e; }
-.works img { width: 84px; aspect-ratio: 16 / 10; object-fit: cover; grid-row: span 2; }
-.works b { line-height: 1.3; } .works span { color: var(--soft); font-size: .94rem; line-height: 1.35; }
-.works b, .works span { transition: transform .35s var(--out); }
-@media (hover: hover) { .works a:hover b, .works a:hover span { transform: translateX(8px); } }
+.works { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.works img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 11px; border-radius: 3px; transition: box-shadow .3s, transform .4s var(--ease); }
+.works b { display: block; line-height: 1.35; } .works span { display: block; color: var(--soft); font-size: .95rem; line-height: 1.4; }
+@media (hover: hover) { .works a:hover img { transform: translateY(-4px); box-shadow: 0 3px 0 -1px #fff, 0 10px 34px #ffffff66; } }
 
-/* Big enough screens hold each section still while its object plays */
-@media (min-width: 900px) and (min-height: 660px) {
-  .hero { height: 170vh; } .project { height: 230vh; }
-  .pin { position: sticky; top: 0; height: 100vh; }
+@media (max-width: 900px) {
+  .shelf { gap: 22px; padding-top: 92px; padding-bottom: 20px; } .shelf h1 { font-size: clamp(2.1rem, 9.6vw, 3.4rem); }
+  .pieces { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .pieces a { grid-template: none / minmax(0, 1.05fr) minmax(0, 1fr); gap: 18px; align-items: center; min-height: 116px; }
+  .pieces i { height: 100%; } .pieces b { font-size: 1.14rem; } .pieces span { font-size: .95rem; } .pieces div { padding: 0; } .pieces div::before { content: none; }
+  .show { height: 78svh; } .show h2 { bottom: 9svh; max-width: none; font-size: clamp(2.3rem, 13vw, 5rem); } .show [data-model] { inset: 74px 14px 20svh; }
+  .gap { height: 34vh; } .project { padding-bottom: 60px; } .project .readme { width: calc(100% - 24px); }
+  .works { grid-template-columns: minmax(0, 1fr); } .works a { display: grid; grid-template-columns: 118px 1fr; column-gap: 14px; } .works img { grid-row: span 2; margin: 0; } .works b { align-self: end; }
 }
-@media (min-width: 900px) and (max-height: 760px) { .readme > div { padding: 18px 22px 20px; gap: 12px; } .readme { font-size: 1rem; } }
-@media (max-width: 899px) {
-  .hero .pin { min-height: 100svh; padding-bottom: 24px; }
-  .hero h1 { font-size: 31vw; line-height: .8; }
-  .intro, .doors, .project .pin, .project.flip .pin { grid-template-columns: minmax(0, 1fr); }
-  .intro > p { max-width: 32ch; }
-  .doors a { padding: 12px 0; border-top-width: 1px; }
-  .project .pin { padding: 40px var(--pad) 72px; align-content: start; gap: 12px; }
-  .project.flip .model { order: 0; }
-  .model { height: min(52svh, 94vw); }
-  .btn { padding: 0 18px; }
-  .readme { max-width: none; } .readme > div { padding: 22px 20px 26px; }
-}
+@media (prefers-reduced-motion: reduce) { .gap { height: 0; } }

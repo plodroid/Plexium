@@ -5,75 +5,78 @@ Read all of it before writing code. Working styles: https://plexium.rweb.site/th
 
 ## The idea in one line
 
-A pure black room, white light, one big 3D object per section, and colour only where the content brings it.
+Plexium, as in plexiglass: things kept inside clear acrylic in a pure black room, lit from their edges.
 
 ## Hard rules
 
 1. The page background is `#000000`. Not dark grey, not navy, not `#0a0a0a`.
 2. Text, buttons, lines and glow are white or grey. The theme has no accent colour.
 3. Never put a greyscale filter on content. Photos, screenshots, logos and icons keep their full colour.
-4. A section about one project may use that project's colours inside its README panel and its 3D object. Nowhere else.
+4. A project may use its own colours in its README and inside its acrylic. Nowhere else.
 5. One main thing per screen. If a section has no job, delete it.
-6. No blue links, no gradient text, no frosted glass, no light mode.
+6. No blue links, no gradient text, no blurred see-through panels over content, no light mode.
 
 ## Colours
 
 | Token | Value | Use |
 |---|---|---|
 | `--black` | `#000000` | Page background |
-| `--white` | `#ffffff` | Headlines, main button, light |
-| `--soft` | `#b4b4b4` | Secondary text. Nothing darker than this for text |
-| `--line` | `#ffffff2e` | Thin dividers |
-| `--glow` | `0 0 18px 2px #ffffffa6` | Shadow on a thin white line |
+| `--white` | `#ffffff` | Headlines, main button, lit edges |
+| `--soft` | `#b0b0b0` | Secondary text. Nothing darker than this for text |
+| `--line` | `#ffffff2b` | Thin dividers |
+| `--lit` | `0 0 14px #ffffffb3, 0 0 44px #ffffff59` | Shadow on a thin white edge |
 
 Project colours. Set `data-project` on the section and the tokens change:
 
-| Project | `--tint` (heading) | `--panel` | `--edge` | Feel |
-|---|---|---|---|---|
-| `browser` | `#f0a17d` | `#1b130f` | `#df765366` | Warm orange, rounded like a window |
-| `ondine` | `#ffd95a` | `#04304f` | `#35b6ff` | Summer sea made of blocks. Square corners, stepped borders |
-| `portfolio` | `#ffffff` | `#000000` | `#ffffff59` | A gallery wall. The work brings the colour |
+| Project | `--tint` (small headings) | `--panel` | `--edge` | `--radius` | Feel |
+|---|---|---|---|---|---|
+| `browser` | `#f4a582` | `#1c130f` | `#df7653` | 18px | Warm orange, rounded like a window |
+| `ondine` | `#ffe07a` | `#052d4a` | `#4cc3ff` | 0 | Summer sea made of blocks, square corners |
+| `portfolio` | `#ffffff` | `#0a0a0a` | `#ffffff80` | 4px | A quiet frame. The work brings the colour |
 
 ## Type
 
-- Headlines: **Anybody**, weight 900, `font-stretch: 60%`, uppercase, line-height 0.88. Class `display`.
-- Everything else: **Onest**, 17px, line-height 1.55. Bold is 700.
-- Lines of text stay under 70 characters.
-- One size of headline per page level. No small label above a headline.
+- One family: **Mona Sans**, the typeface GitHub made.
+- Headlines: class `wide`. Stretch 125%, weight 650, letter-spacing -0.035em, sentence case. Never all capitals.
+- Body: 17px, normal width, line-height 1.6, under 70 characters a line.
+- No small label above a headline. Don't colour or italicise one word in it.
 
 ## Glow
 
-Glow comes from a thing that gives off light: a thin line, an edge, a lamp, a sun.
-- Right: a 2 to 3px white line with `--glow`.
-- Wrong: a blurry coloured blob behind text, a glow on every card.
-- In Three.js: bloom with threshold 1, and only light sources use colours above 1.
+Light travels through acrylic and comes out at the edges. So glow only ever sits on an edge.
+- Right: a 2px white line with `--lit`, on the bottom edge of a button, bar or panel.
+- Wrong: a blurry blob behind text, a glow round a whole card, a glowing word.
+- In Three.js: bloom with threshold 1, and only edges and real light sources use colours above 1.
 
 ## Parts
 
-**Button.** A square block, 52px tall. Main is white with black text, the other is black with a 2px outline. On hover a line of light runs under it. On press it drops 4px.
+**Button.** A small acrylic plate, 48px tall, 10px radius. Main is solid white. The other is see-through, and its bottom edge lights up on hover. It shrinks to 97% when pressed.
 
 ```html
 <a class="btn main" href="#">Open the portfolio</a>
 <a class="btn" href="#">Prices</a>
 ```
 
-**Top bar.** Name on the left, up to four links on the right. The current one gets a white line. It fades into black, no box around it.
+**Bar.** Floats in the middle at the top. The current link has the lit edge.
 
 ```html
-<header class="top"><a class="name" href="/">Plexium</a><a href="#one" aria-current="true">One</a><a href="#two">Two</a></header>
+<header class="bar"><a class="name" href="/">Plexium</a><a href="#one" aria-current="true">One</a><a href="#two">Two</a></header>
 ```
 
-**README panel.** Says what a project is, like the README on a GitHub repo. What it is, what it does, what to know, then the buttons.
+**README.** Laid out like a GitHub repo page: the file on the left, the facts on the right.
 
 ```html
 <section data-project="browser">
   <article class="readme">
     <header>README.md</header>
-    <div>
-      <h2 class="display">Plex Browser</h2>
-      <p>What it is, in one or two plain sentences.</p>
-      <ul><li>A real thing it does</li></ul>
-      <div class="row"><a class="btn main" href="#">See the browser</a></div>
+    <div class="cols">
+      <div class="text">
+        <p class="lead">What it is, in one or two plain sentences.</p>
+        <h3>What it does</h3>
+        <ul class="dots"><li>A real thing it does</li></ul>
+        <div class="row"><a class="btn main" href="#">See the browser</a></div>
+      </div>
+      <aside class="about"><h3>About</h3><dl><dt>Price</dt><dd>Free</dd></dl></aside>
     </div>
   </article>
 </section>
@@ -83,23 +86,24 @@ Glow comes from a thing that gives off light: a thin line, an edge, a lamp, a su
 
 ## 3D
 
-- One object per section, about the subject: the browser window, a block sea, a wheel of site covers.
-- Three.js on one fixed canvas behind the page. The object is drawn where an empty HTML element sits, so CSS controls the layout.
-- Scrolling moves the object through one clear action: it comes together, rises, or turns.
-- The pointer tilts it a little. One object may react to a click.
+- Every object lives inside a clear acrylic box or sheet with twelve lit edges. The bottom edges are brightest, like an LED sign.
+- What's inside is about the subject and in full colour: a browser window, a tank of block sea, a stack of site covers.
+- Three.js on one fixed canvas behind the page. Each object is drawn where an HTML element sits, so CSS controls the layout.
+- On scroll a piece starts edge-on, as one thin line of light, then turns to face you.
+- In a row, the piece you point at lights up and the others dim.
 - The page must still read well with no 3D at all.
 
 ## Motion
 
-- Easing: `cubic-bezier(.16, 1, .3, 1)`. Presses under 100ms, hovers 200 to 450ms.
+- Easing: `cubic-bezier(.2, .8, .2, 1)`. Presses under 100ms, hovers 200 to 400ms.
 - Animate `transform` and `opacity` only.
-- Do not fade in every block of text on scroll. The 3D is the show.
+- The README slides up over the 3D as you scroll. Don't also fade in every block of text.
 - With `prefers-reduced-motion`, show the finished state and stop moving.
 
 ## Phones
 
-- One column: object first, README under it.
-- Nothing is pinned. Tap targets are at least 44px.
+- One column. In a list, the 3D piece sits left of its name.
+- Tap targets are at least 44px.
 - No sideways scrolling at 360px wide.
 
 ## Words

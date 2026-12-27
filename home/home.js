@@ -1,215 +1,174 @@
-// The 3D behind the homepage. Every object is drawn where its [data-model] element sits, so the layout stays in CSS.
+// The 3D on the homepage: every project sits inside clear acrylic that is lit from its edges.
+// Each piece is drawn where its [data-model] element is, so the layout stays in CSS.
 import * as THREE from "three";
-import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { createEngine } from "./engine.js";
-import { glyphs, mark } from "./shapes.js";
+import { mark } from "./shapes.js";
 
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-const ease = (v) => 1 - (1 - clamp(v)) ** 3;
+const smooth = (v) => { v = clamp(v); return v * v * (3 - 2 * v); };
 const near = (from, to, speed, dt) => from + (to - from) * (1 - Math.exp(-speed * dt));
 const std = (color, o) => new THREE.MeshStandardMaterial({ color, roughness: .5, ...o });
+const cube = new THREE.BoxGeometry(1, 1, 1);
+const textures = {};
 const texture = (src) => {
+  if (textures[src]) return textures[src];
   const t = new THREE.TextureLoader().load(new URL(`img/${src}`, import.meta.url).href, () => engine.kick());
   t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
-  return t;
+  return textures[src] = t;
 };
 
-/* PLEXIUM: letters lean away from the pointer, and tumble back into the dark as you scroll */
-function word() {
-  const group = new THREE.Group(), material = std("#ffffff", { metalness: 0, roughness: .62, envMapIntensity: .6 });
-  const letters = [..."PLEXIUM"].map((ch) => {
-    const { w, c } = glyphs[ch], shape = new THREE.Shape();
-    const trace = (path, pts) => { path.moveTo(...pts[0]); for (const p of pts.slice(1)) p.length === 2 ? path.lineTo(...p) : path.quadraticCurveTo(...p); return path; };
-    trace(shape, c[0]);
-    for (const h of c.slice(1)) shape.holes.push(trace(new THREE.Path(), h));
-    const g = new THREE.ExtrudeGeometry(shape, { depth: 330, bevelSize: 14, bevelThickness: 18, bevelSegments: 3, curveSegments: 14 });
-    g.translate(-w / 2, -675, -165); g.scale(1 / 1350, 1 / 1350, 1 / 1350);
-    const mesh = new THREE.Mesh(g, material); mesh.w = w / 1350; mesh.lean = 0; group.add(mesh);
-    return mesh;
-  });
-  const line = new THREE.Mesh(new THREE.BoxGeometry(1, .014, .014), new THREE.MeshBasicMaterial({ color: new THREE.Color(2.6, 2.6, 2.6) }));
-  group.add(line);
-  const lay = (row, y) => { let x = -row.reduce((s, l) => s + l.w, 0) / 2; for (const l of row) { l.home = [x + l.w / 2, y]; x += l.w; } return -2 * x; };
-  return {
-    group,
-    size(w, h) {
-      const two = w / h < 1.6;
-      this.width = two ? 2.62 : 4.62; this.height = two ? 2.15 : 1.2;
-      if (two) { lay(letters.slice(0, 4), .54); lay(letters.slice(4), -.54); } else lay(letters, .04);
-      line.position.y = two ? -1.16 : -.56;
-      return Math.min(w / this.width, h / this.height);
-    },
-    update({ t, dt, p, mx, my }) {
-      letters.forEach((l, i) => {
-        const [x, y] = l.home, d = Math.hypot(mx - x, my - y), side = (i % 2 ? 1 : -1);
-        l.lean = near(l.lean, clamp(1 - d / .9), 7, dt);
-        const go = ease(p) * (1 + (i * 37 % 5) * .22);
-        l.position.set(x * (1 + go * .7), y * (1 - go * .4) + go * .45 + side * go * .25, -l.lean * .28 - go * 5);
-        l.rotation.set((my - y) * -.35 * l.lean + go * side * .9, (mx - x) * .7 * l.lean + Math.sin(t * .5 + i * .7) * .05 + go * .7 * side, go * .3 * side);
-      });
-      material.color.setScalar(1 - p * .75); line.material.color.setScalar(2.4 * (1 - p)); line.scale.x = this.width * (.35 + .65 * ease(t / 1.6)) * (1 + p * 2);
-    },
-  };
-}
-
-/* The browser window, cut into its real parts, clicking together as you scroll */
-function browser() {
-  const group = new THREE.Group(), map = texture("browser.jpg"), W = 1400, H = 900, k = 1 / 1400;
-  const back = new THREE.Mesh(new RoundedBoxGeometry(1.03, .673, .05, 5, .022), std("#2a1d17", { metalness: .5, roughness: .35 }));
-  back.position.z = -.03; group.add(back);
-  const rim = new THREE.Mesh(new RoundedBoxGeometry(1.038, .681, .012, 4, .006), new THREE.MeshBasicMaterial({ color: new THREE.Color("#df7653").multiplyScalar(2.4) }));
-  rim.position.z = -.035; group.add(rim);
-  const face = new THREE.MeshBasicMaterial({ map, color: new THREE.Color(1.35, 1.35, 1.35) }), side = std("#3a2a22", { roughness: .6 });
-  // [x, y, width, height] in the screenshot, then how far it floats out when apart
-  const parts = [[50, 190, 1350, 710, .0], [0, 51, 50, 849, .22], [50, 110, 1350, 80, .34], [50, 51, 1350, 59, .5], [0, 0, 1400, 51, .66]].map(([x, y, w, h, out]) => {
-    const g = new THREE.BoxGeometry(w * k, h * k, .012), uv = g.attributes.uv;
-    for (let i = 16; i < 20; i++) uv.setXY(i, (x + uv.getX(i) * w) / W, 1 - (y + (1 - uv.getY(i)) * h) / H);
-    const m = new THREE.Mesh(g, [side, side, side, side, face, side]);
-    m.position.set((x + w / 2 - W / 2) * k, (H / 2 - y - h / 2) * k, 0); m.out = out; group.add(m);
-    return m;
-  });
-  const logo = new THREE.Mesh(new THREE.ExtrudeGeometry(mark.map((c) => new THREE.Shape(c.map((v) => new THREE.Vector2(...v)))), { depth: 110, bevelSize: 8, bevelThickness: 10, bevelSegments: 3 }), std("#ff8a5c", { roughness: .4 }));
-  logo.geometry.center(); logo.geometry.computeBoundingBox();
-  logo.geometry.scale(...Array(3).fill(.27 / logo.geometry.boundingBox.max.y / 2)); group.add(logo);
-  return {
-    group, size: (w, h) => Math.min(w / 1.2, h / .98),
-    update({ t, p, mx, my }) {
-      const apart = 1 - ease(p * 1.7);
-      parts.forEach((m) => { m.position.z = .006 + m.out * apart * .9; });
-      group.rotation.set(.1 + apart * .35 - my * .12, -.3 - apart * .55 + mx * .16, apart * .06);
-      logo.position.set(.43, -.27, .16 + apart * .5 + Math.sin(t) * .012);
-      logo.rotation.set(0, .25 + Math.sin(t * .7) * .3 + apart * 3, 0);
-    },
-  };
-}
-
-/* Ondine: a chunk of summer sea with a wave that keeps rolling at the island */
-function ondine() {
-  const group = new THREE.Group(), world = new THREE.Group(), N = 24, box = new THREE.BoxGeometry(1, 1, 1), o = new THREE.Object3D(), col = new THREE.Color();
-  const cells = [], ripples = [];
-  for (let x = 0; x < N; x++) for (let z = 0; z < N; z++) {
-    const X = x - N / 2 + .5, Z = z - N / 2 + .5, d = Math.hypot(X - 5, Z - 4.5) + Math.sin(x * 2.1 + z * 1.3) * .5;
-    cells.push({ X, Z, land: d < 3 ? 2 : d < 5 ? 1 : 0, late: Math.hypot(X, Z) / N + (x * 7 + z * 13) % 9 * .02 });
+/* A piece of acrylic. Its twelve edges carry the light, the bottom ones most, like an LED sign. */
+function acrylic(w, h, d, thick = .006) {
+  const group = new THREE.Group(), edge = new THREE.MeshBasicMaterial({ color: "#fff" }), base = edge.clone();
+  const glass = new THREE.Mesh(cube, std("#dfe9ee", { transparent: true, opacity: .1, roughness: .06, metalness: .2, depthWrite: false, side: THREE.DoubleSide }));
+  glass.scale.set(w, h, d); glass.renderOrder = 3; group.add(glass);
+  const bar = (x, y, z, a, b, c, m) => { const e = new THREE.Mesh(cube, m); e.position.set(x, y, z); e.scale.set(a, b, c); group.add(e); };
+  for (const s of [-1, 1]) for (const r of [-1, 1]) {
+    bar(0, s * h / 2, r * d / 2, w + thick, thick, thick, s < 0 ? base : edge);
+    bar(s * w / 2, 0, r * d / 2, thick, h, thick, edge);
+    bar(s * w / 2, r * h / 2, 0, thick, thick, d, r < 0 ? base : edge);
   }
-  const sea = new THREE.InstancedMesh(box, std("#fff", { roughness: .38, envMapIntensity: .55 }), cells.length);
-  const shades = ["#0f5fae", "#1677cf", "#2196ec", "#45bcff", "#8fdcff", "#ffffff"].map((c) => new THREE.Color(c));
-  const sand = new THREE.Color("#f2d68b"), grass = new THREE.Color("#6fc04a");
-  const still = [], put = (color, x, y, z, a = 1, b = 1, c = 1) => still.push([color, x, y, z, a, b, c]);
-  for (let i = 0; i < 6; i++) put(i % 2 ? "#8a5a33" : "#9b6a3e", 5 + (i > 3 ? 1 : 0), 5.5 + i, 5);
-  for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) for (let i = 1; i < 5; i++) put(i % 2 ? "#3f9d3a" : "#56b848", 6 + a * i, 11.5 - (i > 2 ? i - 2 : 0), 5 + b * i);
-  put("#56b848", 6, 11.5, 5);
-  put("#e8503a", 3, 5.2, 7.5, 1, .4, 2); put("#ffffff", 3, 5.25, 7.5, .35, .4, 2);
-  const props = new THREE.InstancedMesh(box, std("#fff", { roughness: .8, envMapIntensity: .5 }), still.length);
-  still.forEach(([c, x, y, z, a, b, d], i) => { o.position.set(x, y, z); o.scale.set(a, b, d); o.updateMatrix(); props.setMatrixAt(i, o.matrix); props.setColorAt(i, col.set(c)); });
-  const sun = new THREE.Mesh(box, new THREE.MeshBasicMaterial({ color: new THREE.Color("#ffd95a").multiplyScalar(1.7) })); sun.scale.setScalar(3.4);
-  const clouds = [[-6, 15, -6, 6, 3], [-4, 16, -5, 3, 2], [7, 17, -8, 5, 3]].map(([x, y, z, w, d]) => { const m = new THREE.Mesh(box, std("#c4d2dc", { roughness: 1, envMapIntensity: .6 })); m.position.set(x, y, z); m.scale.set(w, 1, d); m.x0 = x; world.add(m); return m; });
-  cells.forEach((_, i) => sea.setColorAt(i, sand));
-  sea.frustumCulled = props.frustumCulled = false;
-  world.add(sea, props, sun); world.scale.setScalar(1 / 31); world.position.y = -.2; group.add(world);
+  return { group, light(v) { edge.color.setScalar(.12 + v * 1.28); base.color.setScalar(.15 + v * 2.8); } };
+}
+
+/* Plex Browser: the window set inside a block, with the logo floating in front of it */
+function browser() {
+  const group = new THREE.Group(), block = acrylic(1.5, 1, .34); group.add(block.group);
+  const face = new THREE.MeshBasicMaterial({ map: texture("browser.jpg") }), side = std("#4a3027");
+  const win = new THREE.Mesh(new THREE.BoxGeometry(1.26, .81, .02), [side, side, side, side, face, side]); win.position.z = -.06; group.add(win);
+  const paint = std("#ff8a5c", { roughness: .35 });
+  const logo = new THREE.Mesh(new THREE.ExtrudeGeometry(mark.map((c) => new THREE.Shape(c.map((v) => new THREE.Vector2(...v)))), { depth: 120, bevelSize: 8, bevelThickness: 10, bevelSegments: 3 }), paint);
+  logo.geometry.center(); logo.geometry.computeBoundingBox(); logo.geometry.scale(...Array(3).fill(.17 / logo.geometry.boundingBox.max.y)); group.add(logo);
   return {
-    group, size: (w, h) => Math.min(w / 1.12, h / 1.12),
-    splash() { ripples.push({ t: 0, x: -4 + Math.random() * 6, z: -5 + Math.random() * 6 }); if (ripples.length > 4) ripples.shift(); },
-    update({ t, dt, p, mx, my }) {
+    group, w: 1.5, h: 1,
+    update({ t, lit }) {
+      block.light(lit); face.color.setScalar(.45 + lit * 1.05); paint.color.set("#ff8a5c").multiplyScalar(.35 + lit * .65);
+      logo.position.set(.42, -.2 + Math.sin(t * 1.1) * .012, .1); logo.rotation.y = Math.sin(t * .6) * .45;
+    },
+  };
+}
+
+/* Ondine: a tank with a sea of blocks in it. Lean it with the pointer, tap it for a splash. */
+const shades = ["#0d56a0", "#1470c6", "#1f92ea", "#43bbff", "#92deff", "#ffffff"].map((c) => new THREE.Color(c));
+const sand = new THREE.Color("#f2d68b"), grass = new THREE.Color("#6fc04a");
+const tank = (NX, NZ) => () => {
+  const W = 1.5, k = W / NX, D = NZ * k, top = 1 / k, group = new THREE.Group(), box = acrylic(W + .03, 1.03, D + .03);
+  const world = new THREE.Group(); world.scale.setScalar(k); world.position.y = -.5; group.add(world, box.group);
+  const o = new THREE.Object3D(), c = new THREE.Color(), cells = [], ripples = [], level = top * .3, ix = NX * .27, iz = NZ * .04;
+  for (let x = 0; x < NX; x++) for (let z = 0; z < NZ; z++) {
+    const X = x - NX / 2 + .5, Z = z - NZ / 2 + .5, d = Math.hypot(X - ix, Z - iz) + Math.sin(x * 2.1 + z * 1.3) * .45;
+    cells.push({ X, Z, land: d < NZ * .17 ? 2 : d < NZ * .31 ? 1 : 0 });
+  }
+  const water = std("#fff", { roughness: .4, envMapIntensity: .6 }), matte = std("#fff", { roughness: .85, envMapIntensity: .6 });
+  const sea = new THREE.InstancedMesh(cube, water, cells.length); cells.forEach((_, i) => sea.setColorAt(i, sand));
+  const tree = [], g = level + 1.6, tx = Math.round(ix) + .5, tz = Math.round(iz) + .5, tall = Math.round(top * .27), arm = Math.max(2, Math.round(NZ * .2));
+  for (let i = 0; i < tall; i++) tree.push([i % 2 ? "#8a5a33" : "#9b6a3e", tx, g + i + .5, tz]);
+  tree.push(["#56b848", tx, g + tall + .5, tz]);
+  for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) for (let i = 1; i <= arm; i++) tree.push([i % 2 ? "#3f9d3a" : "#56b848", tx + a * i, g + tall + .5 - (i === arm ? 1 : 0), tz + b * i]);
+  const props = new THREE.InstancedMesh(cube, matte, tree.length);
+  tree.forEach(([color, x, y, z], i) => { o.position.set(x, y, z); o.scale.setScalar(1); o.updateMatrix(); props.setMatrixAt(i, o.matrix); props.setColorAt(i, c.set(color)); });
+  sea.frustumCulled = props.frustumCulled = false;
+  const glow = new THREE.MeshBasicMaterial(), sun = new THREE.Mesh(cube, glow); sun.scale.setScalar(NX * .1); sun.position.set(-NX * .32, top * .8, -NZ * .2);
+  const cloud = new THREE.Mesh(cube, std("#c9d6df", { roughness: 1 })); cloud.scale.set(NX * .2, 1, NZ * .25);
+  world.add(sea, props, sun, cloud);
+  let lean = 0;
+  return {
+    group, w: W + D * .4, h: 1.16,
+    splash() { ripples.push({ t: 0, x: -NX * .3 + Math.random() * NX * .35, z: (Math.random() - .5) * NZ * .6 }); if (ripples.length > 4) ripples.shift(); },
+    update({ t, dt, lit, mx }) {
+      box.light(lit); lean = near(lean, mx, 3, dt);
+      water.color.setScalar(.3 + lit * .7); matte.color.setScalar(.3 + lit * .7); glow.color.set("#ffd95a").multiplyScalar(.4 + lit * 1.25);
       for (const r of ripples) r.t += dt;
-      const roll = (t * 3.2) % 34 - 17, rise = p * 2.4;
-      cells.forEach((c, i) => {
-        const up = ease(rise - c.late);
-        let h = 3.4, shade;
-        if (c.land) { h = c.land === 2 ? 5 : 4.4; shade = c.land === 2 ? grass : sand; }
+      const roll = (t * NX * .16) % (NX * 1.7) - NX * .8;
+      cells.forEach((cell, i) => {
+        let h = level, shade;
+        if (cell.land) { h += cell.land === 2 ? 1.6 : 1; shade = cell.land === 2 ? grass : sand; }
         else {
-          const u = (c.X + c.Z) * .7 - roll;
-          h += Math.sin(c.X * .55 + t * 1.3) * .35 + Math.cos(c.Z * .5 + t) * .3 + 3.4 * Math.exp(-(u * u) / (u > 0 ? 2.2 : 9));
-          for (const r of ripples) { const d = Math.hypot(c.X - r.x, c.Z - r.z) - r.t * 9; h += 3 * Math.exp(-d * d / 2.5 - r.t * 1.1); }
-          h = Math.round(h * 4) / 4;
-          shade = shades[clamp(Math.floor((h - 2.6) * 1.25), 0, 5)];
+          const u = cell.X + cell.Z * .35 - roll;
+          h += Math.sin(cell.X * .5 + t * 1.4) * .3 + Math.cos(cell.Z * .6 + t) * .25 - lean * cell.X / NX * top * .22 + top * .3 * Math.exp(-(u * u) / (NX * (u > 0 ? .12 : .6)));
+          for (const r of ripples) { const d = Math.hypot(cell.X - r.x, cell.Z - r.z) - r.t * NX * .4; h += top * .25 * Math.exp(-d * d / 2.5 - r.t * 1.2); }
+          h = Math.round(clamp(h, 1, top - 1) * 4) / 4;
+          shade = shades[clamp(Math.floor((h - level + 1) * 6 / (top * .33)), 0, 5)];
         }
-        h = Math.max(.01, h * up);
-        o.position.set(c.X, h / 2 - (1 - up) * 9, c.Z); o.scale.set(.985, h, .985); o.updateMatrix();
-        sea.setMatrixAt(i, o.matrix); sea.setColorAt(i, shade);
+        o.position.set(cell.X, h / 2, cell.Z); o.scale.set(.985, h, .985); o.updateMatrix(); sea.setMatrixAt(i, o.matrix); sea.setColorAt(i, shade);
       });
       sea.instanceMatrix.needsUpdate = sea.instanceColor.needsUpdate = true;
-      const land = ease(rise - .75);
-      props.position.y = (1 - land) * 14 - .5; props.visible = land > .01; props.scale.setScalar(Math.max(.001, land));
-      sun.position.set(-9, 6 + ease(rise) * 13, -9); sun.rotation.y = t * .3;
-      for (const m of clouds) m.position.x = m.x0 + Math.sin(t * .15 + m.x0) * 3;
-      group.rotation.set(.5 - my * .08, -.72 + p * .35 + mx * .14, 0);
+      sun.rotation.y = t * .3; cloud.position.set(NX * .06 + Math.sin(t * .2) * NX * .08, top * .88, -NZ * .15);
     },
   };
-}
+};
 
-/* Portfolio: site covers on a wheel, like a rolodex. Scroll turns it, so does pointing at a name. */
+/* Portfolio: site covers printed on loose sheets, dealt off the front one by one */
 function portfolio() {
-  const group = new THREE.Group(), side = std("#8f8f8f", { roughness: .6 });
-  const cards = ["halcyon", "ferment", "forma", "portfolio"].map((name) => {
-    const face = new THREE.MeshBasicMaterial({ map: texture(`${name}.jpg`) });
-    const card = new THREE.Mesh(new THREE.BoxGeometry(1, .625, .014), [side, side, side, side, face, side]);
-    card.face = face; group.add(card);
-    return card;
+  const group = new THREE.Group();
+  const sheets = ["halcyon", "ferment", "forma", "portfolio"].map((name) => {
+    const s = acrylic(1.16, .755, .03, .005), print = new THREE.MeshBasicMaterial({ map: texture(`${name}.jpg`), transparent: true });
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(1.08, .675), print); p.position.z = .018; p.renderOrder = 4; s.group.add(p); group.add(s.group);
+    return { ...s, print };
   });
-  const glow = new THREE.Mesh(new THREE.BoxGeometry(1.012, .637, .006), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.7, 1.7, 1.7) }));
-  group.add(glow);
   let at = 0;
   return {
-    group, pick: null, size: (w, h) => Math.min(w / 1.12, h / 1.2),
-    update({ dt, p, mx, my }) {
-      at = near(at, this.pick ?? clamp(p * 1.25 - .08) * (cards.length - 1), 6, dt);
-      cards.forEach((c, i) => {
-        const a = (i - at) * .82, R = .78;
-        c.position.set(0, -Math.sin(a) * R, Math.cos(a) * R - R); c.rotation.x = a;
-        c.visible = Math.abs(a) < 2.2;
-        c.face.color.setScalar(clamp(1.02 - Math.abs(a) * .75, .08));
+    group, w: 1.5, h: 1,
+    update({ dt, lit, p = 0 }) {
+      // Rest on each sheet, then deal it quickly
+      const go = clamp(p * 1.7 - .6) * (sheets.length - 1), n = Math.floor(go);
+      at = near(at, n + smooth((go - n - .55) / .35), 9, dt);
+      sheets.forEach((s, i) => {
+        const off = i - at, gone = clamp(-off);
+        s.group.position.set(-.17 + off * .115 - gone * .5, -.1 + off * .085 - gone * .75, .34 - off * .24 + gone * .25);
+        s.group.rotation.z = gone * .35; s.group.visible = gone < .85;
+        const v = lit * (1 - gone) * clamp(1 - Math.max(0, off) * .2);
+        s.light(v); s.print.opacity = 1 - gone; s.print.color.setScalar(.3 + v * .75);
       });
-      const front = cards[Math.round(at)], off = Math.abs(at - Math.round(at));
-      glow.position.copy(front.position); glow.position.z -= .006; glow.rotation.copy(front.rotation); glow.visible = off < .12;
-      group.rotation.set(-my * .1, .26 + mx * .18, -.03);
     },
   };
 }
 
 /* ---------- Page ---------- */
-const slots = [...document.querySelectorAll("[data-model]")].map((el) => ({ el, name: el.dataset.model, box: el.closest("section"), pin: el.closest(".pin"), px: 0, py: 0 }));
-const makers = { word, browser, ondine, portfolio };
-const dust = () => {
-  const g = new THREE.BufferGeometry(), n = 420, a = new Float32Array(n * 3);
-  for (let i = 0; i < n; i++) a.set([(Math.random() - .5) * 44, (Math.random() - .5) * 40, -4 - Math.random() * 22], i * 3);
-  g.setAttribute("position", new THREE.BufferAttribute(a, 3));
-  const group = new THREE.Group(); group.add(new THREE.Points(g, new THREE.PointsMaterial({ color: "#8a8a8a", size: .045 })));
-  return { group };
-};
-
+const makers = { browser, ondine: tank(30, 16), portfolio, "mini-browser": browser, "mini-ondine": tank(18, 10), "mini-portfolio": portfolio };
+const slots = [...document.querySelectorAll("[data-model]")].map((el) => ({ el, name: el.dataset.model, link: el.closest(".pieces a"), section: el.closest("section"), title: el.parentElement.querySelector("h2"), readme: el.closest("section").querySelector(".readme"), mx: 0, my: 0, lit: 0, hot: false }));
+for (const s of slots) if (s.link) {
+  const set = (v) => () => { s.hot = v; };
+  s.link.addEventListener("pointerenter", set(true)); s.link.addEventListener("pointerleave", set(false));
+  s.link.addEventListener("focus", set(true)); s.link.addEventListener("blur", set(false));
+}
+const mouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
 let start = null;
 const engine = createEngine(document.getElementById("stage"), { reduced, draw });
 function draw(now, dt) {
   const { built, size, ctx, camera } = engine, unit = 2 * camera.position.z * Math.tan(camera.fov * Math.PI / 360) / size.h;
-  start ??= now;
-  if (built.dust?.ready) { built.dust.holder.visible = true; built.dust.group.position.y = (scrollY * unit * .12) % 10; }
+  const t = now - (start ??= now), some = slots.some((s) => s.hot);
   for (const s of slots) {
     const o = built[s.name]; if (!o?.ready) continue;
-    const r = s.el.getBoundingClientRect(), sec = s.box.getBoundingClientRect();
-    o.holder.visible = r.bottom > -size.h * .3 && r.top < size.h * 1.15;
+    const r = s.el.getBoundingClientRect(), sec = s.section.getBoundingClientRect();
+    o.holder.visible = r.bottom > -40 && r.top < size.h + 40 && sec.bottom > 0;
     if (!o.holder.visible) continue;
-    // Pinned: how far through the pin. Not pinned: how far up the screen it has come.
-    const room = sec.height - size.h, pinned = getComputedStyle(s.pin).position === "sticky";
-    const p = s.name === "word" ? clamp(-sec.top / (pinned ? room : sec.height)) : pinned ? clamp((size.h * .55 - sec.top) / (size.h * .55 + room * .85)) : clamp((size.h - r.top) / (size.h * 1.05));
-    const cx = r.left + r.width / 2, cy = r.top + r.height / 2, scale = o.size(r.width * unit, r.height * unit);
-    o.holder.position.set((cx - size.w / 2) * unit, (size.h / 2 - cy) * unit, 0); o.holder.scale.setScalar(scale);
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    o.holder.position.set((cx - size.w / 2) * unit, (size.h / 2 - cy) * unit, 0);
+    o.holder.scale.setScalar(Math.min(r.width / (o.w * 1.16), r.height / (o.h * 1.2)) * unit);
     const on = ctx.mx !== undefined && !reduced;
-    if (s.name === "word") o.update({ t: now - start, dt, p, mx: on ? (ctx.mx - cx) * unit / scale : 99, my: on ? (cy - ctx.my) * unit / scale : 99 });
-    else {
-      s.px = near(s.px, on ? clamp((ctx.mx - cx) / size.w * 2, -1) : 0, 5, dt); s.py = near(s.py, on ? clamp((cy - ctx.my) / size.h * 2, -1) : 0, 5, dt);
-      o.update({ t: now - start, dt, p: reduced ? 1 : p, mx: s.px, my: s.py });
+    s.mx = near(s.mx, on ? clamp((ctx.mx - cx) / size.w * 2, -1) : 0, 5, dt); s.my = near(s.my, on ? clamp((cy - ctx.my) / size.h * 2, -1) : 0, 5, dt);
+    let turn, tip = .16;
+    if (s.link) {
+      // On the shelf: the one you point at lights up and faces you. Scrolling away turns them all edge-on.
+      const away = smooth(-sec.top / (size.h * .75)), wake = reduced ? 1 : smooth(t / 1.1 - slots.indexOf(s) * .22);
+      s.lit = near(s.lit, reduced ? 1 : (mouse && some ? (s.hot ? 1 : .22) : .8) * wake, 7, dt);
+      turn = (s.hot ? -.12 : -.42) + away * -1.15 + (1 - wake) * -1.1;
+      o.update({ t, dt, lit: s.lit, mx: s.hot ? s.mx : 0 });
+    } else {
+      // On its own: starts as one thin line of light, then turns to face you
+      const p = reduced ? 1 : clamp((size.h * .6 - sec.top) / (size.h * 1.15)), open = smooth(p / .62);
+      s.lit = .35 + .65 * open; turn = 1.5708 * (1 - open) - .3 * open; tip = .15 * open;
+      s.title.style.opacity = clamp((s.readme.getBoundingClientRect().top / size.h - .62) / .2);   // gone before the README reaches it
+      o.update({ t, dt, p, lit: s.lit, mx: s.mx });
     }
+    s.turn = near(s.turn ?? turn, turn, reduced ? 99 : 8, dt);
+    o.group.rotation.set(tip - s.my * .1, s.turn + s.mx * .16, 0);
   }
 }
-
-engine.load({ dust, ...makers }).then(() => document.documentElement.classList.add("gl")).catch((e) => console.warn("3D is off:", e));
+engine.load(makers).then(() => document.documentElement.classList.add("gl")).catch((e) => console.warn("3D is off:", e));
 
 const wave = () => engine.built.ondine?.splash?.();
 document.getElementById("wave").addEventListener("click", wave);
 document.querySelector("[data-model=ondine]").addEventListener("click", wave);
-document.querySelectorAll(".works li").forEach((li, i) => {
-  const pick = (v) => () => { if (engine.built.portfolio) engine.built.portfolio.pick = v; };
-  li.addEventListener("pointerenter", pick(i)); li.addEventListener("focusin", pick(i));
-  li.addEventListener("pointerleave", pick(null)); li.addEventListener("focusout", pick(null));
-});
