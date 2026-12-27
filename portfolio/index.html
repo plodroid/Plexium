@@ -634,7 +634,7 @@ html.custom-cursor,html.custom-cursor body,html.custom-cursor body *{cursor:none
 
 <section class="section pricing" id="pricing">
     <div class="wrap">
-    <div class="sec-head reveal"><h2>Pricing.</h2><p>Pay £50 upfront to get started and the rest when it’s done. The upfront part is already in the price.</p></div>
+    <div class="sec-head reveal"><h2>Pricing.</h2><p>Websites are £50 upfront and apps are £100. That’s already in the price, and you pay the rest when it’s done.</p></div>
     <div class="pr-ctrl reveal">
       <div class="segmented" data-liquid id="svcTabs"><button type="button" data-service="web" class="active">Websites</button><button type="button" data-service="app">Apps</button></div>
       <div class="segmented cur" data-liquid id="curTabs"><button type="button" data-cur="gbp" class="active">GBP</button><button type="button" data-cur="usd">USD</button></div>
@@ -1948,7 +1948,7 @@ void main(){
   let cur = store.get("cur", "gbp");
   if (!conv[cur]) cur = "gbp";
   const money = (v, c = cur) => conv[c](v);
-  const UPFRONT = 50; // already part of every price
+  const UPFRONT = { web: 50, app: 100 }; // already part of every price
   const price = (p, c = cur) => money(p[1], c) + p[2];
   const others = () => Object.keys(conv).filter((c) => c !== cur);
   const tiersEl = $("#tiers");
@@ -1959,7 +1959,7 @@ void main(){
     tiersEl.innerHTML = prices[service].map((p, i) => `<article class="tier${i === fit ? " hot" : ""}">
     <h3>${p[0]}</h3><div class="sub">${p[3]}</div>
     <div class="amt"><small>${others().map((c) => price(p, c)).join(" \xB7 ")}</small>${price(p)}</div>
-    <ul><li>Includes ${money(UPFRONT)} upfront</li>${p[4].map((f) => `<li>${f}</li>`).join("")}</ul></article>`).join("");
+    <ul><li>Includes ${money(UPFRONT[service])} upfront</li>${p[4].map((f) => `<li>${f}</li>`).join("")}</ul></article>`).join("");
     $("#deliveryCopy").textContent = delivery[service];
     const bar = service === "web" ? [4, 10, 0] : [6, 14, 8];
     $("#deliveryBar").innerHTML = `<span class="hot">[</span><span>${"#".repeat(bar[0])}</span><span class="dim">${"=".repeat(bar[1])}</span><span class="dim">${"-".repeat(bar[2])}</span><span class="dim">${".".repeat(Math.max(0, 28 - bar[0] - bar[1] - bar[2]))}</span><span class="hot">]</span>
