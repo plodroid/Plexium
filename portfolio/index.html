@@ -1935,8 +1935,8 @@ void main(){
   })();
   const GBP_USD = 1.3337;
   const prices = {
-    web: [["Simple site", 150, "", "Focused online presence", ["1\u20132 pages", "Responsive", "Clean styling"]], ["Basic site", 250, "", "Normal local business", ["Useful sections", "Services / gallery", "Mobile ready"]], ["Advanced site", 600, "+", "More custom and interactive", ["Custom layout", "Polished motion", "Richer pages"]], ["All you need", 1e3, "+", "Full showcase package", ["Multi-page", "Premium interactions", "High polish"]]],
-    app: [["Simple app", 200, "", "Small focused utility", ["Core workflow", "Clean UI", "Fast delivery"]], ["Basic app", 350, "", "Business helper", ["Several screens", "Useful data", "Desktop / mobile flow"]], ["Advanced app", 800, "+", "More logic and features", ["Richer workflows", "Better data views", "Custom interaction"]], ["All you need", 1500, "+", "Full custom build", ["Full workflow", "High polish", "Larger scope"]]]
+    web: [["Simple site", 150, "", "Focused online presence", ["1\u20132 pages", "Responsive", "Clean styling"]], ["Basic site", 250, "", "Normal local business", ["Useful sections", "Services / gallery", "Mobile ready"]], ["Advanced site", 500, "+", "More custom and interactive", ["Custom layout", "Polished motion", "Richer pages"]], ["All you need", 900, "+", "Full showcase package", ["Multi-page", "Premium interactions", "High polish"]]],
+    app: [["Simple app", 250, "", "Small focused utility", ["Core workflow", "Clean UI", "Fast delivery"]], ["Basic app", 450, "", "Business helper", ["Several screens", "Useful data", "Desktop / mobile flow"]], ["Advanced app", 900, "+", "More logic and features", ["Richer workflows", "Better data views", "Custom interaction"]], ["All you need", 1800, "+", "Full custom build", ["Full workflow", "High polish", "Larger scope"]]]
   };
   const delivery = { web: "Simple websites usually take 1\u20134+ days. Bigger builds can take around 2\u20137+ days.", app: "Simple apps usually take 2\u20133 days. Bigger apps often take 6\u201310 days, with complex work reaching 1\u20132 weeks." };
   let service = "web";
@@ -1944,7 +1944,7 @@ void main(){
   // prices are stored in GBP; USD is converted and rounded to the nearest $5
   const conv = { gbp: (v) => "\xA3" + fmt(v), usd: (v) => "$" + fmt(Math.round(v * GBP_USD / 5) * 5) };
   // budget slider per service: min, max, step, starting value
-  const sliders = { web: [100, 1500, 10, 250], app: [150, 2e3, 10, 350] };
+  const sliders = { web: [100, 1500, 10, 250], app: [200, 2500, 10, 450] };
   let cur = store.get("cur", "gbp");
   if (!conv[cur]) cur = "gbp";
   const money = (v, c = cur) => conv[c](v);
