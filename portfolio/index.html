@@ -634,7 +634,7 @@ html.custom-cursor,html.custom-cursor body,html.custom-cursor body *{cursor:none
 
 <section class="section pricing" id="pricing">
     <div class="wrap">
-    <div class="sec-head reveal"><h2>Pricing.</h2><p>Starting ranges for websites and apps. Every price shows in pounds and dollars.</p></div>
+    <div class="sec-head reveal"><h2>Pricing.</h2><p>Pay £50 upfront to get started and the rest when it’s done. The upfront part is already in the price.</p></div>
     <div class="pr-ctrl reveal">
       <div class="segmented" data-liquid id="svcTabs"><button type="button" data-service="web" class="active">Websites</button><button type="button" data-service="app">Apps</button></div>
       <div class="segmented cur" data-liquid id="curTabs"><button type="button" data-cur="gbp" class="active">GBP</button><button type="button" data-cur="usd">USD</button></div>
@@ -649,7 +649,7 @@ html.custom-cursor,html.custom-cursor body,html.custom-cursor body *{cursor:none
       <div class="range-wrap" id="rangeWrap">
         <div class="range-track"><div class="range-fill"></div></div>
         <div class="range-thumb"></div>
-        <input type="range" id="budget" min="300" max="9000" step="50" value="1500" aria-label="Your budget">
+        <input type="range" id="budget" min="100" max="1500" step="10" value="250" aria-label="Your budget">
       </div>
       <div class="range-ends"><span id="rMin"></span><span id="rMax"></span></div>
       <p class="budget-fit" id="fit" aria-live="polite"></p>
@@ -1935,20 +1935,21 @@ void main(){
   })();
   const GBP_USD = 1.3337;
   const prices = {
-    web: [["Simple site", 400, 900, "Focused online presence", ["1\u20132 pages", "Responsive", "Clean styling"]], ["Basic site", 900, 2e3, "Normal local business", ["Useful sections", "Services / gallery", "Mobile ready"]], ["Advanced site", 2e3, 4500, "More custom and interactive", ["Custom layout", "Polished motion", "Richer pages"]], ["All you need", 4500, 9e3, "Full showcase package", ["Multi-page", "Premium interactions", "High polish"]]],
-    app: [["Simple app", 1500, 3500, "Small focused utility", ["Core workflow", "Clean UI", "Fast delivery"]], ["Basic app", 3500, 8e3, "Business helper", ["Several screens", "Useful data", "Desktop / mobile flow"]], ["Advanced app", 8e3, 15e3, "More logic and features", ["Richer workflows", "Better data views", "Custom interaction"]], ["All you need", 15e3, 3e4, "Full custom build", ["Full workflow", "High polish", "Larger scope"]]]
+    web: [["Simple site", 150, "", "Focused online presence", ["1\u20132 pages", "Responsive", "Clean styling"]], ["Basic site", 250, "", "Normal local business", ["Useful sections", "Services / gallery", "Mobile ready"]], ["Advanced site", 600, "+", "More custom and interactive", ["Custom layout", "Polished motion", "Richer pages"]], ["All you need", 1e3, "+", "Full showcase package", ["Multi-page", "Premium interactions", "High polish"]]],
+    app: [["Simple app", 200, "", "Small focused utility", ["Core workflow", "Clean UI", "Fast delivery"]], ["Basic app", 350, "", "Business helper", ["Several screens", "Useful data", "Desktop / mobile flow"]], ["Advanced app", 800, "+", "More logic and features", ["Richer workflows", "Better data views", "Custom interaction"]], ["All you need", 1500, "+", "Full custom build", ["Full workflow", "High polish", "Larger scope"]]]
   };
   const delivery = { web: "Simple websites usually take 1\u20134+ days. Bigger builds can take around 2\u20137+ days.", app: "Simple apps usually take 2\u20133 days. Bigger apps often take 6\u201310 days, with complex work reaching 1\u20132 weeks." };
   let service = "web";
   const fmt = (n) => Math.round(n).toLocaleString("en-US");
-  // prices are stored in GBP; USD is converted and rounded to the nearest $50
-  const conv = { gbp: (v) => "\xA3" + fmt(v), usd: (v) => "$" + fmt(Math.round(v * GBP_USD / 50) * 50) };
+  // prices are stored in GBP; USD is converted and rounded to the nearest $5
+  const conv = { gbp: (v) => "\xA3" + fmt(v), usd: (v) => "$" + fmt(Math.round(v * GBP_USD / 5) * 5) };
   // budget slider per service: min, max, step, starting value
-  const sliders = { web: [300, 9e3, 50, 1500], app: [1e3, 3e4, 250, 5e3] };
+  const sliders = { web: [100, 1500, 10, 250], app: [150, 2e3, 10, 350] };
   let cur = store.get("cur", "gbp");
   if (!conv[cur]) cur = "gbp";
   const money = (v, c = cur) => conv[c](v);
-  const range = (a, b, c = cur) => money(a, c) + " \u2013 " + money(b, c);
+  const UPFRONT = 50; // already part of every price
+  const price = (p, c = cur) => money(p[1], c) + p[2];
   const others = () => Object.keys(conv).filter((c) => c !== cur);
   const tiersEl = $("#tiers");
   const budget = $("#budget");
@@ -1957,8 +1958,8 @@ void main(){
   function renderTiers() {
     tiersEl.innerHTML = prices[service].map((p, i) => `<article class="tier${i === fit ? " hot" : ""}">
     <h3>${p[0]}</h3><div class="sub">${p[3]}</div>
-    <div class="amt"><small>${others().map((c) => range(p[1], p[2], c)).join(" \xB7 ")}</small>${range(p[1], p[2])}</div>
-    <ul>${p[4].map((f) => `<li>${f}</li>`).join("")}</ul></article>`).join("");
+    <div class="amt"><small>${others().map((c) => price(p, c)).join(" \xB7 ")}</small>${price(p)}</div>
+    <ul><li>Includes ${money(UPFRONT)} upfront</li>${p[4].map((f) => `<li>${f}</li>`).join("")}</ul></article>`).join("");
     $("#deliveryCopy").textContent = delivery[service];
     const bar = service === "web" ? [4, 10, 0] : [6, 14, 8];
     $("#deliveryBar").innerHTML = `<span class="hot">[</span><span>${"#".repeat(bar[0])}</span><span class="dim">${"=".repeat(bar[1])}</span><span class="dim">${"-".repeat(bar[2])}</span><span class="dim">${".".repeat(Math.max(0, 28 - bar[0] - bar[1] - bar[2]))}</span><span class="hot">]</span>
@@ -1977,7 +1978,7 @@ void main(){
     });
     const msg = $("#fit");
     if (f < 0) msg.innerHTML = `A little under the smallest ${service === "web" ? "website" : "app"} (${money(list[0][1])}). Nudge the slider up a bit.`;
-    else msg.innerHTML = `Fits the <strong>${list[f][0]}</strong>: ${range(list[f][1], list[f][2])}`;
+    else msg.innerHTML = `Fits the <strong>${list[f][0]}</strong>: ${price(list[f])}`;
     if (f !== fit) {
       fit = f;
       $$(".tier", tiersEl).forEach((t, i) => t.classList.toggle("hot", i === f));
