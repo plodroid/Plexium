@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Plexium theme</title>
+<meta name="description" content="The black and white theme behind Plexium, with a file you can hand to an AI so it builds in the same style.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="The Plexium theme">
+<meta property="og:description" content="Black, white, and dots where they meet. Comes with a file you can hand to an AI.">
+<meta property="og:image" content="https://plexium.rweb.site/assets/banners/home.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://plexium.rweb.site/theme/">
+<link rel="icon" type="image/png" href="../assets/Icons/dark.png">
+<link rel="stylesheet" href="theme.css">
+<script type="module" src="cursor.js"></script>
+<style>
+main > section { padding: 40px var(--pad); } main > section:first-child { padding-top: 110px; }
+main h2 { margin-bottom: 24px; } main p { max-width: 56ch; }
+.start { display: grid; gap: 26px; }
+.code { max-height: 420px; overflow: auto; margin: 0; padding: 22px 0; border: solid #fff; border-width: 2px 0; white-space: pre-wrap; font: 400 .93rem/1.6 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 40px; } .steps h3 { margin-bottom: 8px; font-size: 1.3rem; }
+.dots { height: 144px; margin: 24px calc(-1 * var(--pad)) 0; background: url(dots.png) 0 0 / 24px 144px repeat-x; image-rendering: pixelated; filter: invert(1); }
+</style>
+</head>
+<body>
+<header class="bar"><a class="name" href="../" aria-label="Plexium home">Plexium</a><a href="#ai">For AIs</a><a href="#look">Look</a></header>
+<main>
+<section class="start" id="ai">
+  <h1 class="big">Theme</h1>
+  <p class="mid">Black, white, and dots where they meet.</p>
+  <p>Copy the file below into any AI and ask for a page. It has the colours, type, parts and rules, so the AI doesn’t have to guess.</p>
+  <div class="row"><button class="btn main" id="copy" type="button" aria-live="polite">Copy for AI</button><a class="btn" href="theme.md" download="plexium-theme.md">Download the file</a><a class="btn" href="theme.css" download="plexium-theme.css">Download the CSS</a></div>
+  <pre class="code" id="file" tabindex="0" aria-label="The theme file">Loading the file. If it stays like this, use the download button.</pre>
+</section>
+<section class="flip" id="look">
+  <h2 class="mid">What it looks like</h2>
+  <div class="steps">
+    <div><h3>Two colours</h3><p>#000000 and #ffffff. Sections swap them.</p></div>
+    <div><h3>Dots for the rest</h3><p>Anything in between is made of dots, not grey.</p></div>
+    <div><h3>Pictures</h3><p>Black and white until you point at them.</p></div>
+  </div>
+  <div class="dots"></div>
+</section>
+<section>
+  <h2 class="mid">Buttons</h2>
+  <div class="row"><button class="btn main" type="button">Main button</button><button class="btn" type="button">Other button</button></div>
+</section>
+</main>
+<footer class="foot"><span>© 2026 Plexium</span><a href="../">Home</a><a href="https://github.com/plodroid/Plexium">GitHub</a></footer>
+<script type="module">
+const file = document.getElementById("file"), copy = document.getElementById("copy");
+try { const r = await fetch("theme.md"); if (!r.ok) throw r.status; file.textContent = await r.text(); } catch { copy.hidden = true; file.textContent = "The file didn’t load. Use the download button instead."; }
+copy.addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(file.textContent); copy.textContent = "Copied"; }
+  catch { getSelection().selectAllChildren(file); copy.textContent = "Selected, now press Ctrl+C"; }
+  setTimeout(() => { copy.textContent = "Copy for AI"; }, 2500);
+});
+</script>
+</body>
+</html>

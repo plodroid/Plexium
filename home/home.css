@@ -1,0 +1,51 @@
+#stage { position: fixed; left: 0; top: 0; height: 100lvh; z-index: -1; image-rendering: pixelated; visibility: hidden; } .gl #stage { visibility: visible; }
+
+/* First screen: one sentence and three names. The name that is lit is the thing you're looking at. */
+.open { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding: 92px var(--pad) 30px; }
+.open h1 { max-width: 19ch; }
+.pick { mix-blend-mode: difference; }
+.pick a { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 22px; width: fit-content; padding: 5px 0; color: #7d7d7d; transition: color .2s; }
+.pick .big { font-size: clamp(3.1rem, 9.6vw, 10rem); } .pick small { font-size: 1.0625rem; opacity: 0; transition: opacity .2s; }
+.pick .on { color: #fff; } .pick .on small { opacity: 1; }
+.pick .big { transition: transform .35s var(--ease); } @media (hover: hover) { .pick a:hover .big { transform: translateX(14px); } }
+@media (min-width: 761px) { .gl .pick small { position: absolute; right: var(--pad); bottom: 38px; } }   /* caption for the 3D */
+html:not(.gl) .pick a { color: #fff; } html:not(.gl) .pick small { opacity: 1; }
+
+/* Pictures are black and white until you point at them */
+.shot { display: block; overflow: hidden; } .shot img { width: 100%; filter: grayscale(1) contrast(1.12); transition: filter .35s, transform .7s var(--ease); }
+@media (hover: hover) { .shot:hover img, .shot:focus-visible img { filter: none; transform: scale(1.02); } }
+
+/* Browser: the window is the headline */
+#browser { padding: 40px var(--pad) 40px; }
+#browser .shot { margin: clamp(20px, 3vw, 40px) 0 clamp(48px, 7vw, 110px); }
+.repo { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: clamp(30px, 8vw, 140px); }
+
+/* Ondine: the sea has the whole screen, the words come after it */
+.sea { position: relative; height: 100vh; height: 100svh; display: flex; align-items: flex-start; padding: 84px var(--pad); touch-action: pan-y; }
+.sea h2 { mix-blend-mode: difference; }
+.sea::after { content: ""; position: absolute; inset: auto 0 0; height: 144px; background: url(../theme/dots.png) 0 0 / 24px 144px repeat-x; image-rendering: pixelated; filter: invert(1); }
+.calm { display: grid; grid-template-columns: 1fr minmax(0, 660px); padding: 40px var(--pad) 60px; background: #000; } .calm > * { grid-column: 2; }
+
+/* Portfolio: three sites, big, going down the page like steps */
+#portfolio { padding: 40px var(--pad) 40px; }
+#portfolio .intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 26px 60px; margin: clamp(24px, 3vw, 40px) 0 clamp(48px, 6vw, 90px); } #portfolio .intro p { max-width: 20ch; }
+.sites { display: grid; gap: clamp(44px, 6vw, 90px); }
+.sites a { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(18px, 3vw, 44px); align-items: end; }
+.sites li:nth-child(2) a { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } .sites li:nth-child(2) .shot { order: 2; } .sites li:nth-child(2) div { text-align: right; }
+.sites p { margin-top: 8px; }
+.sites .mid { text-decoration: underline transparent 4px; text-underline-offset: 8px; transition: text-decoration-color .2s; } .sites a:hover .mid { text-decoration-color: #000; }
+
+/* Pictures open up as they scroll in, where the browser can do that */
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
+  .shot { animation: unveil linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+  @keyframes unveil { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+  .sites li:nth-child(2) .shot { animation-name: unveil2; } @keyframes unveil2 { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+} }
+
+@media (max-width: 760px) {
+  .open { padding-top: 80px; } .pick small { font-size: .98rem; width: 100%; line-height: 1.2; } .pick .big { font-size: clamp(2.8rem, 14.6vw, 5rem); }
+  .repo { grid-template-columns: minmax(0, 1fr); } .facts dl { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; }
+  .calm { display: block; } .facts { gap: 12px; }
+  .sites a, .sites li:nth-child(2) a { grid-template-columns: minmax(0, 1fr); gap: 14px; } .sites li:nth-child(2) .shot { order: 0; } .sites li:nth-child(2) div { text-align: left; }
+}
+.facts dl { display: grid; gap: 12px; }
