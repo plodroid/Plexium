@@ -5,107 +5,92 @@ Read all of it before writing code. Working styles: https://plexium.rweb.site/th
 
 ## The idea in one line
 
-Things float loose in a pure black room with a white light behind them. Nothing is kept in a box.
+Black, white, and dots where they meet.
 
 ## Hard rules
 
-1. The page background is `#000000`. Not dark grey, not navy, not `#0a0a0a`.
-2. No boxes. No cards, panels, frames, glass cases or outlined containers. Group things with space and one line.
-3. Text, buttons, lines and glow are white or grey. The theme has no accent colour.
-4. Never put a greyscale filter on content. Photos, screenshots, logos and icons keep their full colour.
-5. A project may use its own colour in its small headings and its 3D. Nowhere else, except Ondine, whose README sits underwater.
+1. Two colours: `#000000` and `#ffffff`. No accent colour, no tinted black, no off-white.
+2. When you need something in between, use dots, not grey. The one exception is `#7d7d7d` for the names you are not pointing at.
+3. No glow, no shadows, no gradients, no blur, no rounded corners.
+4. Pictures are black and white, and turn to full colour when you point at them.
+5. Sections flip: black, white, black, white. Each one has its own layout.
 6. One main thing per screen. If a section has no job, delete it.
-7. No blue links, no gradient text, no light mode.
 
 ## Colours
 
-| Token | Value | Use |
-|---|---|---|
-| `--black` | `#000000` | Page background |
-| `--white` | `#ffffff` | Headlines, main button, light |
-| `--soft` | `#b0b0b0` | Secondary text. Nothing darker than this for text |
-| `--lit` | `0 0 14px #ffffffb3, 0 0 44px #ffffff59` | Shadow that makes a white line or the main button glow |
+| Token | Normal section | Inside `.flip` | Use |
+|---|---|---|---|
+| `--page` | `#000000` | `#ffffff` | Background |
+| `--ink` | `#ffffff` | `#000000` | Text, lines, buttons |
 
-Set `data-project` on a section and `--tint` changes. It colours small headings, bullets and the README line.
+Always use the tokens, so a part works in both kinds of section.
 
-| Project | `--tint` | Feel |
-|---|---|---|
-| `browser` | `#f4a582` | Warm orange |
-| `ondine` | `#ffe07a` | Summer sun over a sea made of blocks |
-| `portfolio` | `#ffffff` | Plain. The work brings the colour |
+## Dots
+
+- `dots.png` is an 8x8 ordered dither pattern that goes from empty to full. Shown at 3 times its size with `image-rendering: pixelated`.
+- `.flip` already has it above and below. Leave the 144px margin so there is room for it.
+- Keep dots away from body text.
 
 ## Type
 
-- One family: **Mona Sans**, the typeface GitHub made.
-- Headlines: class `wide`. Stretch 125%, weight 650, letter-spacing -0.035em, sentence case. Never all capitals.
-- Body: 17px, normal width, line-height 1.6, under 70 characters a line.
-- No small label above a headline. Don't colour or italicise one word in it.
-
-## Glow
-
-There is one light and it is behind things. You see it as a thin bright outline that fades out into the black.
-- Right: a white outline round a 3D object, a lit line under a link, the main button glowing on hover.
-- Wrong: a blurry blob behind text, a glowing rectangle, coloured glow, glowing words.
-- In Three.js: a slightly bigger back-face copy of the mesh in a white above 1, with bloom at threshold 1.
+- One family: **Mona Sans**, normal width.
+- `.big` for names: weight 560, letter-spacing -0.065em, line-height 0.9. Sentence case, never all capitals.
+- `.mid` for the one sentence that matters: weight 500, letter-spacing -0.04em.
+- Body is 17px, line-height 1.55, under 60 characters a line.
+- No small label above a headline. Don't italicise one word in it.
+- Type may sit on top of the 3D with `mix-blend-mode: difference`, so it flips where they cross.
 
 ## Parts
 
-**Button.** One solid white pill per section. Every other action is a word with a line under it that lights up on hover. Both are 48px tall and shrink to 97% when pressed.
+**Section.**
 
 ```html
-<a class="btn main" href="#">Open the portfolio</a>
-<a class="btn" href="#">Prices</a>
+<section>Black</section>
+<section class="flip">White, with dotted edges</section>
 ```
 
-**Bar.** Just words at the top, name on the left. The current one has a lit line.
+**Buttons.** Square, 50px tall. They swap black and white on hover and shrink to 97% when pressed.
+
+```html
+<div class="row"><a class="btn main" href="#">Open the portfolio</a><a class="btn" href="#">Prices</a></div>
+```
+
+**Bar.** Always solid black. The current link has a thick white line under it.
 
 ```html
 <header class="bar"><a class="name" href="/">Plexium</a><a href="#one" aria-current="true">One</a><a href="#two">Two</a></header>
 ```
 
-**README.** Laid out like a GitHub repo page, straight on the page with no card. The file on the left, the facts on the right.
+**README.** Like a GitHub repo page. Text first, facts next to it.
 
 ```html
-<section class="project" data-project="browser">
-  <article class="readme">
-    <header>README.md</header>
-    <div class="cols">
-      <div class="text">
-        <p class="lead">What it is, in one or two plain sentences.</p>
-        <h3>What it does</h3>
-        <ul class="dots"><li>A real thing it does</li></ul>
-        <div class="row"><a class="btn main" href="#">See the browser</a></div>
-      </div>
-      <aside class="about"><h3>About</h3><dl><dt>Price</dt><dd>Free</dd></dl></aside>
-    </div>
-  </article>
-</section>
+<p class="file">README.md</p>
+<div class="text">
+  <p class="mid">What it is, in one or two plain sentences.</p>
+  <h3>What it does</h3>
+  <ul class="list"><li>A real thing it does</li></ul>
+</div>
+<aside class="facts"><h3>About</h3><dl><div><dt>Price</dt><dd>Free</dd></div></dl></aside>
 ```
 
 **Cursor.** Load `cursor.js` as a module. Mouse only.
 
 ## 3D
 
-- Objects float free, drift a little and are big. Let them run off the screen instead of shrinking them to fit.
-- Show the real subject in full colour: the browser window, a sea of blocks, the products from the demo sites.
-- Three.js on one fixed canvas behind the page. Each object is drawn where an HTML element sits, so CSS controls the layout.
-- Scrolling does something to the object: pieces click together, things tumble in, the sun rises.
-- You can touch it. Drag to spin, tap the sea to splash.
-- In a row, the one you point at lights up and the others go dim.
-- The page must still read well with no 3D at all.
+- Draw it in black dots and white dots only. In Three.js, compare the brightness of each pixel with an 8x8 Bayer pattern at the end of the fragment shader, and draw the canvas small so one dot is about 2.4 pixels wide. `home/home.js` shows how.
+- To swap objects, let one break up into dots while the next one fills in.
+- Show the real subject: the Plex logo, an island and its sea, a pair of headphones.
+- The page must still work with no 3D at all.
 
 ## Motion
 
-- Easing: `cubic-bezier(.2, .8, .2, 1)`. Presses under 100ms, hovers 200 to 400ms.
-- Animate `transform` and `opacity` only.
-- The movement belongs to the 3D. Don't also fade in every block of text.
+- Easing: `cubic-bezier(.2, .8, .2, 1)`. Presses are instant, hovers take 150 to 350ms.
+- Pictures open sideways as they scroll in. Text never fades in.
 - With `prefers-reduced-motion`, show the finished state and stop moving.
 
 ## Phones
 
-- One column. In a list, the 3D piece sits left of its name.
-- Tap targets are at least 44px.
-- No sideways scrolling at 360px wide.
+- One column. Tap targets are at least 44px. No sideways scrolling at 360px wide.
 
 ## Words
 
@@ -118,9 +103,8 @@ Write like you're telling a friend what it is.
 
 ## Check before you finish
 
-- [ ] Background is exactly `#000000`
-- [ ] Nothing sits in a card, frame or box
-- [ ] Images are in colour
-- [ ] Each section has one job and one main button
+- [ ] Only `#000000` and `#ffffff`, with dots in between
+- [ ] No glow, shadow, gradient, blur or rounded corner
+- [ ] No two sections share a layout
 - [ ] Works with a keyboard, with reduced motion, and at 360px wide
 - [ ] No sentence could be pasted onto another company's site

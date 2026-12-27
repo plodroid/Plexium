@@ -14,7 +14,7 @@ Then open http://localhost:8000
 
 | Folder | What's in it |
 |---|---|
-| `index.html`, `home/` | The homepage and its 3D |
+| `index.html`, `home/` | The homepage and its dotted 3D |
 | `browser/` | The Plex Browser page and release notes |
 | `portfolio/`, `halcyon/`, `ferment/`, `forma/` | The portfolio and the three demo sites |
 | `theme/` | Colours, type and rules. Read `theme/theme.md` before you design something |

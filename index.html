@@ -13,10 +13,10 @@
 <meta property="og:url" content="https://plexium.rweb.site/">
 <meta property="og:title" content="Plexium: Plex Browser, Ondine and our websites">
 <meta property="og:description" content="Plexium makes Plex Browser, a free desktop browser, and builds websites and apps for clients. Ondine, a Minecraft client, is coming soon.">
-<meta property="og:image" content="https://plexium.rweb.site/assets/banners/home.jpg">
+<meta property="og:image" content="https://plexium.rweb.site/assets/banners/home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Plexium, with the Plex Browser logo, a block island and headphones floating behind it">
+<meta property="og:image:alt" content="Plexium, above a sea drawn in black and white dots">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://plexium.rweb.site/">
 <link rel="icon" type="image/png" href="assets/Icons/dark.png">
@@ -29,7 +29,7 @@
 <link rel="preload" href="theme/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="theme/theme.css">
 <link rel="stylesheet" href="home/home.css">
-<script type="importmap">{"imports":{"three":"./home/vendor/three/three.module.min.js","three/addons/":"./home/vendor/three/addons/"}}</script>
+<script type="importmap">{"imports":{"three":"./home/vendor/three/three.module.min.js"}}</script>
 <script type="module" src="theme/cursor.js"></script>
 <script type="module" src="home/home.js"></script>
 </head>
@@ -41,70 +41,55 @@
 
 <main>
 <section class="open" id="top">
-  <h1 class="wide">Plexium makes a browser, a Minecraft client and websites.</h1>
-  <nav class="pieces" aria-label="Projects">
-      <a href="#browser"><i data-model="mini-browser"><img src="home/img/browser.jpg" alt="" width="240" height="150"></i><div><b>Plex Browser</b><span>Free, for your computer</span></div></a>
-      <a href="#ondine"><i data-model="mini-ondine"><img src="assets/Icons/ondine.svg" alt="" width="240" height="150"></i><div><b>Ondine</b><span>Minecraft client, coming soon</span></div></a>
-      <a href="#portfolio"><i data-model="mini-portfolio"><img src="home/img/portfolio.jpg" alt="" width="240" height="150"></i><div><b>Portfolio</b><span>Get a website or app made</span></div></a>
+  <h1 class="mid">Plexium makes a browser, a Minecraft client and websites.</h1>
+  <nav class="pick" aria-label="Projects">
+    <a href="#browser"><span class="big">Plex Browser</span> <small>Free, for your computer</small></a>
+    <a href="#ondine"><span class="big">Ondine</span> <small>Minecraft client, coming soon</small></a>
+    <a href="#portfolio"><span class="big">Portfolio</span> <small>Get a website or app made</small></a>
   </nav>
 </section>
 
-<section class="project" id="browser" data-project="browser" aria-labelledby="h-browser">
-  <div class="act"><div class="show"><div data-model="browser"><img src="home/img/browser.jpg" alt="The Plex Browser window on its start page" loading="lazy"></div><h2 class="wide" id="h-browser">Plex Browser</h2></div></div>
-  <article class="readme">
-    <header><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v14M12 6c-2-1.6-5-2-9-2v14c4 0 7 .4 9 2 2-1.6 5-2 9-2V4c-4 0-7 .4-9 2Z"/></svg>README.md</header>
-    <div class="cols">
-      <div class="text">
-        <p class="lead">A browser for Windows, macOS and Linux. It’s free and you don’t need an account.</p>
-        <h3>What it does</h3>
-        <ul class="dots"><li>Blocks ads through AdGuard DNS</li><li>Puts bookmarks in folders that open when you hover</li><li>Searches your tabs, for when you have forty open</li><li>Switches between Eco, Balanced and Performance</li></ul>
-        <h3>Before you install</h3>
-        <p>The installers aren’t signed yet, so your computer will probably ask if you’re sure.</p>
-        <div class="row"><a class="btn main" href="browser/">See the browser</a><a class="btn" href="browser/#download">Download</a></div>
-      </div>
-      <aside class="about"><h3>About</h3><dl><dt>Version</dt><dd>2.1.0</dd><dt>Runs on</dt><dd>Windows, macOS, Linux</dd><dt>Price</dt><dd>Free</dd></dl></aside>
+<section class="flip" id="browser" aria-labelledby="h-browser">
+  <h2 class="big" id="h-browser">Plex Browser</h2>
+  <a class="shot" href="browser/" aria-label="See the browser"><img src="home/img/browser.jpg" width="1400" height="900" alt="The Plex Browser window on its start page"></a>
+  <p class="file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v14M12 6c-2-1.6-5-2-9-2v14c4 0 7 .4 9 2 2-1.6 5-2 9-2V4c-4 0-7 .4-9 2Z"/></svg>README.md</p>
+  <div class="repo">
+    <div class="text">
+      <p class="mid">A browser for Windows, macOS and Linux. It’s free and you don’t need an account.</p>
+      <h3>What it does</h3>
+      <ul class="list"><li>Blocks ads through AdGuard DNS</li><li>Puts bookmarks in folders that open when you hover</li><li>Searches your tabs, for when you have forty open</li><li>Switches between Eco, Balanced and Performance</li></ul>
+      <h3>Before you install</h3>
+      <p>The installers aren’t signed yet, so your computer will probably ask if you’re sure.</p>
+      <div class="row"><a class="btn main" href="browser/">See the browser</a><a class="btn" href="browser/#download">Download</a></div>
     </div>
-  </article>
-</section>
-
-<section class="project" id="ondine" data-project="ondine" aria-labelledby="h-ondine">
-  <div class="act"><div class="show"><div data-model="ondine"><img src="assets/Icons/ondine.svg" alt="A blue wave made of blocks" loading="lazy"></div><h2 class="wide" id="h-ondine">Ondine</h2></div></div>
-  <div class="deep">
-  <article class="readme">
-    <header><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v14M12 6c-2-1.6-5-2-9-2v14c4 0 7 .4 9 2 2-1.6 5-2 9-2V4c-4 0-7 .4-9 2Z"/></svg>README.md</header>
-    <div class="cols">
-      <div class="text">
-        <p class="lead">Our Minecraft client. It’s what we’re working on right now, and it isn’t finished.</p>
-        <h3>Can I download it?</h3>
-        <p>Not yet. When you can, the button will be right here. Until then, any “Ondine download” you find isn’t from us.</p>
-        <div class="row"><span class="soon">Coming soon</span><button class="btn" id="wave" type="button">Make a wave</button></div>
-      </div>
-      <aside class="about"><h3>About</h3><dl><dt>What it is</dt><dd>Minecraft client</dd><dt>Status</dt><dd>Being built</dd><dt>Download</dt><dd>None yet</dd></dl></aside>
-    </div>
-  </article>
+    <aside class="facts"><h3>About</h3><dl><div><dt>Version</dt><dd>2.1.0</dd></div><div><dt>Runs on</dt><dd>Windows, macOS, Linux</dd></div><div><dt>Price</dt><dd>Free</dd></div></dl></aside>
   </div>
 </section>
 
-<section class="project" id="portfolio" data-project="portfolio" aria-labelledby="h-portfolio">
-  <div class="act"><div class="show"><div data-model="portfolio"><img src="home/img/portfolio.jpg" alt="The Plexium portfolio site" loading="lazy"></div><h2 class="wide" id="h-portfolio">Portfolio</h2></div></div>
-  <article class="readme">
-    <header><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v14M12 6c-2-1.6-5-2-9-2v14c4 0 7 .4 9 2 2-1.6 5-2 9-2V4c-4 0-7 .4-9 2Z"/></svg>README.md</header>
-    <div class="cols">
-      <div class="text">
-        <p class="lead">We build websites and desktop apps for people. Here are three sites to click around in.</p>
-        <ul class="works">
-          <li><a href="halcyon/"><img src="home/img/halcyon.jpg" width="320" height="200" alt="" loading="lazy"><b>Halcyon One</b><span>Headphones you can spin in 3D</span></a></li>
-          <li><a href="ferment/"><img src="home/img/ferment.jpg" width="320" height="200" alt="" loading="lazy"><b>Ferment &amp; Co.</b><span>Coffee shop with a working cart</span></a></li>
-          <li><a href="forma/"><img src="home/img/forma.jpg" width="320" height="200" alt="" loading="lazy"><b>Forma Studio</b><span>Stack your own building</span></a></li>
-        </ul>
-        <div class="row"><a class="btn main" href="portfolio/">Open the portfolio</a><a class="btn" href="portfolio/#pricing">Prices</a></div>
-      </div>
-      <aside class="about"><h3>About</h3><dl><dt>We make</dt><dd>Websites and desktop apps</dd><dt>Prices</dt><dd>On the portfolio page</dd></dl></aside>
+<section id="ondine" aria-labelledby="h-ondine">
+  <div class="sea"><h2 class="big" id="h-ondine">Ondine</h2></div>
+  <div class="calm"><div>
+    <p class="file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v14M12 6c-2-1.6-5-2-9-2v14c4 0 7 .4 9 2 2-1.6 5-2 9-2V4c-4 0-7 .4-9 2Z"/></svg>README.md</p>
+    <div class="text">
+      <p class="mid">Our Minecraft client. It’s what we’re working on right now, and it isn’t finished.</p>
+      <h3>Can I download it?</h3>
+      <p>Not yet. It’s coming soon, and the button will be right here. Until then, any “Ondine download” you find isn’t from us.</p>
+      <div class="row"><button class="btn" id="wave" type="button">Make a wave</button></div>
     </div>
-  </article>
+  </div></div>
+</section>
+
+<section class="flip" id="portfolio" aria-labelledby="h-portfolio">
+  <h2 class="big" id="h-portfolio">Portfolio</h2>
+  <div class="intro"><p class="mid">We build websites and desktop apps for people.</p><div class="row"><a class="btn main" href="portfolio/">Open the portfolio</a><a class="btn" href="portfolio/#pricing">Prices</a></div></div>
+  <p class="file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v14M12 6c-2-1.6-5-2-9-2v14c4 0 7 .4 9 2 2-1.6 5-2 9-2V4c-4 0-7 .4-9 2Z"/></svg>README.md</p>
+  <ul class="sites">
+      <li><a href="halcyon/"><span class="shot"><img src="home/img/halcyon.jpg" width="1024" height="640" alt="" loading="lazy"></span><div><h3 class="mid">Halcyon One</h3><p>A page for headphones. You can spin them in 3D.</p></div></a></li>
+      <li><a href="ferment/"><span class="shot"><img src="home/img/ferment.jpg" width="1024" height="640" alt="" loading="lazy"></span><div><h3 class="mid">Ferment &amp; Co.</h3><p>A coffee shop with a cart that works.</p></div></a></li>
+      <li><a href="forma/"><span class="shot"><img src="home/img/forma.jpg" width="1024" height="640" alt="" loading="lazy"></span><div><h3 class="mid">Forma Studio</h3><p>An architecture studio. Stack your own building.</p></div></a></li>
+  </ul>
 </section>
 </main>
-
 <footer class="foot"><span>© 2026 Plexium</span><a href="theme/">Theme</a><a href="https://github.com/plodroid/Plexium">GitHub</a></footer>
 
 <script>

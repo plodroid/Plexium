@@ -1,43 +1,51 @@
-#stage { position: fixed; inset: 0; width: 100vw; height: 100lvh; z-index: -1; opacity: 0; transition: opacity .9s; }
-.gl #stage { opacity: 1; }
-[data-model] img { position: absolute; inset: 0; margin: auto; max-width: 80%; max-height: 80%; object-fit: contain; }
-.gl [data-model] img { visibility: hidden; }
+#stage { position: fixed; left: 0; top: 0; height: 100lvh; z-index: -1; image-rendering: pixelated; visibility: hidden; } .gl #stage { visibility: visible; }
 
-/* First screen: say what it is, with the three things adrift under it */
-.open { min-height: 100svh; display: grid; grid-template-rows: auto 1fr; padding: clamp(92px, 13svh, 140px) var(--pad) 34px; }
-.open h1 { max-width: 17ch; font-size: clamp(2.35rem, 5.3vw, 5.2rem); }
-.pieces { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.pieces a { display: grid; grid-template-rows: 1fr auto; min-height: 330px; }
-.pieces i { position: relative; display: block; margin: -3svh 0 6px; }
-.pieces a:nth-child(2) i { margin: 0 -4%; } .pieces a:nth-child(3) i { margin: -16svh -3% 8svh 3%; }
-.pieces b { display: block; width: fit-content; font-size: 1.32rem; line-height: 1.35; } .pieces span { color: var(--soft); line-height: 1.4; }
+/* First screen: one sentence and three names. The name that is lit is the thing you're looking at. */
+.open { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding: 92px var(--pad) 30px; }
+.open h1 { max-width: 19ch; }
+.pick { mix-blend-mode: difference; }
+.pick a { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 22px; width: fit-content; padding: 5px 0; color: #7d7d7d; transition: color .2s; }
+.pick .big { font-size: clamp(3.1rem, 9.6vw, 10rem); } .pick small { font-size: 1.0625rem; opacity: 0; transition: opacity .2s; }
+.pick .on { color: #fff; } .pick .on small { opacity: 1; }
+.pick .big { transition: transform .35s var(--ease); } @media (hover: hover) { .pick a:hover .big { transform: translateX(14px); } }
+@media (min-width: 761px) { .gl .pick small { position: absolute; right: var(--pad); bottom: 38px; } }   /* caption for the 3D */
+html:not(.gl) .pick a { color: #fff; } html:not(.gl) .pick small { opacity: 1; }
 
-/* A project: its thing gets the whole screen, then the README follows underneath */
-.act { height: 205vh; }
-.show { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; }
-.show h2 { position: absolute; z-index: 1; left: var(--pad); top: clamp(84px, 12svh, 124px); font-size: clamp(2.9rem, 7.4vw, 8rem); pointer-events: none; text-shadow: 0 0 36px #000; }
-.show [data-model] { position: absolute; inset: calc(clamp(84px, 12svh, 124px) + clamp(2.9rem, 7.4vw, 8rem) * 1.02) var(--pad) 5svh; touch-action: pan-y; cursor: grab; }
-#ondine [data-model] { inset: 0; }
+/* Pictures are black and white until you point at them */
+.shot { display: block; overflow: hidden; } .shot img { width: 100%; filter: grayscale(1) contrast(1.12); transition: filter .35s, transform .7s var(--ease); }
+@media (hover: hover) { .shot:hover img, .shot:focus-visible img { filter: none; transform: scale(1.02); } }
 
-/* Ondine's README is underwater */
-#ondine .deep { position: relative; padding: 30px 0 18vh; background: linear-gradient(#0c4a86, #062a50 45%, #000); }
-#ondine .deep::before { content: ""; position: absolute; inset: auto 0 100%; height: 48px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='288' height='48' shape-rendering='crispEdges'%3E%3Cpath fill='%230c4a86' d='M0 48V24h24v12h48V24h24V12h48v12h24v12h48V24h24V12h24v12h24v24z'/%3E%3C/svg%3E") 0 100% repeat-x; }
-[data-project=ondine] .btn { border-radius: 0; }
-.soon { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; background: #ffd95a; color: #372800; font-weight: 700; box-shadow: inset 0 3px #fff1b8, inset 0 -3px #c2951a; }
+/* Browser: the window is the headline */
+#browser { padding: 40px var(--pad) 40px; }
+#browser .shot { margin: clamp(20px, 3vw, 40px) 0 clamp(48px, 7vw, 110px); }
+.repo { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: clamp(30px, 8vw, 140px); }
 
-.works { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
-.works img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 11px; transition: transform .4s var(--ease); }
-.works b { display: block; width: fit-content; line-height: 1.35; } .works span { display: block; color: var(--soft); font-size: .95rem; line-height: 1.4; }
-@media (hover: hover) { .works a:hover img { transform: translateY(-5px) scale(1.02); } }
+/* Ondine: the sea has the whole screen, the words come after it */
+.sea { position: relative; height: 100vh; height: 100svh; display: flex; align-items: flex-start; padding: 84px var(--pad); touch-action: pan-y; }
+.sea h2 { mix-blend-mode: difference; }
+.sea::after { content: ""; position: absolute; inset: auto 0 0; height: 144px; background: url(../theme/dots.png) 0 0 / 24px 144px repeat-x; image-rendering: pixelated; filter: invert(1); }
+.calm { display: grid; grid-template-columns: 1fr minmax(0, 660px); padding: 40px var(--pad) 60px; background: #000; } .calm > * { grid-column: 2; }
 
-@media (max-width: 900px) {
-  .open { gap: 16px; padding-top: 84px; padding-bottom: 20px; } .open h1 { font-size: clamp(2.1rem, 9.6vw, 3.6rem); }
-  .pieces { grid-template-columns: minmax(0, 1fr); }
-  .pieces a { grid-template: none / minmax(0, 1.05fr) minmax(0, 1fr); gap: 16px; align-items: center; min-height: 122px; }
-  .pieces a i, .pieces a:nth-child(2) i, .pieces a:nth-child(3) i { height: calc(100% + 26px); margin: -13px 0; }
-  .pieces a:nth-child(2) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); } .pieces a:nth-child(2) i { order: 2; }
-  .pieces b { font-size: 1.14rem; } .pieces span { font-size: .95rem; }
-  .act { height: 165vh; } .show h2 { font-size: clamp(2.6rem, 13vw, 5.4rem); } .show [data-model] { inset: 170px 12px 8svh; }
-  .works { grid-template-columns: minmax(0, 1fr); } .works a { display: grid; grid-template-columns: 118px 1fr; column-gap: 14px; } .works img { grid-row: span 2; margin: 0; } .works b { align-self: end; }
+/* Portfolio: three sites, big, going down the page like steps */
+#portfolio { padding: 40px var(--pad) 40px; }
+#portfolio .intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 26px 60px; margin: clamp(24px, 3vw, 40px) 0 clamp(48px, 6vw, 90px); } #portfolio .intro p { max-width: 20ch; }
+.sites { display: grid; gap: clamp(44px, 6vw, 90px); }
+.sites a { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(18px, 3vw, 44px); align-items: end; }
+.sites li:nth-child(2) a { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } .sites li:nth-child(2) .shot { order: 2; } .sites li:nth-child(2) div { text-align: right; }
+.sites p { margin-top: 8px; }
+.sites .mid { text-decoration: underline transparent 4px; text-underline-offset: 8px; transition: text-decoration-color .2s; } .sites a:hover .mid { text-decoration-color: #000; }
+
+/* Pictures open up as they scroll in, where the browser can do that */
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
+  .shot { animation: unveil linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+  @keyframes unveil { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+  .sites li:nth-child(2) .shot { animation-name: unveil2; } @keyframes unveil2 { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+} }
+
+@media (max-width: 760px) {
+  .open { padding-top: 80px; } .pick small { font-size: .98rem; width: 100%; line-height: 1.2; } .pick .big { font-size: clamp(2.8rem, 14.6vw, 5rem); }
+  .repo { grid-template-columns: minmax(0, 1fr); } .facts dl { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; }
+  .calm { display: block; } .facts { gap: 12px; }
+  .sites a, .sites li:nth-child(2) a { grid-template-columns: minmax(0, 1fr); gap: 14px; } .sites li:nth-child(2) .shot { order: 0; } .sites li:nth-child(2) div { text-align: left; }
 }
-@media (prefers-reduced-motion: reduce) { .act { height: 100vh; height: 100svh; } }
+.facts dl { display: grid; gap: 12px; }
