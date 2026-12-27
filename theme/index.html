@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Plexium theme</title>
+<meta name="description" content="The black and white theme behind Plexium, with a file you can hand to an AI so it builds in the same style.">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://plexium.rweb.site/theme/">
+<link rel="icon" type="image/png" href="../assets/Icons/dark.png">
+<link rel="stylesheet" href="theme.css">
+<script type="module" src="cursor.js"></script>
+<style>
+main { padding: 150px var(--pad) 40px; display: grid; gap: clamp(72px, 10vw, 130px); }
+main > section { display: grid; gap: 26px; }
+section > p { max-width: 56ch; font-size: 1.15rem; }
+h2.display { font-size: clamp(2.4rem, 5vw, 4.2rem); }
+.swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 18px; }
+.swatches i { display: block; height: 110px; margin-bottom: 10px; box-shadow: inset 0 0 0 1px #ffffff40; } .swatches b, .swatches span { display: block; line-height: 1.4; } .swatches span { color: var(--soft); }
+.panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 26px; } .panels h3 { font-size: 2.4rem; color: var(--tint); } .readme { width: auto; }
+[data-project=browser] .readme { border-radius: 14px; height: 100%; } [data-project=portfolio] .readme { height: 100%; }
+[data-project=ondine] .readme { height: 100%; border: 0; box-shadow: 0 -6px 0 var(--edge), 0 6px 0 #0b4d7d, -6px 0 0 var(--edge), 6px 0 0 #0b4d7d; }
+.beam { height: 3px; background: #fff; box-shadow: var(--glow); margin: 16px 0; }
+.file { max-height: 420px; overflow: auto; margin: 0; padding: 22px; border: 1px solid #ffffff40; white-space: pre-wrap; font: 400 .95rem/1.6 ui-monospace, Consolas, monospace; color: #dcdcdc; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header class="top"><a class="name" href="../" aria-label="Plexium home">Plexium</a><a href="#ai">For AIs</a><a href="#look">Look</a></header>
+<main>
+<section id="ai">
+  <h1 class="display">Black room, white light</h1>
+  <p>This is the theme Plexium is built with. Copy the file below into any AI and ask for a page. It has the colours, type, parts and rules, written so the AI doesn’t have to guess.</p>
+  <div class="row"><button class="btn main" id="copy" type="button" aria-live="polite">Copy for AI</button><a class="btn" href="theme.md" download="plexium-theme.md">Download the file</a><a class="btn" href="theme.css" download="plexium-theme.css">Download the CSS</a></div>
+  <pre class="file" id="file" tabindex="0" aria-label="The theme file">Loading the file. If it stays like this, use the download button.</pre>
+</section>
+<section id="look">
+  <h2 class="display">Colours</h2>
+  <p>Only the theme is black and white. Pictures always keep their colour.</p>
+  <ul class="swatches"><li><i style="background:#000000"></i><b>Page</b><span>#000000</span></li><li><i style="background:#ffffff"></i><b>Light and text</b><span>#ffffff</span></li><li><i style="background:#b4b4b4"></i><b>Quiet text</b><span>#b4b4b4</span></li><li><i style="background:#f0a17d"></i><b>Plex Browser</b><span>#f0a17d</span></li><li><i style="background:#ffd95a"></i><b>Ondine sun</b><span>#ffd95a</span></li><li><i style="background:#35b6ff"></i><b>Ondine sea</b><span>#35b6ff</span></li></ul>
+</section>
+<section>
+  <h2 class="display">Light</h2>
+  <p>Glow comes from something that gives off light, like this line. Never a blurry blob behind text.</p>
+  <div class="beam"></div>
+</section>
+<section>
+  <h2 class="display">Buttons</h2>
+  <p>Hover them, then press them.</p>
+  <div class="row"><button class="btn main" type="button">Main button</button><button class="btn" type="button">Other button</button></div>
+</section>
+<section>
+  <h2 class="display">Readme panels</h2>
+  <p>One project, one panel, in that project’s own colours.</p>
+  <div class="panels">
+    <div data-project="browser"><article class="readme"><header>README.md</header><div><h3 class="display">Browser</h3><p>Warm orange, rounded like a window.</p></div></article></div>
+    <div data-project="ondine"><article class="readme"><header>README.md</header><div><h3 class="display">Ondine</h3><p>Summer sea, square like a block.</p></div></article></div>
+    <div data-project="portfolio"><article class="readme"><header>README.md</header><div><h3 class="display">Portfolio</h3><p>A plain wall. The work brings the colour.</p></div></article></div>
+  </div>
+</section>
+</main>
+<footer class="foot"><span>© 2026 Plexium</span><a href="../">Home</a><a href="https://github.com/plodroid/Plexium">GitHub</a></footer>
+<script type="module">
+const file = document.getElementById("file"), copy = document.getElementById("copy");
+try { const r = await fetch("theme.md"); if (!r.ok) throw r.status; file.textContent = await r.text(); } catch { copy.hidden = true; file.textContent = "The file didn’t load. Use the download button instead."; }
+copy.addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(file.textContent); copy.textContent = "Copied"; }
+  catch { getSelection().selectAllChildren(file); copy.textContent = "Selected, now press Ctrl+C"; }
+  setTimeout(() => { copy.textContent = "Copy for AI"; }, 2500);
+});
+</script>
+</body>
+</html>

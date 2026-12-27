@@ -391,63 +391,83 @@ html.plex-custom-cursor body *{cursor:none!important}
 
 </style>
 <link rel="stylesheet" href="release-notes.css">
+  <link rel="stylesheet" href="showcase.css">
 </head>
 <body>
   <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><defs><filter id="plexBrowserGoo"><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur"/><feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 16 -8" result="goo"/><feComposite in="SourceGraphic" in2="goo" operator="atop"/></filter></defs></svg>
-  <div class="plex-cursor" id="plexCursor" aria-hidden="true"></div>
-  <div class="cursor-aura" id="cursorAura" aria-hidden="true"></div>
 
+  <a class="home" href="../" aria-label="Back to Plexium"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg><span>Plexium</span></a>
   <div class="nav-shell">
     <div class="wrap nav">
-      <a class="brand" href="#top" aria-label="Plex Browser home">
-        <img src="assets/Icons/icon-no-bg.png" alt="" />
-        <strong>Plex Browser</strong>
-        <span class="version">2.1.0</span>
-      </a>
-      <nav class="nav-links" id="browserNavLinks" aria-label="Primary navigation">
-        <a href="#features">Features</a>
-        <a href="#release-notes">Release notes</a>
-        <a href="#faq">FAQ</a>
+      <a class="brand" href="#top" aria-label="Plex Browser, back to top"><img src="assets/Icons/icon-no-bg.png" alt=""><strong>Plex Browser</strong></a>
+      <nav class="nav-links" id="browserNavLinks" aria-label="On this page">
+        <a href="#top">Try it</a>
+        <a href="#new">What’s new</a>
+        <a href="#faq">Questions</a>
         <a class="nav-cta" href="#download">Download</a>
       </nav>
     </div>
   </div>
 
-  <main id="top">
-    <section class="hero">
+  <main>
+    <section class="hero" id="top">
       <div class="wrap">
-        <h1 class="reveal">Your browser, <span class="warm">reworked.</span></h1>
-        <p class="hero-copy reveal">Plex Browser by Plexium is a free desktop browser for Windows, macOS and Linux. Version 2.1.0 brings a warm, focused interface with quick access to AI tools, privacy controls, performance modes and the workflow features already built into Plex Browser.</p>
-        <div class="hero-actions reveal">
-          <a id="smartDownload" class="btn btn-primary" href="#download">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-            Download Plex 2.1.0
-          </a>
-          <a class="btn btn-ghost" href="#release-notes">View release notes</a>
+        <h1>Plex Browser</h1>
+        <p class="hero-copy">Free for Windows, macOS and Linux. Click through the tabs to see what it does.</p>
+        <div class="hero-actions">
+          <a id="smartDownload" class="btn btn-primary" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg> Download Plex</a>
+          <a class="btn btn-ghost" href="#download">Other systems</a>
         </div>
-        <div class="mini-note reveal">Windows · macOS · Linux · Free · No account required</div>
 
-        <div class="browser-stage reveal">
-          <div class="browser-frame glass">
-            <img src="assets/screenshots/browser-2.0.0.png" alt="Plex Browser interface preview" />
+        <div class="plex" id="tour">
+          <div class="strip"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><div role="tablist" aria-label="Plex features"><button role="tab" id="t-start" aria-controls="p-start" aria-selected="true" data-address="plex start page"><span>Start page</span></button><button role="tab" id="t-ads" aria-controls="p-ads" aria-selected="false" tabindex="-1" data-address="news.example"><span>Ad blocking</span></button><button role="tab" id="t-marks" aria-controls="p-marks" aria-selected="false" tabindex="-1" data-address="bookmark folders"><span>Bookmarks</span></button><button role="tab" id="t-find" aria-controls="p-find" aria-selected="false" tabindex="-1" data-address="find an open tab"><span>Tab search</span></button><button role="tab" id="t-modes" aria-controls="p-modes" aria-selected="false" tabindex="-1" data-address="performance mode"><span>Performance</span></button></div></div>
+          <div class="tools">
+            <button type="button" id="back" aria-label="Previous feature"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+            <button type="button" id="next" aria-label="Next feature"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+            <div class="address"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="address">plex start page</span></div>
           </div>
-          <div class="browser-badge">Actual Plex Browser UI</div>
+          <div class="screen">
+          <section role="tabpanel" id="p-start" aria-labelledby="t-start">
+            <div class="say"><h2>Your start page</h2><p>Pick Google or DuckDuckGo and search. This one really works, it opens in a new tab.</p></div>
+            <div class="demo"><form class="search" action="https://www.google.com/search" target="_blank" rel="noopener"><img src="assets/Icons/icon-no-bg.png" width="72" height="72" alt=""><b>Plex</b><input name="q" type="search" required placeholder="Search the web" aria-label="Search the web"><div class="pick" role="group" aria-label="Search with"><button type="button" aria-pressed="true" data-go="https://www.google.com/search">Google</button><button type="button" aria-pressed="false" data-go="https://duckduckgo.com/">DuckDuckGo</button></div></form></div>
+          </section>
+          <section role="tabpanel" id="p-ads" aria-labelledby="t-ads" hidden>
+            <div class="say"><h2>Fewer ads</h2><p>Plex can use AdGuard’s DNS, so a lot of ads never load. Flip the switch to see the difference.</p></div>
+            <div class="demo"><label class="switch"><input type="checkbox" id="block"><i></i>Block ads</label><div class="page" id="page"><b>Local cat wins again</b><div class="ad">HOT DEALS!!! CLICK NOW</div><p></p><p></p><div class="ad">You are visitor 1,000,000</div><p></p><p class="short"></p></div></div>
+          </section>
+          <section role="tabpanel" id="p-marks" aria-labelledby="t-marks" hidden>
+            <div class="say"><h2>Bookmarks in folders</h2><p>Folders sit on the bookmarks bar. Hover one, or tap it, and it opens.</p></div>
+            <div class="demo"><div class="bar"><div class="folder"><button type="button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h7l2 2h9v10H3z"/></svg>School</button><ul><li>Maths homework</li><li>Past papers</li><li>Timetable</li></ul></div><div class="folder"><button type="button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h7l2 2h9v10H3z"/></svg>Watch</button><ul><li>Subscriptions</li><li>Watch later</li><li>That one trailer</li></ul></div><div class="folder"><button type="button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h7l2 2h9v10H3z"/></svg>Code</button><ul><li>GitHub</li><li>three.js docs</li><li>Can I use</li></ul></div></div></div>
+          </section>
+          <section role="tabpanel" id="p-find" aria-labelledby="t-find" hidden>
+            <div class="say"><h2>Lost a tab?</h2><p>Type a bit of its name. Tabs also shrink as you open more, so they all stay on screen.</p></div>
+            <div class="demo"><input type="search" id="find" placeholder="Search your tabs" aria-label="Search the example tabs" autocomplete="off"><ul class="found" id="found"><li>Maths homework</li><li>YouTube</li><li>How to centre a div</li><li>Reddit</li><li>GitHub pull requests</li><li>Cheap GPUs</li><li>Weather</li><li>Lo-fi radio</li><li>Docs: three.js</li><li>Pizza near me</li><li>Train times</li><li>That one recipe</li></ul><p class="none" id="none" role="status"></p></div>
+          </section>
+          <section role="tabpanel" id="p-modes" aria-labelledby="t-modes" hidden>
+            <div class="say"><h2>Pick how hard it works</h2><p>Eco leaves more for your game. Performance lets Plex use what it wants. Balanced is in between.</p></div>
+            <div class="demo"><div class="pick modes" role="group" aria-label="Performance mode"><button type="button" aria-pressed="false" data-level=".3">Eco</button><button type="button" aria-pressed="true" data-level=".6">Balanced</button><button type="button" aria-pressed="false" data-level="1">Performance</button></div><div class="meters" id="meters"><span>Processor</span><i></i><span>Memory</span><i></i><span>Internet</span><i></i></div></div>
+          </section>
+          </div>
+          <div class="status">A small demo of Plex, running on this page</div>
         </div>
       </div>
     </section>
 
-    <section class="section section-rule" id="download">
-      <div class="wrap reveal">
-        <div class="download-wrap glass">
-          <div class="download-top">
-            <div>
-              <div class="eyebrow">Public release</div>
-              <h2 class="release-title">Plex Browser 2.1.0</h2>
-              <p class="release-copy">Windows uses a C# host with WebView2, tuned for Windows performance. macOS and Linux use Chromium. Every installer starts with a clean profile for new users.</p>
-            </div>
-            <img class="release-mark" src="assets/Icons/installer.png" alt="Plex Browser installer icon" />
-          </div>
+    <section class="section" id="real">
+      <div class="wrap real">
+        <img src="assets/screenshots/browser-2.0.0.png" width="1400" height="900" alt="The real Plex Browser window showing its start page" loading="lazy">
+        <div>
+          <h2>The real one</h2>
+          <p>That’s Plex on a desktop. It also has:</p>
+          <ul><li>Tab groups with colours</li><li>Profiles, so school stays away from everything else</li><li>Spotify controls in a small player</li><li>An AI sidebar</li><li>Light, dark and incognito looks</li></ul>
+        </div>
+      </div>
+    </section>
 
+    <section class="section" id="download">
+      <div class="wrap">
+        <div class="download-wrap glass">
+          <div class="download-top"><div><h2 class="release-title">Download Plex 2.1.0</h2><p class="release-copy">Pick your system. No account needed.</p></div><img class="release-mark" src="assets/Icons/installer.png" alt=""></div>
           <div class="os-grid">
             <article class="os-card" data-os="windows">
               <div class="os-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 4.5 10.5 3v8H2V4.5Zm9.5-1.7L22 1v10H11.5V2.8ZM2 12h8.5v8L2 18.5V12Zm9.5 0H22v10l-10.5-1.8V12Z"/></svg></div>
@@ -473,101 +493,31 @@ html.plex-custom-cursor body *{cursor:none!important}
       </div>
     </section>
 
-    <section class="section section-rule" id="features">
+    <section class="section" id="new">
       <div class="wrap">
-        <div class="section-head split reveal">
-          <div>
-            <div class="eyebrow">Built into Plex</div>
-            <h2>Fast when you need it.<br />Quiet when you don’t.</h2>
-            <p class="section-lead">Plex keeps its controls close without turning the browser into a dashboard. Most of the time, the interface gets out of the way.</p>
-          </div>
-          <a class="btn btn-ghost" href="#download">Get Plex</a>
-        </div>
-
-        <div class="feature-grid">
-          <article class="feature-card big glass reveal">
-            <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="m12 3 1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6L12 3Z"/><path d="m18.5 14 .8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z"/></svg></div>
-            <h3>Smart search</h3>
-            <p>Type less and get moving faster with search suggestions and quick destinations right where you already browse.</p>
-            <div class="big-visual">
-              <div class="search-demo"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#e99573" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg> Search the web… <span class="key">⌘ L</span></div>
-            </div>
-          </article>
-
-          <article class="feature-card glass reveal"><div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Fortress Privacy</h3><p>Ad, tracker and DoH blocking with an encrypted cookie vault.</p></article>
-          <article class="feature-card glass reveal"><div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M4 18V9M9 18V5M14 18v-7M19 18V3"/></svg></div><h3>Plex Pulse</h3><p>CPU, RAM and bandwidth budgets across Eco, Balanced and Performance modes.</p></article>
-          <article class="feature-card glass reveal"><div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/><path d="m17 15 3 3-3 3"/></svg></div><h3>Search suggestions</h3><p>Useful suggestions appear as you type so common searches and destinations take fewer steps.</p></article>
-          <article class="feature-card glass reveal"><div class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 8.5c4-1 7 .2 7 .2M9 11.5c3.4-.8 6 .2 6 .2M9.5 14.5c2.5-.5 4.5.2 4.5.2"/></svg></div><h3>Spotify player</h3><p>Keep playback controls close in a compact browser widget without jumping between windows.</p></article>
-          <article class="feature-card glass reveal"><div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M4 7h7l2 2h7v9H4z"/><path d="M8 4h8"/></svg></div><h3>Tab groups & profiles</h3><p>Color-coded groups and named profiles for separate workspaces.</p></article>
-        </div>
+        <div class="plex-release"><h2>New in 2.1.0</h2><p>Bookmark folders, tabs that shrink to fit, cleaner controls, and a proper Windows version.</p><div class="release-speeds"><div class="release-speed"><span>Up to</span><strong>76%</strong><span>faster than Chrome</span></div><div class="release-speed"><span>Up to</span><strong>163%</strong><span>faster than Firefox</span></div><div class="release-speed"><span>Up to</span><strong>89%</strong><span>faster than Edge</span></div></div><p class="release-disclaimer">Publisher-reported peak results. Performance varies by device and workload. See the release notes for comparison limitations.</p><a class="release-link" href="releases/2.1.0.html">Read the release notes</a></div>
       </div>
     </section>
 
-    <section class="section section-rule" id="release-notes">
+    <section class="section" id="faq">
       <div class="wrap">
-        <div class="plex-release"><p class="release-label">Plexium-reported performance</p><h2>Reported speed gains.</h2><div class="release-speeds"><div class="release-speed"><span>Up to</span><strong>76%</strong><span>faster than Chrome</span></div><div class="release-speed"><span>Up to</span><strong>163%</strong><span>faster than Firefox</span></div><div class="release-speed"><span>Up to</span><strong>89%</strong><span>faster than Edge</span></div></div><p class="release-disclaimer">Publisher-reported peak results. Performance varies by device and workload. See the release notes for comparison limitations.</p><a class="release-link" href="releases/2.1.0.html">Explore all 2.1.0 release notes <span aria-hidden="true">→</span></a></div>
-        <div class="reveal"><div class="eyebrow">Release notes</div><h2>2.1.0 — public release.</h2><p class="section-lead">A refreshed interface, bookmark folders, responsive tabs, and platform-specific desktop hosts.</p></div>
-        <div class="release-grid">
-          <aside class="version-card glass reveal">
-            <div class="version-kicker">Current version</div><div class="version-number">2.1.0</div><div class="version-state"><i></i> Stable · Public</div>
-            <div class="version-meta"><div class="meta-row"><span>Platforms</span><span>Windows / macOS / Linux</span></div><div class="meta-row"><span>Access</span><span>Public</span></div><div class="meta-row"><span>Account</span><span>Not required</span></div></div>
-          </aside>
-          <div class="notes glass reveal">
-            <div class="note-row"><div class="note-tag">Interface</div><div><h3>New Plex visual system</h3><p>The current UI uses a warmer palette, depth and translucent surfaces to match the browser itself without burying the controls in effects.</p></div></div>
-            <div class="note-row"><div class="note-tag">Search</div><div><h3>Smarter suggestions</h3><p>Search suggestions and quick destinations help you get where you are going with fewer keystrokes.</p></div></div>
-            <div class="note-row"><div class="note-tag">Performance</div><div><h3>Plex Pulse modes</h3><p>Use Eco, Balanced or Performance behavior to manage CPU, RAM and bandwidth budgets.</p></div></div>
-            <div class="note-row"><div class="note-tag">Media</div><div><h3>Spotify controls in reach</h3><p>A compact player keeps music controls available without taking over the browsing experience.</p></div></div>
-            <div class="note-row"><div class="note-tag">Privacy</div><div><h3>Fortress Privacy</h3><p>Privacy controls include ad, tracker and DoH blocking plus the encrypted cookie vault described by Plex.</p></div></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-rule">
-      <div class="wrap">
-        <div class="reveal"><div class="eyebrow">Interface</div><h2>A closer look at Plex.</h2><p class="section-lead">The release page carries the same warm dark palette, rounded controls and restrained glass treatment as the browser itself.</p></div>
-        <div class="gallery reveal">
-          <div class="shot glass"><img src="assets/screenshots/browser-2.0.0.png" alt="Plex Browser interface preview" /></div>
-          <div class="icon-wall glass" aria-label="Plex Browser icon set">
-            <div class="icon-tile"><img src="assets/Icons/dark.png" alt="Plex Browser dark app icon" /></div>
-            <div class="icon-tile mark"><img src="assets/Icons/icon-no-bg.png" alt="Plex Browser transparent mark" /></div>
-            <div class="icon-tile"><img src="assets/Icons/icon-normal.png" alt="Plex Browser light app icon" /></div>
-            <div class="icon-tile"><img src="assets/Icons/installer.png" alt="Plex Browser installer icon" /></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-rule" id="faq">
-      <div class="wrap">
-        <div class="reveal"><div class="eyebrow">FAQ</div><h2>Before you install.</h2></div>
+        <h2>Before you install</h2>
         <div class="faq glass reveal">
-          <details open><summary>Is Plex Browser 2.1.0 publicly released?</summary><p>Yes. Version 2.1.0 is available through the public downloads above.</p></details>
-          <details><summary>Which platforms are available?</summary><p>Windows x64 with Microsoft Edge WebView2 Runtime; macOS Apple Silicon and Intel; and Debian/Ubuntu Linux x64. Installers are unsigned; macOS builds are not notarized and may require approval in Privacy &amp; Security.</p></details>
-          <details><summary>Do I need an account?</summary><p>No account is required for the download flow shown on this release page.</p></details>
-          <details><summary>Where do the download buttons point?</summary><p>Downloads are hosted on Plexium’s public GitHub release. No account is required.</p></details>
+          <details open><summary>Is it out?</summary><p>Yes. Get it from the downloads above.</p></details>
+          <details><summary>What does it run on?</summary><p>64-bit Windows with the Microsoft Edge WebView2 Runtime, Macs with Apple Silicon or Intel, and 64-bit Debian or Ubuntu. The installers aren’t signed yet, so Windows may warn you, and on a Mac you may have to allow it in Privacy &amp; Security.</p></details>
+          <details><summary>Do I need an account?</summary><p>No. Download it, open it, use it.</p></details>
+          <details><summary>Where do the downloads come from?</summary><p>To our release page on GitHub, where the checksums are too.</p></details>
         </div>
       </div>
     </section>
 
-    <section class="final">
-      <div class="wrap">
-        <div class="final-card glass reveal">
-          <img class="final-icon" src="assets/Icons/icon-no-bg.png" alt="" />
-          <h2>Ready to browse with Plex?</h2>
-          <p>Version 2.1.0 is out now for the public. Pick your platform and install it.</p>
-          <div class="hero-actions"><a class="btn btn-primary" href="#download">Download Plex 2.1.0</a><a class="btn btn-ghost" href="https://github.com/plodroid" target="_blank" rel="noopener">GitHub</a></div>
-        </div>
-      </div>
+    <section class="ondine" aria-labelledby="ondine-title">
+      <canvas id="wave" aria-hidden="true"></canvas>
+      <div class="wrap"><img src="../assets/Icons/ondine.svg" width="64" height="64" alt=""><div><h2 id="ondine-title">Ondine</h2><p>Our Minecraft client. Coming soon.</p></div><a href="../#ondine">Read about it</a></div>
     </section>
   </main>
 
-  <footer>
-    <div class="wrap footer">
-      <div class="footer-left"><img src="assets/Icons/icon-no-bg.png" alt="" /><span>© 2026 Plexium. All rights reserved. · Plex Browser 2.1.0</span></div>
-      <div class="footer-links"><a href="../">Home</a><a href="../browser/">Browser</a><a href="../minecraft/">Minecraft</a><a href="../portfolio/">Portfolio</a><a href="../UI/">PlexUI</a><a href="https://github.com/plodroid" target="_blank" rel="noopener">GitHub</a></div>
-    </div>
-  </footer>
+  <footer><div class="wrap footer"><div class="footer-left"><img src="assets/Icons/icon-no-bg.png" alt=""><span>© 2026 Plexium</span></div><div class="footer-links"><a href="../">Plexium home</a><a href="../#ondine">Ondine</a><a href="../portfolio/">Portfolio</a><a href="https://github.com/plodroid/Plexium" target="_blank" rel="noopener">GitHub</a></div></div></footer>
 
   <script>
 (()=>{
@@ -601,24 +551,7 @@ if(!reduced&&'IntersectionObserver'in window){
   $$('.reveal').forEach(el=>el.classList.add('in'));
 }
 
-/* Browser's original warm aura, still deliberately smooth */
-const aura=$('#cursorAura');
-if(matchMedia('(pointer:fine)').matches&&!reduced){
-  let ax=innerWidth/2,ay=innerHeight/2,acx=ax,acy=ay;
-  addEventListener('pointermove',e=>{
-    ax=e.clientX;ay=e.clientY;
-    document.body.classList.add('pointer-on');
-  },{passive:true});
-  addEventListener('mouseleave',()=>document.body.classList.remove('pointer-on'));
-  (function auraFrame(){
-    acx+=(ax-acx)*.13;
-    acy+=(ay-acy)*.13;
-    aura.style.transform='translate3d('+(acx-130)+'px,'+(acy-130)+'px,0)';
-    requestAnimationFrame(auraFrame);
-  })();
-}
-
-/* PlexUI liquid selector for section links only */
+/* Sliding selector for section links only */
 const nav=$('#browserNavLinks');
 const navLinks=$$('a:not(.nav-cta)',nav);
 function ensureLiquid(){
@@ -685,42 +618,13 @@ addEventListener('scroll',updateNav,{passive:true});
 addEventListener('resize',()=>positionLiquid($('.active',nav),false));
 requestAnimationFrame(updateNav);
 
-/* Exact-position elastic pointer. Position follows the OS pointer 1:1. */
-const cursor=$('#plexCursor');
-if(matchMedia('(pointer:fine)').matches&&!reduced){
-  document.documentElement.classList.add('plex-custom-cursor');
-  let lx=0,ly=0,lt=performance.now(),x=-100,y=-100,angle=0,stretch=0,target=0,speed=0;
-  addEventListener('pointermove',e=>{
-    const now=performance.now(),dt=Math.max(7,now-lt),dx=e.clientX-lx,dy=e.clientY-ly;
-    speed=Math.min(1,(Math.hypot(dx,dy)/dt)/2.15);
-    if(Math.abs(dx)+Math.abs(dy)>.1)angle=Math.atan2(dy,dx)*180/Math.PI;
-    target=speed*.56;
-    x=e.clientX;y=e.clientY;
-    lx=x;ly=y;lt=now;
-    cursor.classList.add('ready');
-  },{passive:true});
-  addEventListener('pointerdown',()=>cursor.classList.add('down'));
-  addEventListener('pointerup',()=>cursor.classList.remove('down'));
-  document.addEventListener('mouseover',e=>cursor.classList.toggle('hover',!!e.target.closest('a,button,.os-card,.feature-card,.faq-row,.browser-frame')));
-  document.addEventListener('mouseleave',()=>cursor.classList.remove('ready'));
-  function cursorFrame(){
-    stretch+=(target-stretch)*.26;
-    target*=.84;
-    speed*=.88;
-    cursor.style.setProperty('--trail',(14+speed*22).toFixed(1)+'px');
-    cursor.style.setProperty('--trail-opacity',(speed*.25).toFixed(3));
-    cursor.style.setProperty('--trail-blur',(speed*3.3).toFixed(1)+'px');
-    cursor.style.transform='translate3d('+x+'px,'+y+'px,0) translate(-50%,-50%) rotate('+angle+'deg) scale('+(1+stretch)+','+(1-stretch*.30)+')';
-    requestAnimationFrame(cursorFrame);
-  }
-  cursorFrame();
-}
-
 /* Existing OS recommendation and smart download behavior — unchanged */
 const ua=navigator.userAgent.toLowerCase();
 let os='windows';
-if(ua.includes('mac'))os='macos';
-else if(ua.includes('linux')&&!ua.includes('android'))os='linux';
+const phone=/iphone|ipad|android/.test(ua)||(ua.includes('mac')&&navigator.maxTouchPoints>1);
+if(phone)os='';
+else if(ua.includes('mac'))os='macos';
+else if(ua.includes('linux'))os='linux';
 
 const card=document.querySelector('[data-os="'+os+'"]');
 if(card)card.classList.add('recommended');
@@ -736,5 +640,6 @@ if(osLink){
 }
 })();
 </script>
+  <script src="showcase.js"></script>
 </body>
 </html>
