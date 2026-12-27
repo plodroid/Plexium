@@ -1,4 +1,4 @@
-/* Plexium theme. Clear acrylic in a black room, lit from its edges.
+/* Plexium theme. Loose things in a black room with a white light behind them. No boxes.
    Rules and examples: theme.md. Live version: /theme/ */
 @font-face { font-family: "Mona Sans"; src: url(fonts/mona-sans.woff2) format("woff2"); font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; }
 
@@ -8,12 +8,11 @@
   --lit: 0 0 14px #ffffffb3, 0 0 44px #ffffff59;
   --pad: clamp(18px, 4.5vw, 76px);
   --ease: cubic-bezier(.2, .8, .2, 1);
-  /* A project changes these on its own section */
-  --tint: #fff; --panel: #0a0a0a; --edge: #ffffff66; --radius: 12px;
+  /* A project changes this on its own section */
+  --tint: #fff;
 }
-[data-project=browser] { --tint: #f4a582; --panel: #1c130f; --edge: #df7653; --radius: 18px; }
-[data-project=ondine] { --tint: #ffe07a; --panel: #052d4a; --edge: #4cc3ff; --radius: 0px; }
-[data-project=portfolio] { --tint: #fff; --panel: #0a0a0a; --edge: #ffffff80; --radius: 4px; }
+[data-project=browser] { --tint: #f4a582; }
+[data-project=ondine] { --tint: #ffe07a; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--black); color: var(--white); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -33,35 +32,37 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .wide { font-stretch: 125%; font-weight: 650; line-height: 1.02; letter-spacing: -.035em; text-wrap: balance; }
 .soft { color: var(--soft); }
 
-/* Buttons are small acrylic plates: the bottom edge lights up */
-.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 10px; font-weight: 600; white-space: nowrap; background: #ffffff14; box-shadow: inset 0 0 0 1px #ffffff40; transition: transform .2s var(--ease), background .2s; }
-.btn::after { content: ""; position: absolute; inset: auto 14% 0; height: 2px; border-radius: 2px; background: #fff; box-shadow: var(--lit); opacity: .35; transition: opacity .25s, inset .3s var(--ease); }
-.btn.main { background: #fff; color: #000; box-shadow: none; } .btn.main::after { opacity: 0; inset: auto 14% -3px; }
+/* One solid button per section. Everything else is a word with a line that lights up. */
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 4px; font-weight: 600; white-space: nowrap; transition: transform .2s var(--ease); }
+.btn::after { content: ""; position: absolute; left: 4px; right: 4px; bottom: 9px; height: 2px; background: #fff; opacity: .4; transition: opacity .25s, box-shadow .25s; }
+.btn.main { padding: 0 24px; border-radius: 99px; background: #fff; color: #000; transition: transform .2s var(--ease), box-shadow .25s; } .btn.main::after { content: none; }
 .btn:active { transform: scale(.97); transition-duration: .08s; }
-@media (hover: hover) { .btn:hover { background: #ffffff21; } .btn:hover::after { opacity: 1; inset: auto 4% 0; } .btn.main:hover { background: #fff; } .btn.main:hover::after { inset: auto 6% -3px; } }
-.row { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (hover: hover) { .btn:hover::after { opacity: 1; box-shadow: var(--lit); } .btn.main:hover { box-shadow: var(--lit); } }
+.row { display: flex; flex-wrap: wrap; gap: 12px 24px; }
 
-/* The bar floats in the middle. The current link is the lit one. */
-.bar { position: fixed; z-index: 20; top: 14px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 2px; height: 50px; padding: 0 6px; border-radius: 13px; background: #0c0c0cf7; box-shadow: inset 0 0 0 1px #ffffff2e, inset 0 1px #ffffff40, 0 12px 40px #000; }
-.bar a { position: relative; padding: 0 15px; line-height: 38px; border-radius: 9px; font-size: .95rem; font-weight: 550; color: var(--soft); transition: color .2s, background .2s; }
-.bar .name { color: #fff; font-weight: 750; font-stretch: 118%; letter-spacing: -.03em; }
-.bar a:not(.name)::after { content: ""; position: absolute; left: 15px; right: 15px; bottom: -6px; height: 2px; background: #fff; box-shadow: var(--lit); opacity: 0; transform: scaleX(.3); transition: opacity .25s, transform .35s var(--ease); }
+/* The bar is just words over the page. The current one is lit. */
+.bar { position: fixed; z-index: 20; inset: 0 0 auto; display: flex; align-items: center; gap: clamp(14px, 2.4vw, 34px); height: 92px; padding: 0 var(--pad) 24px; background: linear-gradient(#000 35%, #0000); pointer-events: none; }
+.bar a { position: relative; line-height: 44px; font-size: 1rem; font-weight: 550; color: #d0d0d0; pointer-events: auto; transition: color .2s; }
+.bar .name { margin-right: auto; color: #fff; font-size: 1.15rem; font-weight: 750; font-stretch: 118%; letter-spacing: -.03em; }
+.bar a:not(.name)::after { content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 2px; background: #fff; box-shadow: var(--lit); opacity: 0; transform: scaleX(.3); transition: opacity .25s, transform .35s var(--ease); }
 .bar [aria-current] { color: #fff; } .bar [aria-current]::after { opacity: 1 !important; transform: none !important; }
-@media (hover: hover) { .bar a:hover { color: #fff; background: #ffffff12; } }
-@media (max-width: 480px) { .bar a { padding: 0 10px; font-size: .88rem; } .bar a:not(.name)::after { left: 10px; right: 10px; } }
+@media (hover: hover) { .bar a:hover { color: #fff; } }
+@media (max-width: 480px) { .bar { gap: 15px; } .bar a { font-size: .92rem; } .bar .name { font-size: 1.05rem; } }
 
-/* README: laid out like a GitHub repo page. The file on the left, the facts on the right. */
-.readme { background: var(--panel); border-radius: var(--radius); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--edge) 45%, transparent), 0 -1px 0 var(--edge), 0 -14px 50px -12px color-mix(in srgb, var(--edge) 55%, transparent), 0 40px 90px #000; }
-.readme > header { display: flex; align-items: center; gap: 9px; padding: 15px clamp(20px, 3vw, 36px); font-size: .93rem; font-weight: 600; border-bottom: 1px solid color-mix(in srgb, var(--edge) 35%, transparent); }
-.readme > header svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; }
-.readme .cols { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: clamp(28px, 5vw, 72px); padding: clamp(26px, 3.4vw, 44px) clamp(20px, 3vw, 36px) clamp(30px, 3.4vw, 46px); }
+/* README: laid out like a GitHub repo page, straight on the page with no card.
+   The file on the left, the facts on the right. */
+.readme { width: min(1120px, 100% - 2 * var(--pad)); margin: 0 auto; }
+.readme > header { display: flex; align-items: center; gap: 9px; padding-bottom: 14px; font-size: .98rem; font-weight: 600; border-bottom: 2px solid var(--tint); }
+.readme > header svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.readme .cols { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: clamp(28px, 6vw, 90px); padding: clamp(26px, 3.4vw, 44px) 0 0; }
 .readme .text { display: grid; gap: 18px; align-content: start; } .readme .text > p, .readme li { max-width: 62ch; }
-.readme .lead { font-size: 1.32rem; line-height: 1.42; font-weight: 500; }
+.readme .lead { font-size: clamp(1.4rem, 2.3vw, 1.9rem); line-height: 1.32; letter-spacing: -.015em; font-weight: 500; }
 .readme h3 { margin-top: 8px; font-size: 1.12rem; font-weight: 700; font-stretch: 112%; color: var(--tint); }
-.readme .dots li { position: relative; padding-left: 20px; } .readme .dots li + li { margin-top: 5px; } .readme .dots li::before { content: ""; position: absolute; left: 2px; top: .66em; width: 6px; height: 6px; border-radius: min(var(--radius), 50%); background: var(--tint); }
-.about h3 { margin: 0 0 14px; } .about dt { font-size: .9rem; color: color-mix(in srgb, var(--tint) 45%, #b8b8b8); } .about dd { margin-bottom: 13px; font-weight: 600; line-height: 1.4; }
+.readme .dots li { position: relative; padding-left: 20px; } .readme .dots li + li { margin-top: 5px; } .readme .dots li::before { content: ""; position: absolute; left: 2px; top: .66em; width: 6px; height: 6px; background: var(--tint); }
+.about h3 { margin: 0 0 14px; } .about dt { font-size: .9rem; color: color-mix(in srgb, var(--tint) 45%, #c4c4c4); } .about dd { margin-bottom: 13px; font-weight: 600; line-height: 1.4; }
 @media (max-width: 760px) { .readme .cols { grid-template-columns: minmax(0, 1fr); } .about dl { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; } }
 
+.project { padding-bottom: 16vh; } .project:has(.deep) { padding-bottom: 0; }
 .foot { position: relative; display: flex; flex-wrap: wrap; gap: 6px 26px; align-items: center; padding: 30px var(--pad) 40px; color: var(--soft); font-size: .95rem; }
 .foot span { margin-right: auto; } .foot a { line-height: 44px; } .foot a:hover { color: #fff; }
 

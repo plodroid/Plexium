@@ -18,6 +18,7 @@ Then open http://localhost:8000
 | `browser/` | The Plex Browser page and release notes |
 | `portfolio/`, `halcyon/`, `ferment/`, `forma/` | The portfolio and the three demo sites |
 | `theme/` | Colours, type and rules. Read `theme/theme.md` before you design something |
+| `assets/banners/` | The pictures that show up when someone shares a link |
 
 ## Licence
 

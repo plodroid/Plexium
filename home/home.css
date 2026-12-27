@@ -1,42 +1,43 @@
 #stage { position: fixed; inset: 0; width: 100vw; height: 100lvh; z-index: -1; opacity: 0; transition: opacity .9s; }
 .gl #stage { opacity: 1; }
-[data-model] img { position: absolute; inset: 0; margin: auto; max-height: 100%; object-fit: contain; }
+[data-model] img { position: absolute; inset: 0; margin: auto; max-width: 80%; max-height: 80%; object-fit: contain; }
 .gl [data-model] img { visibility: hidden; }
 
-/* First screen: say what it is, then the three things, lit up on a shelf */
-.shelf { min-height: 100svh; display: grid; grid-template-rows: auto 1fr; gap: 10px; padding: clamp(96px, 14svh, 150px) var(--pad) 34px; }
-.shelf h1 { max-width: 17ch; font-size: clamp(2.35rem, 5.3vw, 5.2rem); }
-.pieces { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 3vw, 52px); }
-.pieces a { display: grid; grid-template-rows: 1fr auto; min-height: 300px; }
-.pieces i { position: relative; display: block; } .pieces img { width: 62%; }
-.pieces b { display: block; font-size: 1.32rem; line-height: 1.3; } .pieces span { color: var(--soft); line-height: 1.4; }
-.pieces div { position: relative; padding-top: 14px; }
-.pieces div::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; border-radius: 2px; background: #fff; opacity: .22; transition: opacity .3s, box-shadow .3s; }
-.pieces a:hover div::before, .pieces a:focus-visible div::before { opacity: 1; box-shadow: var(--lit); }
+/* First screen: say what it is, with the three things adrift under it */
+.open { min-height: 100svh; display: grid; grid-template-rows: auto 1fr; padding: clamp(92px, 13svh, 140px) var(--pad) 34px; }
+.open h1 { max-width: 17ch; font-size: clamp(2.35rem, 5.3vw, 5.2rem); }
+.pieces { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pieces a { display: grid; grid-template-rows: 1fr auto; min-height: 330px; }
+.pieces i { position: relative; display: block; margin: -3svh 0 6px; }
+.pieces a:nth-child(2) i { margin: 0 -4%; } .pieces a:nth-child(3) i { margin: -16svh -3% 8svh 3%; }
+.pieces b { display: block; width: fit-content; font-size: 1.32rem; line-height: 1.35; } .pieces span { color: var(--soft); line-height: 1.4; }
 
-/* A project: its piece turns to face you, then the README slides up over it */
-.project { position: relative; padding-bottom: 14vh; }
-.show { position: sticky; top: 0; height: 100vh; height: 100svh; }
-.show h2 { position: absolute; z-index: 1; left: var(--pad); bottom: 13svh; max-width: 5ch; font-size: clamp(2.9rem, 6.6vw, 7.4rem); line-height: .96; pointer-events: none; text-shadow: 0 0 40px #000, 0 2px 24px #000c; }
-.show [data-model] { position: absolute; inset: 84px var(--pad) 9svh 26vw; display: block; }
-.gap { height: 62vh; }
-.project .readme { position: relative; z-index: 2; width: min(1120px, 100% - 2 * var(--pad)); margin: 0 auto; }
-[data-project=ondine] .btn { border-radius: 0; background: #0b5487; box-shadow: inset 0 3px #4cc3ff, inset 0 -3px #03233b; } [data-project=ondine] .btn::after { content: none; }
-[data-project=ondine] .btn:hover { background: #0f66a3; }
+/* A project: its thing gets the whole screen, then the README follows underneath */
+.act { height: 205vh; }
+.show { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; }
+.show h2 { position: absolute; z-index: 1; left: var(--pad); top: clamp(84px, 12svh, 124px); font-size: clamp(2.9rem, 7.4vw, 8rem); pointer-events: none; text-shadow: 0 0 36px #000; }
+.show [data-model] { position: absolute; inset: calc(clamp(84px, 12svh, 124px) + clamp(2.9rem, 7.4vw, 8rem) * 1.02) var(--pad) 5svh; touch-action: pan-y; cursor: grab; }
+#ondine [data-model] { inset: 0; }
+
+/* Ondine's README is underwater */
+#ondine .deep { position: relative; padding: 30px 0 18vh; background: linear-gradient(#0c4a86, #062a50 45%, #000); }
+#ondine .deep::before { content: ""; position: absolute; inset: auto 0 100%; height: 48px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='288' height='48' shape-rendering='crispEdges'%3E%3Cpath fill='%230c4a86' d='M0 48V24h24v12h48V24h24V12h48v12h24v12h48V24h24V12h24v12h24v24z'/%3E%3C/svg%3E") 0 100% repeat-x; }
+[data-project=ondine] .btn { border-radius: 0; }
 .soon { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; background: #ffd95a; color: #372800; font-weight: 700; box-shadow: inset 0 3px #fff1b8, inset 0 -3px #c2951a; }
 
-.works { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-.works img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 11px; border-radius: 3px; transition: box-shadow .3s, transform .4s var(--ease); }
-.works b { display: block; line-height: 1.35; } .works span { display: block; color: var(--soft); font-size: .95rem; line-height: 1.4; }
-@media (hover: hover) { .works a:hover img { transform: translateY(-4px); box-shadow: 0 3px 0 -1px #fff, 0 10px 34px #ffffff66; } }
+.works { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.works img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 11px; transition: transform .4s var(--ease); }
+.works b { display: block; width: fit-content; line-height: 1.35; } .works span { display: block; color: var(--soft); font-size: .95rem; line-height: 1.4; }
+@media (hover: hover) { .works a:hover img { transform: translateY(-5px) scale(1.02); } }
 
 @media (max-width: 900px) {
-  .shelf { gap: 22px; padding-top: 92px; padding-bottom: 20px; } .shelf h1 { font-size: clamp(2.1rem, 9.6vw, 3.4rem); }
-  .pieces { grid-template-columns: minmax(0, 1fr); gap: 6px; }
-  .pieces a { grid-template: none / minmax(0, 1.05fr) minmax(0, 1fr); gap: 18px; align-items: center; min-height: 116px; }
-  .pieces i { height: 100%; } .pieces b { font-size: 1.14rem; } .pieces span { font-size: .95rem; } .pieces div { padding: 0; } .pieces div::before { content: none; }
-  .show { height: 78svh; } .show h2 { bottom: 9svh; max-width: none; font-size: clamp(2.3rem, 13vw, 5rem); } .show [data-model] { inset: 74px 14px 20svh; }
-  .gap { height: 34vh; } .project { padding-bottom: 60px; } .project .readme { width: calc(100% - 24px); }
+  .open { gap: 16px; padding-top: 84px; padding-bottom: 20px; } .open h1 { font-size: clamp(2.1rem, 9.6vw, 3.6rem); }
+  .pieces { grid-template-columns: minmax(0, 1fr); }
+  .pieces a { grid-template: none / minmax(0, 1.05fr) minmax(0, 1fr); gap: 16px; align-items: center; min-height: 122px; }
+  .pieces a i, .pieces a:nth-child(2) i, .pieces a:nth-child(3) i { height: calc(100% + 26px); margin: -13px 0; }
+  .pieces a:nth-child(2) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); } .pieces a:nth-child(2) i { order: 2; }
+  .pieces b { font-size: 1.14rem; } .pieces span { font-size: .95rem; }
+  .act { height: 165vh; } .show h2 { font-size: clamp(2.6rem, 13vw, 5.4rem); } .show [data-model] { inset: 170px 12px 8svh; }
   .works { grid-template-columns: minmax(0, 1fr); } .works a { display: grid; grid-template-columns: 118px 1fr; column-gap: 14px; } .works img { grid-row: span 2; margin: 0; } .works b { align-self: end; }
 }
-@media (prefers-reduced-motion: reduce) { .gap { height: 0; } }
+@media (prefers-reduced-motion: reduce) { .act { height: 100vh; height: 100svh; } }
